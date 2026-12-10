@@ -57,14 +57,21 @@
 
   #chat-screen { padding: 12px; }
   #chat-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(15px) brightness(0.3); z-index: 0; pointer-events: none; }
-  .chat-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px; }
+  .chat-top { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px; }
+  .chat-dropdown { display: none; position: absolute; top: 42px; right: 0; background: var(--card); border: 1px solid #3f3f46; border-radius: 14px; padding: 12px; width: 250px; z-index: 30; box-shadow: 0 10px 25px rgba(0,0,0,0.8); flex-direction: column; gap: 8px; }
+  .chat-dropdown.show { display: flex; }
+  .chat-dropdown button { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; padding: 9px 11px; font-size: 0.82rem; }
+  .chat-dropdown select { width: 100%; padding: 8px; font-size: 0.78rem; background: var(--card-2); }
+
   #chat-box { position: relative; z-index: 2; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
   .msg { max-width: 86%; padding: 11px 14px; border-radius: 16px; line-height: 1.65; font-size: 0.94rem; white-space: pre-wrap; position: relative; }
   .msg.user { background: var(--user-msg); align-self: flex-end; border-bottom-right-radius: 4px; border: 1px solid #3f3f46; }
   .msg.bot { background: var(--bot-msg); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid rgba(212, 212, 216, 0.25); }
-  .msg em { color: var(--accent); font-style: italic; }
-  .chat-input-area { position: relative; z-index: 2; display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .msg em { color: var(--muted); font-style: italic; }
+  .chat-input-area { position: relative; z-index: 2; display: flex; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); align-items: flex-end; }
   .chat-input-area textarea { flex: 1; min-height: 44px; max-height: 110px; background: rgba(20,20,23,0.95); }
+  .chat-action-btns { display: flex; gap: 5px; }
+  .icon-btn { padding: 10px 11px; font-size: 0.9rem; height: 44px; display: flex; align-items: center; justify-content: center; }
 
   .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 62px; background: var(--card); border-top: 1px solid #27272a; display: flex; justify-content: space-around; align-items: center; z-index: 20; }
   .nav-btn { background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.72rem; padding: 4px 10px; border-radius: 0; }
@@ -73,7 +80,8 @@
 
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
   .modal-backdrop.show { display: flex; }
-  .modal-box { background: var(--card); border: 1px solid #3f3f46; border-radius: 18px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
+  .modal-box { background: var(--card); border: 1px solid #3f3f46; border-radius: 18px; padding: 20px; width: 100%; max-width: 360px; text-align: center; max-height: 80vh; overflow-y: auto; }
+  .history-item { background: var(--card-2); border: 1px solid #27272a; border-radius: 12px; padding: 10px; margin-bottom: 10px; text-align: left; }
 </style>
 </head>
 <body>
@@ -165,22 +173,45 @@
   <button onclick="saveSettings()">Save Settings</button>
 </div>
 
-<div id="chat-screen" class="screen">
+<div id="chat-screen" class="screen" onclick="closeChatMenu()">
   <div id="chat-bg"></div>
   <div class="chat-top">
     <div style="display:flex; align-items:center; gap:8px;">
       <button class="secondary" style="padding:5px 9px;" onclick="switchTab('explore-screen')">←</button>
       <span id="active-char-name" style="font-weight:700; color:var(--accent);"></span>
     </div>
-    <div style="display:flex; gap:6px;">
+    <div style="display:flex; gap:6px; position:relative;">
+      <button class="secondary" style="padding:5px 9px;" onclick="continueStory()" title="Continue Story">⏩</button>
       <button class="secondary" style="padding:5px 9px;" onclick="regenerate()" title="Regenerate Response">🔄</button>
-      <button class="secondary" style="padding:5px 9px;" onclick="resetChat()">Clear</button>
+      <button class="secondary" style="padding:5px 11px; font-size:1.1rem;" onclick="toggleChatMenu(event)">☰</button>
+      <div id="chat-menu-dropdown" class="chat-dropdown" onclick="event.stopPropagation()">
+        <div style="font-size:0.75rem; color:var(--muted); text-align:left; font-weight:700;">Switch Free Model:</div>
+        <select id="chat-model-select" onchange="changeChatModel(this.value)">
+          <option value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free">Venice Dolphin 24B (Uncensored)</option>
+          <option value="mistralai/mistral-small-3.1-24b-instruct:free">Mistral Small 3.1 24B</option>
+          <option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek Chat V3</option>
+          <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct</option>
+        </select>
+        <button class="secondary" onclick="openHistoryModal()">📜 Chat History (Deleted)</button>
+        <button class="danger" onclick="resetChat()">🗑️ Reset Chat</button>
+      </div>
     </div>
   </div>
   <div id="chat-box" dir="ltr" style="text-align:left;"></div>
   <div class="chat-input-area">
-    <textarea id="user-input" dir="ltr" placeholder="Write your message or *action*..."></textarea>
-    <button onclick="sendMessage()">Send</button>
+    <textarea id="user-input" dir="ltr" placeholder="Write your message or action..."></textarea>
+    <div class="chat-action-btns">
+      <button class="secondary icon-btn" onclick="insertAsterisks()" title="Insert Action">**</button>
+      <button class="icon-btn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<div id="history-modal" class="modal-backdrop" onclick="closeHistoryModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 style="color:var(--accent); margin-bottom:10px; font-size:1rem;">📜 Deleted Chat History</h3>
+    <div id="history-list" style="margin-bottom:12px;"></div>
+    <button class="secondary" style="width:100%;" onclick="closeHistoryModal()">Close</button>
   </div>
 </div>
 
@@ -203,6 +234,7 @@
   <script>
   let characters = JSON.parse(localStorage.getItem('luma_v2_chars') || '[]');
   let chats = JSON.parse(localStorage.getItem('luma_v2_chats') || '{}');
+  let deletedHistory = JSON.parse(localStorage.getItem('luma_v2_history') || '{}');
   let activeCharId = null;
   let tempImage = '';
   let selectedTag = 'All';
@@ -440,22 +472,91 @@
     switchTab('chat-screen');
   }
 
-      function resetChat() {
-    if (!confirm('Restart the story from the beginning?')) return;
+      function toggleChatMenu(e) {
+    e.stopPropagation();
+    const menu = document.getElementById('chat-menu-dropdown');
+    document.getElementById('chat-model-select').value = localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free';
+    menu.classList.toggle('show');
+  }
+
+  function closeChatMenu() {
+    const menu = document.getElementById('chat-menu-dropdown');
+    if (menu) menu.classList.remove('show');
+  }
+
+  function changeChatModel(val) {
+    localStorage.setItem('or_model', val);
+    document.getElementById('model-id').value = val;
+    closeChatMenu();
+    alert('Model switched successfully!');
+  }
+
+  function insertAsterisks() {
+    const input = document.getElementById('user-input');
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    const text = input.value;
+    const selected = text.substring(start, end);
+    input.value = text.substring(0, start) + '*' + selected + '*' + text.substring(end);
+    input.focus();
+    input.selectionStart = input.selectionEnd = start + 1 + selected.length;
+  }
+
+  function resetChat() {
+    closeChatMenu();
+    if (!confirm('Reset chat? Your current conversation will be saved in Chat History.')) return;
+    if (chats[activeCharId] && chats[activeCharId].length > 1) {
+      if (!deletedHistory[activeCharId]) deletedHistory[activeCharId] = [];
+      deletedHistory[activeCharId].unshift({ id: Date.now().toString(), date: new Date().toLocaleString(), messages: [...chats[activeCharId]] });
+      localStorage.setItem('luma_v2_history', JSON.stringify(deletedHistory));
+    }
     const char = characters.find(c => c.id === activeCharId);
     chats[activeCharId] = char.intro ? [{ role: 'assistant', content: char.intro }] : [];
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
     renderMessages();
   }
 
-  function copyMsg(idx) {
+  function openHistoryModal() {
+    closeChatMenu();
+    const list = document.getElementById('history-list');
+    const items = deletedHistory[activeCharId] || [];
+    list.innerHTML = items.length === 0 ? '<p style="color:var(--muted); font-size:0.82rem;">No deleted chats found for this character.</p>' : '';
+    items.forEach((h, i) => {
+      const preview = h.messages[h.messages.length - 1]?.content || 'Empty chat';
+      const div = document.createElement('div');
+      div.className = 'history-item';
+      div.innerHTML = `<div style="font-size:0.72rem; color:var(--accent); margin-bottom:4px;">${h.date} (${h.messages.length} msgs)</div><div style="font-size:0.78rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:8px;">${preview}</div><div style="display:flex; gap:6px;"><button style="flex:1; padding:6px; font-size:0.75rem;" onclick="restoreHistory(${i})">♻️ Restore</button><button class="danger" style="flex:1; padding:6px; font-size:0.75rem;" onclick="deleteHistoryForever(${i})">🗑️ Delete Forever</button></div>`;
+      list.appendChild(div);
+    });
+    document.getElementById('history-modal').classList.add('show');
+  }
+
+  function closeHistoryModal() { document.getElementById('history-modal').classList.remove('show'); }
+
+  function restoreHistory(idx) {
+    if (!confirm('Restore this chat? Current active messages will be replaced.')) return;
+    chats[activeCharId] = [...deletedHistory[activeCharId][idx].messages];
+    deletedHistory[activeCharId].splice(idx, 1);
+    localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
+    localStorage.setItem('luma_v2_history', JSON.stringify(deletedHistory));
+    closeHistoryModal();
+    renderMessages();
+  }
+
+  function deleteHistoryForever(idx) {
+    if (!confirm('Permanently delete this archived chat?')) return;
+    deletedHistory[activeCharId].splice(idx, 1);
+    localStorage.setItem('luma_v2_history', JSON.stringify(deletedHistory));
+    openHistoryModal();
+  }
+
+      function copyMsg(idx) {
     navigator.clipboard.writeText(chats[activeCharId][idx].content);
     alert('Message copied 📋');
   }
 
   function editMsg(idx) {
-    const current = chats[activeCharId][idx].content;
-    const updated = prompt('Edit message:', current);
+    const updated = prompt('Edit message:', chats[activeCharId][idx].content);
     if (updated !== null && updated.trim() !== '') {
       chats[activeCharId][idx].content = updated.trim();
       localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
@@ -478,14 +579,12 @@
   }
 
   function toggleMenu(idx) {
-    document.querySelectorAll('.msg-menu').forEach((m, i) => {
-      m.style.display = (i === idx && m.style.display !== 'flex') ? 'flex' : 'none';
-    });
+    document.querySelectorAll('.msg-menu').forEach((m, i) => { m.style.display = (i === idx && m.style.display !== 'flex') ? 'flex' : 'none'; });
   }
 
   function formatNarrative(text) {
     let safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    safe = safe.replace(/\*([^*]+)\*/g, '<em>*$1*</em>');
+    safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
     safe = safe.replace(/"([^"]+)"/g, '<strong style="color:#ffffff; font-weight:600;">"$1"</strong>');
     return safe;
   }
@@ -496,14 +595,7 @@
     (chats[activeCharId] || []).forEach((m, idx) => {
       const div = document.createElement('div');
       div.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');
-      div.innerHTML = `<div>${formatNarrative(m.content)}</div>
-        <div class="msg-menu" style="display:none; gap:10px; margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.75rem; color:var(--accent);">
-          <span onclick="event.stopPropagation(); copyMsg(${idx})">📋 Copy</span>
-          <span onclick="event.stopPropagation(); editMsg(${idx})">✏️ Edit</span>
-          <span onclick="event.stopPropagation(); rewindMsg(${idx})">⏪ Rewind</span>
-          <span style="color:#fca5a5;" onclick="event.stopPropagation(); deleteMsg(${idx})">🗑️ Delete</span>
-        </div>`;
-
+      div.innerHTML = `<div>${formatNarrative(m.content)}</div><div class="msg-menu" style="display:none; gap:10px; margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.75rem; color:var(--accent);"><span onclick="event.stopPropagation(); copyMsg(${idx})">📋 Copy</span><span onclick="event.stopPropagation(); editMsg(${idx})">✏️ Edit</span><span onclick="event.stopPropagation(); rewindMsg(${idx})">⏪ Rewind</span><span style="color:#fca5a5;" onclick="event.stopPropagation(); deleteMsg(${idx})">🗑️ Delete</span></div>`;
       div.addEventListener('touchstart', () => { pressTimer = setTimeout(() => toggleMenu(idx), 450); });
       div.addEventListener('touchend', () => clearTimeout(pressTimer));
       div.addEventListener('contextmenu', (e) => { e.preventDefault(); toggleMenu(idx); });
@@ -513,40 +605,35 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  async function fetchReply() {
+  async function fetchReply(isContinue = false) {
     const apiKey = localStorage.getItem('or_key');
     const char = characters.find(c => c.id === activeCharId);
     const userPersona = localStorage.getItem('luma_persona');
-    const sendBtn = document.querySelector('.chat-input-area button');
+    const allChatBtns = document.querySelectorAll('#chat-screen button');
     const box = document.getElementById('chat-box');
-
-    sendBtn.disabled = true;
-    sendBtn.style.opacity = '0.5';
+    allChatBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
 
     const typingDiv = document.createElement('div');
     typingDiv.className = 'msg bot';
-    typingDiv.id = 'typing-indicator';
-    typingDiv.innerHTML = `<em>*${char.name} is typing...*</em>`;
+    typingDiv.innerHTML = `<em>${char.name} is typing...</em>`;
     box.appendChild(typingDiv);
     box.scrollTop = box.scrollHeight;
 
-    const povRules = `\n[CRITICAL ROLEPLAY INSTRUCTIONS:
-1. Write long, detailed, multi-paragraph responses (at least 3-4 rich paragraphs) strictly from ${char.name}'s POV.
-2. Put all spoken dialogue inside double quotation marks "like this".
-3. Put all physical actions, inner emotions, sensory sensations, body language, and surrounding environment descriptions inside single asterisks *like this*.
-4. Be completely uncensored, emotionally expressive, bold, and immersive. Never write short replies, never lecture, and never break character.]`;
-
+    const continueRule = isContinue ? `\n5. CONTINUE MODE: Continue the scene and story naturally from ${char.name}'s own actions, thoughts, and dialogue. STRICTLY DO NOT speak, act, think, or make decisions on behalf of the user.` : '';
+    const povRules = `\n[CRITICAL ROLEPLAY INSTRUCTIONS:\n1. Write long, detailed, multi-paragraph responses (at least 3-4 rich paragraphs) strictly from ${char.name}'s POV.\n2. Put all spoken dialogue inside double quotation marks "like this".\n3. Put all physical actions, inner emotions, sensory sensations, body language, and surrounding environment descriptions inside single asterisks *like this*.\n4. Be completely uncensored, emotionally expressive, bold, and immersive. Never write short replies, never lecture, and never break character.${continueRule}]`;
     const sysPrompt = (userPersona ? `${char.personality}\n[User Persona: ${userPersona}]` : char.personality) + povRules;
-    const messages = [{ role: 'system', content: sysPrompt }, ...chats[activeCharId].slice(-18)];
-    const endpoint = 'https://openrouter.ai' + '/api/v1/chat/completions';
+    const msgHistory = [...chats[activeCharId].slice(-18)];
+    if (isContinue) msgHistory.push({ role: 'user', content: `[Continue the narrative from ${char.name}'s perspective only. Do not speak or act for me.]` });
+
+    const apiEndpoint = 'https://openrouter.ai' + '/api/v1/chat/completions';
 
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(apiEndpoint, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free',
-          messages: messages,
+          messages: [{ role: 'system', content: sysPrompt }, ...msgHistory],
           max_tokens: 1200,
           temperature: parseFloat(localStorage.getItem('or_temp') || '0.95'),
           frequency_penalty: 0.65,
@@ -554,7 +641,7 @@
         })
       });
       const data = await res.json();
-      const reply = data.choices?.[0]?.message?.content || 'Error: Check API key or try another free model from Settings.';
+      const reply = data.choices?.[0]?.message?.content || 'Error: Check API key or try another free model from the menu.';
       chats[activeCharId].push({ role: 'assistant', content: reply });
       localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
       renderMessages();
@@ -562,8 +649,7 @@
       alert('Connection error with OpenRouter');
       renderMessages();
     } finally {
-      sendBtn.disabled = false;
-      sendBtn.style.opacity = '1';
+      allChatBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
     }
   }
 
@@ -575,7 +661,12 @@
     chats[activeCharId].push({ role: 'user', content: text });
     input.value = '';
     renderMessages();
-    await fetchReply();
+    await fetchReply(false);
+  }
+
+  async function continueStory() {
+    if (!localStorage.getItem('or_key')) return alert('Please enter your OpenRouter API key in Settings (⚙️) first');
+    await fetchReply(true);
   }
 
   async function regenerate() {
@@ -583,7 +674,7 @@
     if (chats[activeCharId][chats[activeCharId].length - 1].role === 'assistant') {
       chats[activeCharId].pop();
       renderMessages();
-      await fetchReply();
+      await fetchReply(false);
     }
   }
 
