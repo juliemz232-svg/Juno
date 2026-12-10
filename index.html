@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Juno Chat">
 <title>Juno Chat</title>
+<script src="https://jsdelivr.net"></script>
 <style>
   :root {
     --bg: #09090b;
@@ -48,19 +49,19 @@
   .card-tag { font-size: 0.64rem; background: rgba(212, 212, 216, 0.14); color: var(--accent); padding: 2px 7px; border-radius: 6px; }
   .edit-badge { position: absolute; top: 8px; right: 8px; z-index: 3; background: rgba(9,9,11,0.72); backdrop-filter: blur(6px); color: var(--accent); padding: 4px 9px; border-radius: 10px; font-size: 0.72rem; border: 1px solid rgba(255,255,255,0.12); }
 
-  .chat-item { display: flex; align-items: center; gap: 12px; background: var(--card); padding: 12px; border-radius: 16px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.07); cursor: pointer; transition: background 0.2s; }
-  .chat-item:active { background: var(--card-2); }
+  .chat-item { display: flex; align-items: center; gap: 12px; background: var(--card); padding: 12px; border-radius: 16px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.07); cursor: pointer; }
   .chat-item img, .chat-avatar-fallback { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #27272a; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--accent); flex-shrink: 0; border: 1px solid rgba(255,255,255,0.1); }
 
   .form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
   label { font-size: 0.84rem; color: var(--accent); font-weight: 700; display: flex; justify-content: space-between; }
   label span { color: var(--muted); font-weight: 400; font-size: 0.74rem; }
-  input, textarea, select { background: var(--card); border: 1px solid #27272a; color: var(--text); padding: 11px 12px; border-radius: 12px; font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
+  input, textarea, select { background: var(--card); border: 1px solid #27272a; color: var(--text); padding: 11px 12px; border-radius: 12px; font-size: 0.92rem; outline: none; }
   input:focus, textarea:focus, select:focus { border-color: var(--accent); }
   textarea { resize: vertical; min-height: 85px; }
   .img-preview-box { width: 112px; height: 142px; border-radius: 16px; border: 2px dashed #3f3f46; margin: 0 auto 14px auto; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; background: var(--card); position: relative; }
   .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
+  .cloud-box { background: var(--card); border: 1px solid #27272a; border-radius: 16px; padding: 14px; margin-bottom: 18px; }
   #chat-screen { padding: 12px; }
   #chat-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(18px) brightness(0.28); z-index: 0; pointer-events: none; transform: scale(1.05); }
   .chat-top { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px; }
@@ -94,7 +95,7 @@
 
   <header>
   <h1 id="top-title">✦ Juno</h1>
-  <span style="font-size:0.75rem; color:var(--muted); background:var(--card-2); padding:3px 9px; border-radius:20px; border:1px solid #27272a;">Classic Edition</span>
+  <span id="sync-badge" style="font-size:0.74rem; color:var(--muted); background:var(--card-2); padding:3px 10px; border-radius:20px; border:1px solid #27272a;">Local Mode</span>
 </header>
 
 <div id="explore-screen" class="screen active">
@@ -152,6 +153,27 @@
 </div>
 
 <div id="me-screen" class="screen">
+  <div class="cloud-box">
+    <h3 style="color:var(--accent); margin-bottom:8px; font-size:0.98rem;">☁️ Cloud Account & Sync</h3>
+    <div id="auth-logged-out">
+      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Sign in or create a free account to backup and sync all your characters and chats across devices.</p>
+      <div class="form-group" style="margin-bottom:8px;"><input type="email" id="auth-email" placeholder="Email address..."></div>
+      <div class="form-group" style="margin-bottom:10px;"><input type="password" id="auth-pass" placeholder="Password (min 6 chars)..."></div>
+      <div style="display:flex; gap:8px;">
+        <button style="flex:1;" onclick="cloudLogin()">Sign In</button>
+        <button class="secondary" style="flex:1;" onclick="cloudSignUp()">Create Account</button>
+      </div>
+    </div>
+    <div id="auth-logged-in" style="display:none;">
+      <p style="font-size:0.82rem; color:var(--text); margin-bottom:10px;">Signed in as: <strong id="user-email-display" style="color:var(--accent);"></strong></p>
+      <div style="display:flex; gap:8px;">
+        <button style="flex:1; font-size:0.78rem;" onclick="pushCloudBackup()">⬆️ Sync Now</button>
+        <button class="secondary" style="flex:1; font-size:0.78rem;" onclick="pullCloudBackup()">⬇️ Restore</button>
+        <button class="danger" style="padding:8px 12px; font-size:0.78rem;" onclick="cloudLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
   <h3 style="color:var(--accent); margin-bottom:10px; font-size:1rem;">👤 My Characters</h3>
   <div class="grid" id="my-chars-list" style="margin-bottom:20px;"></div>
 
@@ -236,6 +258,11 @@
 </nav>
 
   <script>
+  const SUPABASE_URL = 'https://supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_cdYxeaKfNyB2KzMbYy-PbQ_9jWqT3la';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let currentUser = null;
+
   let characters = JSON.parse(localStorage.getItem('luma_v2_chars') || '[]');
   let chats = JSON.parse(localStorage.getItem('luma_v2_chats') || '{}');
   let deletedHistory = JSON.parse(localStorage.getItem('luma_v2_history') || '{}');
@@ -257,7 +284,101 @@
     localStorage.setItem('luma_v2_chars', JSON.stringify(characters));
   }
 
-  function switchTab(screenId) {
+  async function initCloudAuth() {
+    const { data } = await sb.auth.getSession();
+    if (data?.session?.user) {
+      currentUser = data.session.user;
+      updateAuthUI();
+      await pullCloudBackup(true);
+    }
+  }
+
+  function updateAuthUI() {
+    const badge = document.getElementById('sync-badge');
+    if (currentUser) {
+      document.getElementById('auth-logged-out').style.display = 'none';
+      document.getElementById('auth-logged-in').style.display = 'block';
+      document.getElementById('user-email-display').textContent = currentUser.email;
+      badge.textContent = '☁️ Synced';
+      badge.style.color = '#a7f3d0';
+    } else {
+      document.getElementById('auth-logged-out').style.display = 'block';
+      document.getElementById('auth-logged-in').style.display = 'none';
+      badge.textContent = 'Local Mode';
+      badge.style.color = 'var(--muted)';
+    }
+  }
+
+  async function cloudSignUp() {
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-pass').value.trim();
+    if (!email || password.length < 6) return alert('Enter a valid email and password (min 6 characters)');
+    const { data, error } = await sb.auth.signUp({ email, password });
+    if (error) return alert('Error: ' + error.message);
+    currentUser = data.user;
+    updateAuthUI();
+    await pushCloudBackup(true);
+    alert('Account created & data synced! ☁️');
+  }
+
+  async function cloudLogin() {
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-pass').value.trim();
+    if (!email || !password) return alert('Enter your email and password');
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) return alert('Login failed: ' + error.message);
+    currentUser = data.user;
+    updateAuthUI();
+    await pullCloudBackup(false);
+  }
+
+  async function cloudLogout() {
+    await sb.auth.signOut();
+    currentUser = null;
+    updateAuthUI();
+    alert('Logged out');
+  }
+
+  async function pushCloudBackup(silent = false) {
+    if (!currentUser) return;
+    const payload = {
+      characters,
+      chats,
+      deletedHistory,
+      settings: {
+        or_key: localStorage.getItem('or_key') || '',
+        luma_persona: localStorage.getItem('luma_persona') || '',
+        or_model: localStorage.getItem('or_model') || '',
+        or_temp: localStorage.getItem('or_temp') || '0.95'
+      }
+    };
+    const { error } = await sb.from('user_backups').upsert({ user_id: currentUser.id, data: payload });
+    if (!silent) alert(error ? 'Sync error: ' + error.message : 'All data backed up to cloud! ☁️');
+  }
+
+  async function pullCloudBackup(silent = false) {
+    if (!currentUser) return;
+    const { data, error } = await sb.from('user_backups').select('data').eq('user_id', currentUser.id).single();
+    if (data && data.data) {
+      const d = data.data;
+      if (d.characters) { characters = d.characters; localStorage.setItem('luma_v2_chars', JSON.stringify(characters)); }
+      if (d.chats) { chats = d.chats; localStorage.setItem('luma_v2_chats', JSON.stringify(chats)); }
+      if (d.deletedHistory) { deletedHistory = d.deletedHistory; localStorage.setItem('luma_v2_history', JSON.stringify(deletedHistory)); }
+      if (d.settings) {
+        if (d.settings.or_key) localStorage.setItem('or_key', d.settings.or_key);
+        if (d.settings.luma_persona) localStorage.setItem('luma_persona', d.settings.luma_persona);
+        if (d.settings.or_model) localStorage.setItem('or_model', d.settings.or_model);
+        if (d.settings.or_temp) localStorage.setItem('or_temp', d.settings.or_temp);
+      }
+      renderChars();
+      renderMyChars();
+      if (!silent) alert('Cloud data restored successfully! ✨');
+    } else if (!silent && !error) {
+      await pushCloudBackup(true);
+    }
+  }
+
+      function switchTab(screenId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(screenId).classList.add('active');
     document.getElementById('bottom-nav').style.display = (screenId === 'chat-screen') ? 'none' : 'flex';
@@ -301,13 +422,13 @@
       const imgObj = new Image();
       imgObj.onload = () => {
         const canvas = document.createElement('canvas');
-        const maxW = 400;
+        const maxW = 350;
         const scale = Math.min(1, maxW / imgObj.width);
         canvas.width = imgObj.width * scale;
         canvas.height = imgObj.height * scale;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
-        tempImage = canvas.toDataURL('image/jpeg', 0.78);
+        tempImage = canvas.toDataURL('image/jpeg', 0.72);
         const img = document.getElementById('img-preview');
         img.src = tempImage;
         img.style.display = 'block';
@@ -380,6 +501,7 @@
       characters.push(obj);
     }
     localStorage.setItem('luma_v2_chars', JSON.stringify(characters));
+    pushCloudBackup(true);
     switchTab('me-screen');
   }
 
@@ -388,6 +510,7 @@
     if (!confirm('Permanently delete this character?')) return;
     characters = characters.filter(x => x.id !== id);
     localStorage.setItem('luma_v2_chars', JSON.stringify(characters));
+    pushCloudBackup(true);
     switchTab('me-screen');
   }
 
@@ -460,6 +583,7 @@
     localStorage.setItem('luma_persona', document.getElementById('user-persona').value.trim());
     localStorage.setItem('or_model', document.getElementById('model-id').value.trim());
     localStorage.setItem('or_temp', document.getElementById('temp').value);
+    pushCloudBackup(true);
     alert('Settings saved successfully');
   }
 
@@ -476,30 +600,26 @@
     switchTab('chat-screen');
   }
 
-      function toggleChatMenu(e) {
+  function toggleChatMenu(e) {
     e.stopPropagation();
     const menu = document.getElementById('chat-menu-dropdown');
     document.getElementById('chat-model-select').value = localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free';
     menu.classList.toggle('show');
   }
 
-  function closeChatMenu() {
-    const menu = document.getElementById('chat-menu-dropdown');
-    if (menu) menu.classList.remove('show');
-  }
+  function closeChatMenu() { const m = document.getElementById('chat-menu-dropdown'); if (m) m.classList.remove('show'); }
 
   function changeChatModel(val) {
     localStorage.setItem('or_model', val);
     document.getElementById('model-id').value = val;
     closeChatMenu();
+    pushCloudBackup(true);
     alert('Model switched successfully!');
   }
 
   function insertAsterisks() {
     const input = document.getElementById('user-input');
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
-    const text = input.value;
+    const start = input.selectionStart, end = input.selectionEnd, text = input.value;
     const selected = text.substring(start, end);
     input.value = text.substring(0, start) + '*' + selected + '*' + text.substring(end);
     input.focus();
@@ -517,6 +637,7 @@
     const char = characters.find(c => c.id === activeCharId);
     chats[activeCharId] = char.intro ? [{ role: 'assistant', content: char.intro }] : [];
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
+    pushCloudBackup(true);
     renderMessages();
   }
 
@@ -543,6 +664,7 @@
     deletedHistory[activeCharId].splice(idx, 1);
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
     localStorage.setItem('luma_v2_history', JSON.stringify(deletedHistory));
+    pushCloudBackup(true);
     closeHistoryModal();
     renderMessages();
   }
@@ -551,6 +673,7 @@
     if (!confirm('Permanently delete this archived chat?')) return;
     deletedHistory[activeCharId].splice(idx, 1);
     localStorage.setItem('luma_v2_history', JSON.stringify(deletedHistory));
+    pushCloudBackup(true);
     openHistoryModal();
   }
 
@@ -564,6 +687,7 @@
     if (updated !== null && updated.trim() !== '') {
       chats[activeCharId][idx].content = updated.trim();
       localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
+      pushCloudBackup(true);
       renderMessages();
     }
   }
@@ -572,6 +696,7 @@
     if (!confirm('Delete this message?')) return;
     chats[activeCharId].splice(idx, 1);
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
+    pushCloudBackup(true);
     renderMessages();
   }
 
@@ -579,6 +704,7 @@
     if (!confirm('Rewind story to this message and delete everything after it?')) return;
     chats[activeCharId] = chats[activeCharId].slice(0, idx + 1);
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
+    pushCloudBackup(true);
     renderMessages();
   }
 
@@ -659,6 +785,7 @@
       const reply = data.choices?.[0]?.message?.content || 'Error: Check API key or try another free model from the menu.';
       chats[activeCharId].push({ role: 'assistant', content: reply });
       localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
+      pushCloudBackup(true);
       renderMessages();
     } catch (e) {
       alert('Connection error with OpenRouter');
@@ -693,6 +820,7 @@
     }
   }
 
+  initCloudAuth();
   switchTab('explore-screen');
 </script>
 </body>
