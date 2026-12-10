@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#09090b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Juno Chat">
 <title>Juno Chat</title>
 <style>
   :root {
     --bg: #09090b;
     --card: #141417;
     --card-2: #1c1c21;
-    --accent: #facc15;
+    --accent: #d4d4d8;
     --accent-text: #09090b;
     --text: #fafafa;
     --muted: #a1a1aa;
@@ -36,8 +41,8 @@
   .char-name { font-weight: 700; font-size: 0.98rem; color: var(--accent); display: flex; align-items: center; gap: 4px; }
   .char-desc { font-size: 0.76rem; color: #e4e4e7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; }
   .card-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
-  .card-tag { font-size: 0.65rem; background: rgba(250, 204, 21, 0.15); color: var(--accent); padding: 2px 6px; border-radius: 6px; }
-  .edit-badge { position: absolute; top: 8px; left: 8px; z-index: 3; background: rgba(0,0,0,0.75); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 0.72rem; border: 1px solid #3f3f46; }
+  .card-tag { font-size: 0.65rem; background: rgba(212, 212, 216, 0.15); color: var(--accent); padding: 2px 6px; border-radius: 6px; }
+  .edit-badge { position: absolute; top: 8px; right: 8px; z-index: 3; background: rgba(0,0,0,0.75); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 0.72rem; border: 1px solid #3f3f46; }
 
   .chat-item { display: flex; align-items: center; gap: 12px; background: var(--card); padding: 12px; border-radius: 14px; margin-bottom: 10px; border: 1px solid #27272a; cursor: pointer; }
   .chat-item img, .chat-avatar-fallback { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #27272a; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--accent); flex-shrink: 0; }
@@ -55,8 +60,8 @@
   .chat-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px; }
   #chat-box { position: relative; z-index: 2; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
   .msg { max-width: 86%; padding: 11px 14px; border-radius: 16px; line-height: 1.65; font-size: 0.94rem; white-space: pre-wrap; position: relative; }
-  .msg.user { background: var(--user-msg); align-self: flex-start; border-bottom-right-radius: 4px; border: 1px solid #3f3f46; }
-  .msg.bot { background: var(--bot-msg); align-self: flex-end; border-bottom-left-radius: 4px; border: 1px solid rgba(250, 204, 21, 0.25); }
+  .msg.user { background: var(--user-msg); align-self: flex-end; border-bottom-right-radius: 4px; border: 1px solid #3f3f46; }
+  .msg.bot { background: var(--bot-msg); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid rgba(212, 212, 216, 0.25); }
   .msg em { color: var(--accent); font-style: italic; }
   .chat-input-area { position: relative; z-index: 2; display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
   .chat-input-area textarea { flex: 1; min-height: 44px; max-height: 110px; background: rgba(20,20,23,0.95); }
@@ -64,7 +69,7 @@
   .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 62px; background: var(--card); border-top: 1px solid #27272a; display: flex; justify-content: space-around; align-items: center; z-index: 20; }
   .nav-btn { background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.72rem; padding: 4px 10px; border-radius: 0; }
   .nav-btn.active { color: var(--accent); }
-  .nav-create { background: var(--accent); color: var(--accent-text); width: 44px; height: 44px; border-radius: 14px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3); }
+  .nav-create { background: var(--accent); color: var(--accent-text); width: 44px; height: 44px; border-radius: 14px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(212, 212, 216, 0.2); }
 
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
   .modal-backdrop.show { display: flex; }
@@ -72,7 +77,6 @@
 </style>
 </head>
 <body>
-
 
   <header>
   <h1 id="top-title">✦ Juno</h1>
@@ -85,7 +89,7 @@
 </div>
 
 <div id="chats-list-screen" class="screen">
-  <h3 style="color:var(--accent); margin-bottom:12px; font-size:1rem;">المحادثات النشطة</h3>
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:1rem;">Active Chats</h3>
   <div id="active-chats-list"></div>
 </div>
 
@@ -94,83 +98,83 @@
   <input type="hidden" id="edit-id">
   <input type="file" id="c-img" accept="image/*" style="display:none;" onchange="previewImg(event)">
   <div class="img-preview-box" onclick="document.getElementById('c-img').click()">
-    <span id="img-placeholder" style="font-size:0.75rem; color:var(--muted); text-align:center; padding:8px;">+ اختاري صورة<br>من الموبايل</span>
+    <span id="img-placeholder" style="font-size:0.75rem; color:var(--muted); text-align:center; padding:8px;">+ Upload Image<br>from Device</span>
     <img id="img-preview" style="display:none;">
   </div>
 
   <div class="form-group">
-    <label>Name <span>اسم الشخصية</span></label>
+    <label>Name <span>Character Name</span></label>
     <input type="text" id="c-name" placeholder="Character Name...">
   </div>
 
   <div class="form-group">
-    <label>Intro <span>الرسالة الافتتاحية بالإنجليزية</span></label>
+    <label>Intro <span>Opening Message</span></label>
     <textarea id="c-intro" dir="ltr" placeholder="*Looks at you calmly with a faint smirk* I didn't expect to see you here..."></textarea>
   </div>
 
   <div class="form-group">
-    <label>Personality <span>مواصفات الشخصية والقصة (بلا حد أقصى)</span></label>
+    <label>Personality <span>Traits & Backstory (Unlimited)</span></label>
     <textarea id="c-personality" dir="ltr" style="min-height:170px;" oninput="updateWordCount()" placeholder="Write full character traits, backstory, scenario, and explicit/uncensored roleplay style in English..."></textarea>
-    <div id="word-counter" style="font-size:0.72rem; color:var(--muted); text-align:left;">0 كلمة (مفتوح بلا حد أقصى)</div>
+    <div id="word-counter" style="font-size:0.72rem; color:var(--muted); text-align:right;">0 words (Unlimited)</div>
   </div>
 
   <div class="form-group">
-    <label>Visibility <span>الخصوصية</span></label>
+    <label>Visibility <span>Privacy</span></label>
     <select id="c-visibility">
-      <option value="private">Private (خاصة لي فقط 🔒)</option>
-      <option value="public">Public (عامة 🌐)</option>
+      <option value="private">Private (Only Me 🔒)</option>
+      <option value="public">Public (Everyone 🌐)</option>
     </select>
   </div>
 
   <div class="form-group">
-    <label>Tags <span>تصنيفات القصة (افصلي بينها بفاصلة)</span></label>
+    <label>Tags <span>Story Tags (Comma separated)</span></label>
     <input type="text" id="c-tags" placeholder="Romance, Drama, Fantasy, +18, Uncensored">
   </div>
 
   <div style="display:flex; gap:8px; margin-top:6px;">
-    <button style="flex:1;" onclick="saveCharacter()">Create / حفظ الشخصية</button>
-    <button id="del-btn" class="danger" style="display:none;" onclick="deleteCharacter()">حذف</button>
+    <button style="flex:1;" onclick="saveCharacter()">Save Character</button>
+    <button id="del-btn" class="danger" style="display:none;" onclick="deleteCharacter()">Delete</button>
   </div>
 </div>
 
 <div id="me-screen" class="screen">
-  <h3 style="color:var(--accent); margin-bottom:10px; font-size:1rem;">👤 شخصياتي المبتكرة (My Characters)</h3>
+  <h3 style="color:var(--accent); margin-bottom:10px; font-size:1rem;">👤 My Characters</h3>
   <div class="grid" id="my-chars-list" style="margin-bottom:20px;"></div>
 
-  <h3 style="color:var(--accent); margin-bottom:10px; font-size:1rem; border-top:1px solid #27272a; padding-top:14px;">⚙️ الإعدادات ومفتاح API</h3>
-  <div class="form-group"><label>مفتاح OpenRouter API</label><input type="password" id="api-key" placeholder="sk-or-v1-..."></div>
-  <div class="form-group"><label>شخصيتك أنتِ (My Persona - بالإنجليزية)</label><textarea id="user-persona" dir="ltr" placeholder="Your name, appearance, and personality traits..."></textarea></div>
+  <h3 style="color:var(--accent); margin-bottom:10px; font-size:1rem; border-top:1px solid #27272a; padding-top:14px;">⚙️ Settings & API Key</h3>
+  <div class="form-group"><label>OpenRouter API Key</label><input type="password" id="api-key" placeholder="sk-or-v1-..."></div>
+  <div class="form-group"><label>My Persona</label><textarea id="user-persona" dir="ltr" placeholder="Your name, appearance, and personality traits..."></textarea></div>
   
   <div class="form-group">
-    <label>اختاري النموذج المجاني (Free Uncensored Models)</label>
+    <label>Select Free Model (Uncensored)</label>
     <select id="model-select" dir="ltr" onchange="syncModelInput()">
       <option value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free">Venice Dolphin 24B (Uncensored - Free)</option>
       <option value="mistralai/mistral-small-3.1-24b-instruct:free">Mistral Small 3.1 24B (Free)</option>
       <option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek Chat V3 (Detailed - Free)</option>
       <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct (Free)</option>
-      <option value="custom">Custom Model ID (إدخال يدوي)</option>
+      <option value="custom">Custom Model ID (Manual Input)</option>
     </select>
   </div>
 
   <div class="form-group">
-    <label>معرف النموذج النشط (Model ID)</label>
+    <label>Active Model ID</label>
     <input type="text" id="model-id" dir="ltr" value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free">
   </div>
 
-  <div class="form-group"><label>درجة الإبداع (0.8 - 1.1)</label><input type="number" id="temp" step="0.1" min="0.1" max="1.5" value="0.95"></div>
-  <button onclick="saveSettings()">حفظ الإعدادات</button>
+  <div class="form-group"><label>Creativity / Temperature (0.8 - 1.1)</label><input type="number" id="temp" step="0.1" min="0.1" max="1.5" value="0.95"></div>
+  <button onclick="saveSettings()">Save Settings</button>
 </div>
 
 <div id="chat-screen" class="screen">
   <div id="chat-bg"></div>
   <div class="chat-top">
     <div style="display:flex; align-items:center; gap:8px;">
-      <button class="secondary" style="padding:5px 9px;" onclick="switchTab('explore-screen')">➔</button>
+      <button class="secondary" style="padding:5px 9px;" onclick="switchTab('explore-screen')">←</button>
       <span id="active-char-name" style="font-weight:700; color:var(--accent);"></span>
     </div>
     <div style="display:flex; gap:6px;">
-      <button class="secondary" style="padding:5px 9px;" onclick="regenerate()" title="إعادة الرد">🔄</button>
-      <button class="secondary" style="padding:5px 9px;" onclick="resetChat()">مسح</button>
+      <button class="secondary" style="padding:5px 9px;" onclick="regenerate()" title="Regenerate Response">🔄</button>
+      <button class="secondary" style="padding:5px 9px;" onclick="resetChat()">Clear</button>
     </div>
   </div>
   <div id="chat-box" dir="ltr" style="text-align:left;"></div>
@@ -183,15 +187,15 @@
 <div id="mode-modal" class="modal-backdrop" onclick="closeModal()">
   <div class="modal-box" onclick="event.stopPropagation()">
     <h3 style="color:var(--accent); margin-bottom:8px;">Create Character</h3>
-    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">اختاري وضع الإنشاء للمتابعة</p>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">Choose creation mode to continue</p>
     <button style="width:100%; padding:12px; margin-bottom:10px;" onclick="startExpertMode()">⚡ Expert Mode</button>
-    <button class="secondary" style="width:100%;" onclick="closeModal()">إلغاء</button>
+    <button class="secondary" style="width:100%;" onclick="closeModal()">Cancel</button>
   </div>
 </div>
 
 <nav class="bottom-nav" id="bottom-nav">
-  <button class="nav-btn active" id="nav-explore" onclick="switchTab('explore-screen')"><span>🧭</span><span>استكشاف</span></button>
-  <button class="nav-btn" id="nav-chats" onclick="switchTab('chats-list-screen')"><span>💬</span><span>محادثاتي</span></button>
+  <button class="nav-btn active" id="nav-explore" onclick="switchTab('explore-screen')"><span>🧭</span><span>Explore</span></button>
+  <button class="nav-btn" id="nav-chats" onclick="switchTab('chats-list-screen')"><span>💬</span><span>Chats</span></button>
   <button class="nav-create" onclick="openCreateModal()">+</button>
   <button class="nav-btn" id="nav-me" onclick="switchTab('me-screen')"><span>👤</span><span>Me</span></button>
 </nav>
@@ -201,7 +205,7 @@
   let chats = JSON.parse(localStorage.getItem('luma_v2_chats') || '{}');
   let activeCharId = null;
   let tempImage = '';
-  let selectedTag = 'الكل';
+  let selectedTag = 'All';
   let pressTimer = null;
 
   if (characters.length === 0) {
@@ -237,6 +241,9 @@
       document.getElementById('user-persona').value = localStorage.getItem('luma_persona') || '';
       const savedModel = localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free';
       document.getElementById('model-id').value = savedModel;
+      const sel = document.getElementById('model-select');
+      const exists = Array.from(sel.options).some(o => o.value === savedModel);
+      sel.value = exists ? savedModel : 'custom';
       document.getElementById('temp').value = localStorage.getItem('or_temp') || '0.95';
     }
   }
@@ -254,12 +261,23 @@
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      tempImage = reader.result;
-      const img = document.getElementById('img-preview');
-      img.src = tempImage;
-      img.style.display = 'block';
-      document.getElementById('img-placeholder').style.display = 'none';
+    reader.onload = (ev) => {
+      const imgObj = new Image();
+      imgObj.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 400;
+        const scale = Math.min(1, maxW / imgObj.width);
+        canvas.width = imgObj.width * scale;
+        canvas.height = imgObj.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+        tempImage = canvas.toDataURL('image/jpeg', 0.78);
+        const img = document.getElementById('img-preview');
+        img.src = tempImage;
+        img.style.display = 'block';
+        document.getElementById('img-placeholder').style.display = 'none';
+      };
+      imgObj.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
@@ -267,7 +285,7 @@
   function updateWordCount() {
     const text = document.getElementById('c-personality').value.trim();
     const words = text ? text.split(/\s+/).length : 0;
-    document.getElementById('word-counter').textContent = `${words} كلمة (مفتوح بلا حد أقصى)`;
+    document.getElementById('word-counter').textContent = `${words} words (Unlimited)`;
   }
 
   function openCreate(charId = null) {
@@ -316,7 +334,7 @@
     const visibility = document.getElementById('c-visibility').value;
     const tags = document.getElementById('c-tags').value.split(',').map(t => t.trim()).filter(Boolean);
 
-    if (!name || !personality) return alert('يرجى كتابة Name و Personality');
+    if (!name || !personality) return alert('Please enter Name and Personality');
 
     const obj = { id: id || Date.now().toString(), name, intro, personality, visibility, tags, img: tempImage, isCustom: true };
     if (id) {
@@ -331,7 +349,7 @@
 
   function deleteCharacter() {
     const id = document.getElementById('edit-id').value;
-    if (!confirm('حذف هذه الشخصية نهائياً؟')) return;
+    if (!confirm('Permanently delete this character?')) return;
     characters = characters.filter(x => x.id !== id);
     localStorage.setItem('luma_v2_chars', JSON.stringify(characters));
     switchTab('me-screen');
@@ -339,7 +357,7 @@
 
   function renderTags() {
     const bar = document.getElementById('filter-tags');
-    const allTags = new Set(['الكل', 'Romance', 'Drama', 'Fantasy', 'Mystery', '+18', 'Uncensored']);
+    const allTags = new Set(['All', 'Romance', 'Drama', 'Fantasy', 'Mystery', '+18', 'Uncensored']);
     characters.forEach(c => (c.tags || []).forEach(t => allTags.add(t)));
     bar.innerHTML = '';
     allTags.forEach(t => {
@@ -357,7 +375,7 @@
     const imgHtml = c.img ? `<img src="${c.img}">` : '';
     const lockIcon = c.visibility === 'private' ? '🔒' : '';
     const tagsHtml = (c.tags || []).slice(0, 3).map(t => `<span class="card-tag">#${t}</span>`).join('');
-    div.innerHTML = `${imgHtml}<span class="edit-badge" onclick="event.stopPropagation(); openCreate('${c.id}')">✏️ تعديل</span><div class="overlay"><div class="char-name">${c.name} ${lockIcon}</div><div class="char-desc" dir="ltr">${c.intro || ''}</div><div class="card-tags">${tagsHtml}</div></div>`;
+    div.innerHTML = `${imgHtml}<span class="edit-badge" onclick="event.stopPropagation(); openCreate('${c.id}')">✏️ Edit</span><div class="overlay"><div class="char-name">${c.name} ${lockIcon}</div><div class="char-desc" dir="ltr">${c.intro || ''}</div><div class="card-tags">${tagsHtml}</div></div>`;
     div.onclick = () => openChat(c.id);
     return div;
   }
@@ -365,7 +383,7 @@
   function renderChars() {
     const list = document.getElementById('char-list');
     list.innerHTML = '';
-    const filtered = selectedTag === 'الكل' ? characters : characters.filter(c => (c.tags || []).includes(selectedTag));
+    const filtered = selectedTag === 'All' ? characters : characters.filter(c => (c.tags || []).includes(selectedTag));
     filtered.forEach(c => list.appendChild(buildCharCard(c)));
   }
 
@@ -374,7 +392,7 @@
     myList.innerHTML = '';
     const myChars = characters.filter(c => c.isCustom || c.id !== '1');
     if (myChars.length === 0) {
-      myList.innerHTML = '<p style="color:var(--muted); font-size:0.82rem; grid-column:span 2;">لم تبتكري أي شخصية بعد، اضغطي على (+) في الأسفل للبدء.</p>';
+      myList.innerHTML = '<p style="color:var(--muted); font-size:0.82rem; grid-column:span 2;">No custom characters yet. Tap (+) below to get started.</p>';
       return;
     }
     myChars.forEach(c => myList.appendChild(buildCharCard(c)));
@@ -385,7 +403,7 @@
     container.innerHTML = '';
     const activeIds = Object.keys(chats).filter(id => chats[id] && chats[id].length > 0);
     if (activeIds.length === 0) {
-      container.innerHTML = '<p style="color:var(--muted); text-align:center; margin-top:30px;">لا توجد محادثات بعد، اختاري شخصية للبدء!</p>';
+      container.innerHTML = '<p style="color:var(--muted); text-align:center; margin-top:30px;">No active chats yet. Pick a character to start!</p>';
       return;
     }
     activeIds.forEach(id => {
@@ -406,7 +424,7 @@
     localStorage.setItem('luma_persona', document.getElementById('user-persona').value.trim());
     localStorage.setItem('or_model', document.getElementById('model-id').value.trim());
     localStorage.setItem('or_temp', document.getElementById('temp').value);
-    alert('تم حفظ الإعدادات بنجاح');
+    alert('Settings saved successfully');
   }
 
   function openChat(id) {
@@ -423,7 +441,7 @@
   }
 
       function resetChat() {
-    if (!confirm('بدء القصة من البداية؟')) return;
+    if (!confirm('Restart the story from the beginning?')) return;
     const char = characters.find(c => c.id === activeCharId);
     chats[activeCharId] = char.intro ? [{ role: 'assistant', content: char.intro }] : [];
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
@@ -432,12 +450,12 @@
 
   function copyMsg(idx) {
     navigator.clipboard.writeText(chats[activeCharId][idx].content);
-    alert('تم نسخ الرسالة 📋');
+    alert('Message copied 📋');
   }
 
   function editMsg(idx) {
     const current = chats[activeCharId][idx].content;
-    const updated = prompt('تعديل الرسالة:', current);
+    const updated = prompt('Edit message:', current);
     if (updated !== null && updated.trim() !== '') {
       chats[activeCharId][idx].content = updated.trim();
       localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
@@ -446,14 +464,14 @@
   }
 
   function deleteMsg(idx) {
-    if (!confirm('حذف هذه الرسالة؟')) return;
+    if (!confirm('Delete this message?')) return;
     chats[activeCharId].splice(idx, 1);
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
     renderMessages();
   }
 
   function rewindMsg(idx) {
-    if (!confirm('التراجع بالقصة إلى هذه الرسالة وحذف كل ما بعدها؟')) return;
+    if (!confirm('Rewind story to this message and delete everything after it?')) return;
     chats[activeCharId] = chats[activeCharId].slice(0, idx + 1);
     localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
     renderMessages();
@@ -480,10 +498,10 @@
       div.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');
       div.innerHTML = `<div>${formatNarrative(m.content)}</div>
         <div class="msg-menu" style="display:none; gap:10px; margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.75rem; color:var(--accent);">
-          <span onclick="event.stopPropagation(); copyMsg(${idx})">📋 نسخ</span>
-          <span onclick="event.stopPropagation(); editMsg(${idx})">✏️ تعديل</span>
+          <span onclick="event.stopPropagation(); copyMsg(${idx})">📋 Copy</span>
+          <span onclick="event.stopPropagation(); editMsg(${idx})">✏️ Edit</span>
           <span onclick="event.stopPropagation(); rewindMsg(${idx})">⏪ Rewind</span>
-          <span style="color:#fca5a5;" onclick="event.stopPropagation(); deleteMsg(${idx})">🗑️ حذف</span>
+          <span style="color:#fca5a5;" onclick="event.stopPropagation(); deleteMsg(${idx})">🗑️ Delete</span>
         </div>`;
 
       div.addEventListener('touchstart', () => { pressTimer = setTimeout(() => toggleMenu(idx), 450); });
@@ -499,6 +517,19 @@
     const apiKey = localStorage.getItem('or_key');
     const char = characters.find(c => c.id === activeCharId);
     const userPersona = localStorage.getItem('luma_persona');
+    const sendBtn = document.querySelector('.chat-input-area button');
+    const box = document.getElementById('chat-box');
+
+    sendBtn.disabled = true;
+    sendBtn.style.opacity = '0.5';
+
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'msg bot';
+    typingDiv.id = 'typing-indicator';
+    typingDiv.innerHTML = `<em>*${char.name} is typing...*</em>`;
+    box.appendChild(typingDiv);
+    box.scrollTop = box.scrollHeight;
+
     const povRules = `\n[CRITICAL ROLEPLAY INSTRUCTIONS:
 1. Write long, detailed, multi-paragraph responses (at least 3-4 rich paragraphs) strictly from ${char.name}'s POV.
 2. Put all spoken dialogue inside double quotation marks "like this".
@@ -527,14 +558,20 @@
       chats[activeCharId].push({ role: 'assistant', content: reply });
       localStorage.setItem('luma_v2_chats', JSON.stringify(chats));
       renderMessages();
-    } catch (e) { alert('Connection error with OpenRouter'); }
+    } catch (e) {
+      alert('Connection error with OpenRouter');
+      renderMessages();
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.style.opacity = '1';
+    }
   }
 
   async function sendMessage() {
     const input = document.getElementById('user-input');
     const text = input.value.trim();
     if (!text) return;
-    if (!localStorage.getItem('or_key')) return alert('أدخلي مفتاح OpenRouter في الإعدادات (⚙️) أولاً');
+    if (!localStorage.getItem('or_key')) return alert('Please enter your OpenRouter API key in Settings (⚙️) first');
     chats[activeCharId].push({ role: 'user', content: text });
     input.value = '';
     renderMessages();
