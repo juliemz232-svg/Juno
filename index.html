@@ -17,7 +17,8 @@ document.write('<scr' + 'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supaba
   --bg: #09090b;
   --card: #131316;
   --card-2: #1c1c21;
-  --accent: #facc15;
+  --accent: #d8b4fe;
+  --accent-dark: #c084fc;
   --accent-soft: #e4e4e7;
   --accent-text: #09090b;
   --text: #fafafa;
@@ -61,8 +62,8 @@ body {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .search-input-wrap:focus-within {
-  border-color: rgba(250, 204, 21, 0.45);
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.08);
+  border-color: rgba(216, 180, 254, 0.5);
+  box-shadow: 0 0 0 3px rgba(216, 180, 254, 0.1);
 }
 .search-input-wrap input {
   background: transparent;
@@ -85,6 +86,7 @@ body {
   cursor: pointer;
 }
 .gender-select option { background: #18181b; color: var(--text); }
+
 
   .cat-tabs-row {
   display: flex;
@@ -138,10 +140,10 @@ button {
   transition: transform 0.14s ease, opacity 0.2s, box-shadow 0.2s;
 }
 button:active { transform: scale(0.96); }
-button.primary-yellow {
-  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+button.primary-accent {
+  background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 100%);
   color: #09090b;
-  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.2);
+  box-shadow: 0 4px 14px rgba(216, 180, 254, 0.25);
 }
 button.secondary { background: #222227; color: var(--text); border: 1px solid var(--border); }
 button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.25); }
@@ -197,6 +199,7 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+
   #interests-screen { background: var(--bg); padding-top: 8px; }
 .section-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 4px; }
 .section-head h3 { font-size: 1rem; font-weight: 800; color: #ffffff; }
@@ -208,7 +211,7 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
   text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   cursor: pointer; transition: all 0.18s ease;
 }
-.interest-pill.selected { background: rgba(250, 204, 21, 0.15); border-color: var(--accent); color: #ffffff; font-weight: 700; }
+.interest-pill.selected { background: rgba(216, 180, 254, 0.16); border-color: var(--accent); color: #ffffff; font-weight: 700; }
 .chat-item {
   display: flex; align-items: center; gap: 12px;
   background: var(--card); padding: 12px 14px; border-radius: 18px;
@@ -227,7 +230,7 @@ input, textarea, select {
   background: var(--card); border: 1px solid #27272a; color: var(--text);
   padding: 12px 13px; border-radius: 14px; font-size: 0.92rem; outline: none;
 }
-input:focus, textarea:focus, select:focus { border-color: rgba(250, 204, 21, 0.5); }
+input:focus, textarea:focus, select:focus { border-color: rgba(216, 180, 254, 0.55); }
 textarea { resize: vertical; min-height: 85px; }
 .img-preview-box {
   width: 116px; height: 146px; border-radius: 18px; border: 2px dashed #3f3f46;
@@ -237,7 +240,7 @@ textarea { resize: vertical; min-height: 85px; }
 .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 .cloud-box {
   background: linear-gradient(145deg, #16161b, #111114);
-  border: 1px solid rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(216, 180, 254, 0.22);
   border-radius: 18px; padding: 15px; margin-bottom: 18px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
@@ -258,9 +261,9 @@ textarea { resize: vertical; min-height: 85px; }
 .chat-dropdown select { width: 100%; padding: 8px; font-size: 0.78rem; background: var(--card-2); }
 #chat-box { position: relative; z-index: 2; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 8px 14px 14px; }
 .msg { max-width: 88%; padding: 14px 16px; border-radius: 20px; line-height: 1.65; font-size: 0.95rem; white-space: pre-wrap; position: relative; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
-.msg.user { background: linear-gradient(135deg, #27272a 0%, #323238 100%); align-self: flex-end; border-bottom-right-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; }
-.msg.bot { background: rgba(18, 18, 22, 0.88); backdrop-filter: blur(14px); align-self: flex-start; border-bottom-left-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.09); color: #e4e4e7; }
-.msg em { color: #a1a1aa; font-style: italic; }
+.msg.user { background: linear-gradient(135deg, #27272a 0%, #323238 100%); align-self: flex-end; border-bottom-right-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.1); color: #d4d4d8; }
+.msg.bot { background: rgba(18, 18, 22, 0.88); backdrop-filter: blur(14px); align-self: flex-start; border-bottom-left-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.09); color: #d4d4d8; }
+.msg em { color: #f3e8ff; font-style: italic; font-weight: 500; }
 .chat-input-wrap-v2 { position: relative; z-index: 10; padding: 8px 12px 14px; background: linear-gradient(to top, rgba(9, 9, 11, 0.98) 65%, transparent); }
 .chat-pill-bar { background: rgba(28, 28, 33, 0.94); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 28px; padding: 5px 8px 5px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
 .chat-pill-bar textarea { flex: 1; background: transparent; border: none; color: #ffffff; min-height: 36px; max-height: 95px; padding: 7px 0; font-size: 0.92rem; resize: none; line-height: 1.4; }
@@ -269,7 +272,7 @@ textarea { resize: vertical; min-height: 85px; }
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: rgba(9, 9, 11, 0.92); backdrop-filter: blur(16px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 20; padding-bottom: 4px; }
 .nav-btn { background: transparent; color: #71717a; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.3rem; padding: 6px 14px; border-radius: 12px; }
 .nav-btn.active { color: #ffffff; }
-.nav-plus-btn { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #09090b; width: 48px; height: 36px; border-radius: 14px; font-size: 1.45rem; font-weight: 900; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 4px 14px rgba(250, 204, 21, 0.28); }
+.nav-plus-btn { background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 100%); color: #09090b; width: 48px; height: 36px; border-radius: 14px; font-size: 1.45rem; font-weight: 900; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 4px 14px rgba(216, 180, 254, 0.3); }
 .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(6px); z-index: 40; align-items: center; justify-content: center; padding: 16px; }
 .modal-backdrop.show { display: flex; }
 .modal-box { background: var(--card); border: 1px solid #27272a; border-radius: 20px; padding: 18px; width: 100%; max-width: 380px; max-height: 80vh; overflow-y: auto; }
@@ -277,6 +280,7 @@ textarea { resize: vertical; min-height: 85px; }
 </style>
 </head>
 <body>
+
 
   <div id="global-top-bar">
   <div class="top-search-bar">
@@ -332,10 +336,6 @@ textarea { resize: vertical; min-height: 85px; }
     <input type="text" id="c-name" placeholder="Character Name...">
   </div>
   <div class="form-group">
-    <label>Creator Name <span>Shown under character name</span></label>
-    <input type="text" id="c-creator" placeholder="Your nickname (e.g. Herani...)">
-  </div>
-  <div class="form-group">
     <label>Gender <span>Category Filter</span></label>
     <select id="c-gender">
       <option value="Male">Male</option>
@@ -344,7 +344,7 @@ textarea { resize: vertical; min-height: 85px; }
   </div>
   <div class="form-group">
     <label>Intro <span>Opening Message</span></label>
-    <textarea id="c-intro" dir="ltr" placeholder="Looks at you calmly Where are your parents?"></textarea>
+    <textarea id="c-intro" dir="ltr" placeholder="Write the opening scene and first message..."></textarea>
   </div>
   <div class="form-group">
     <label>Personality <span>Traits & Backstory (Unlimited)</span></label>
@@ -363,10 +363,11 @@ textarea { resize: vertical; min-height: 85px; }
     <input type="text" id="c-tags" placeholder="Drama, Dark Romance, CEO, Possessive">
   </div>
   <div style="display:flex; gap:8px; margin-top:6px;">
-    <button class="primary-yellow" style="flex:1;" onclick="saveCharacter()">Save Character</button>
+    <button class="primary-accent" style="flex:1;" onclick="saveCharacter()">Save Character</button>
     <button id="del-btn" class="danger" style="display:none;" onclick="deleteCharacter()">Delete</button>
   </div>
 </div>
+
 
   <div id="me-screen" class="screen">
   <div class="cloud-box">
@@ -379,7 +380,7 @@ textarea { resize: vertical; min-height: 85px; }
       <div class="form-group" style="margin-bottom:8px;"><input type="email" id="auth-email" placeholder="Email address..."></div>
       <div class="form-group" style="margin-bottom:10px;"><input type="password" id="auth-pass" placeholder="Password (min 6 chars)..."></div>
       <div style="display:flex; gap:8px;">
-        <button class="primary-yellow" style="flex:1;" onclick="cloudLogin()">Sign In</button>
+        <button class="primary-accent" style="flex:1;" onclick="cloudLogin()">Sign In</button>
         <button class="secondary" style="flex:1;" onclick="cloudSignUp()">Create Account</button>
       </div>
     </div>
@@ -396,9 +397,10 @@ textarea { resize: vertical; min-height: 85px; }
   <h3 style="color:#fff; margin-bottom:10px; font-size:1rem;">👤 My Characters</h3>
   <div class="grid" id="my-chars-list" style="margin-bottom:20px;"></div>
 
-  <h3 style="color:#fff; margin-bottom:10px; font-size:1rem; border-top:1px solid #27272a; padding-top:14px;">⚙️ Settings & API Key</h3>
+  <h3 style="color:#fff; margin-bottom:10px; font-size:1rem; border-top:1px solid #27272a; padding-top:14px;">⚙️ Profile, Settings & API Key</h3>
+  <div class="form-group"><label>My Name <span>Bots will call you by this name & show it as creator</span></label><input type="text" id="user-name" placeholder="Enter your name (e.g. Herani)..."></div>
+  <div class="form-group"><label>My Persona <span>Your appearance, role & traits</span></label><textarea id="user-persona" dir="ltr" placeholder="Your appearance, backstory, and personality traits..."></textarea></div>
   <div class="form-group"><label>OpenRouter API Key</label><input type="password" id="api-key" placeholder="sk-or-v1-..."></div>
-  <div class="form-group"><label>My Persona</label><textarea id="user-persona" dir="ltr" placeholder="Your name, appearance, and personality traits..."></textarea></div>
   <div class="form-group">
     <label>Select Free Model (Uncensored)</label>
     <select id="model-select" dir="ltr" onchange="syncModelInput()">
@@ -411,7 +413,7 @@ textarea { resize: vertical; min-height: 85px; }
   </div>
   <div class="form-group"><label>Active Model ID</label><input type="text" id="model-id" dir="ltr" value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free"></div>
   <div class="form-group"><label>Creativity / Temperature (0.8 - 1.1)</label><input type="number" id="temp" step="0.1" min="0.1" max="1.5" value="0.95"></div>
-  <button class="primary-yellow" onclick="saveSettings()">Save Settings</button>
+  <button class="primary-accent" onclick="saveSettings()">Save Settings</button>
 </div>
 
 <div id="chat-screen" class="screen" onclick="closeChatMenu()">
@@ -440,6 +442,7 @@ textarea { resize: vertical; min-height: 85px; }
         <option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek Chat V3</option>
         <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct</option>
       </select>
+      <button class="secondary" onclick="openMemoryModal()">🧠 Chat Memory (Lorebook)</button>
       <button class="secondary" onclick="openHistoryModal()">📜 Chat History (Deleted)</button>
       <button class="danger" onclick="resetChat()">🗑️ Reset Chat</button>
     </div>
@@ -451,6 +454,18 @@ textarea { resize: vertical; min-height: 85px; }
       <textarea id="user-input" dir="ltr" rows="1" placeholder="Message" onkeydown="handleEnterSend(event)"></textarea>
       <button class="pill-icon-btn" onclick="insertAsterisks()" title="Action Asterisks">**</button>
       <button class="pill-send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<div id="memory-modal" class="modal-backdrop" onclick="closeMemoryModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 style="color:#fff; margin-bottom:6px; font-size:1rem;">🧠 Chat Memory (Lorebook)</h3>
+    <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">Write key facts, secrets, or current location. The character will always remember this.</p>
+    <textarea id="chat-memory-input" dir="ltr" style="width:100%; min-height:130px; margin-bottom:10px;" placeholder="e.g. We are currently in Paris. He doesn't know I am a detective..."></textarea>
+    <div style="display:flex; gap:8px;">
+      <button class="primary-accent" style="flex:1;" onclick="saveMemory()">Save Memory</button>
+      <button class="secondary" onclick="closeMemoryModal()">Close</button>
     </div>
   </div>
 </div>
@@ -484,21 +499,10 @@ try {
 
 let currentUser = null;
 
-['v2_chars', 'v2_chats', 'v2_history'].forEach(k => {
-  if (localStorage.getItem('luma_' + k) && !localStorage.getItem('juno_' + k)) {
-    localStorage.setItem('juno_' + k, localStorage.getItem('luma_' + k));
-  }
-});
-if (localStorage.getItem('luma_interests') && !localStorage.getItem('juno_interests')) {
-  localStorage.setItem('juno_interests', localStorage.getItem('luma_interests'));
-}
-if (localStorage.getItem('luma_persona') && !localStorage.getItem('juno_persona')) {
-  localStorage.setItem('juno_persona', localStorage.getItem('luma_persona'));
-}
-
 let myCharacters = JSON.parse(localStorage.getItem('juno_v2_chars') || '[]');
 let publicCharacters = [];
 let chats = JSON.parse(localStorage.getItem('juno_v2_chats') || '{}');
+let chatMemories = JSON.parse(localStorage.getItem('juno_v2_memories') || '{}');
 let deletedHistory = JSON.parse(localStorage.getItem('juno_v2_history') || '{}');
 let myInterests = JSON.parse(localStorage.getItem('juno_interests') || '["Explore","Trending","RPG","Romance","Drama","Dark Romance","Fantasy","CEO","Mafia","Possessive"]');
 let activeCharId = null;
@@ -517,9 +521,9 @@ if (myCharacters.length === 0) {
   myCharacters.push({
     id: 'default_kieran',
     name: 'Kieran Blackwood',
-    creator: 'Herani',
+    creator: localStorage.getItem('juno_user_name') || 'Herani',
     gender: 'Male',
-    intro: '"...Where are your parents?"\n\nThe child didn\'t answer.\n\nInstead...\n\nThey tilted their head.\n\nAs they did, the collar of their shirt slipped slightly.\n\nJust enough for the afternoon sunlight to reveal a small crescent-shaped birthmark at the back of their neck.\n\nKieran froze.\n\nThe tapping of his fingers stopped.\n\nFor the first time in years...\n\nThe unshakable CEO looked genuinely stunned.',
+    intro: 'The heavy oak doors of the penthouse study clicked shut. Kieran didn\'t look up from the documents spread across his desk, his silver pen tapping a slow, rhythmic beat against the mahogany.\n\n*"You\'re late,"* he said, his voice cool and measured as his sharp gaze finally lifted to meet yours.',
     personality: 'You are Kieran Blackwood, a cold, calculating, wealthy CEO with a hidden past. Write long, immersive, multi-paragraph responses.',
     visibility: 'public',
     tags: ['Drama', 'CEO', 'Secretive'],
@@ -729,6 +733,7 @@ function renderActiveChats() {
   });
 }
 
+
     function previewImg(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -758,7 +763,6 @@ function openCreate(editId = null) {
     const char = myCharacters.find(c => c.id === editId);
     if (!char) return;
     document.getElementById('c-name').value = char.name || '';
-    document.getElementById('c-creator').value = char.creator || '';
     document.getElementById('c-gender').value = char.gender || 'Male';
     document.getElementById('c-intro').value = char.intro || '';
     document.getElementById('c-personality').value = char.personality || '';
@@ -776,7 +780,6 @@ function openCreate(editId = null) {
     delBtn.style.display = 'block';
   } else {
     document.getElementById('c-name').value = '';
-    document.getElementById('c-creator').value = '';
     document.getElementById('c-gender').value = 'Male';
     document.getElementById('c-intro').value = '';
     document.getElementById('c-personality').value = '';
@@ -791,15 +794,23 @@ function openCreate(editId = null) {
   switchTab('create-screen');
 }
 
+function getCreatorName() {
+  const savedName = (localStorage.getItem('juno_user_name') || '').trim();
+  if (savedName) return savedName;
+  if (currentUser && currentUser.email) return currentUser.email.split('@')[0];
+  return 'Creator';
+}
+
 async function saveCharacter() {
   const name = document.getElementById('c-name').value.trim();
   if (!name) return alert('Please enter a character name.');
 
   const editId = document.getElementById('edit-id').value;
+  const autoCreator = getCreatorName();
   const charObj = {
     id: editId || 'char_' + Date.now(),
     name,
-    creator: document.getElementById('c-creator').value.trim() || 'Creator',
+    creator: autoCreator,
     gender: document.getElementById('c-gender').value,
     intro: document.getElementById('c-intro').value.trim(),
     personality: document.getElementById('c-personality').value.trim() || `You are ${name}.`,
@@ -854,8 +865,9 @@ async function deleteCharacter() {
 }
 
 function loadSettingsUI() {
-  document.getElementById('api-key').value = localStorage.getItem('or_key') || '';
+  document.getElementById('user-name').value = localStorage.getItem('juno_user_name') || '';
   document.getElementById('user-persona').value = localStorage.getItem('juno_persona') || '';
+  document.getElementById('api-key').value = localStorage.getItem('or_key') || '';
   const savedModel = localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free';
   document.getElementById('model-id').value = savedModel;
   document.getElementById('temp').value = localStorage.getItem('or_temp') || '0.95';
@@ -867,8 +879,9 @@ function syncModelInput() {
 }
 
 function saveSettings() {
-  localStorage.setItem('or_key', document.getElementById('api-key').value.trim());
+  localStorage.setItem('juno_user_name', document.getElementById('user-name').value.trim());
   localStorage.setItem('juno_persona', document.getElementById('user-persona').value.trim());
+  localStorage.setItem('or_key', document.getElementById('api-key').value.trim());
   localStorage.setItem('or_model', document.getElementById('model-id').value.trim());
   localStorage.setItem('or_temp', document.getElementById('temp').value);
   pushCloudBackup(true);
@@ -933,6 +946,25 @@ function handleEnterSend(e) {
   }
 }
 
+
+    function openMemoryModal() {
+  closeChatMenu();
+  document.getElementById('chat-memory-input').value = chatMemories[activeCharId] || '';
+  document.getElementById('memory-modal').classList.add('show');
+}
+
+function closeMemoryModal() {
+  document.getElementById('memory-modal').classList.remove('show');
+}
+
+function saveMemory() {
+  chatMemories[activeCharId] = document.getElementById('chat-memory-input').value.trim();
+  localStorage.setItem('juno_v2_memories', JSON.stringify(chatMemories));
+  pushCloudBackup(true);
+  closeMemoryModal();
+  alert('Memory saved! 🧠');
+}
+
 function resetChat() {
   closeChatMenu();
   if (!confirm('Reset chat? Current conversation will be saved in Chat History.')) return;
@@ -948,7 +980,7 @@ function resetChat() {
   renderMessages();
 }
 
-    function openHistoryModal() {
+function openHistoryModal() {
   closeChatMenu();
   const list = document.getElementById('history-list');
   const items = deletedHistory[activeCharId] || [];
@@ -1012,7 +1044,7 @@ function toggleMenu(idx) {
   document.querySelectorAll('.msg-menu').forEach((m, i) => { m.style.display = (i === idx && m.style.display !== 'flex') ? 'flex' : 'none'; });
 }
 
-function formatNarrative(text) {
+    function formatNarrative(text) {
   let safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   safe = safe.replace(/"([^"]+)"/g, '<strong style="color:#ffffff; font-weight:600;">"$1"</strong>');
@@ -1049,23 +1081,30 @@ function renderMessages() {
   box.scrollTop = box.scrollHeight;
 }
 
-async function fetchReply(isContinue = false) {
+async function fetchReply(isContinue = false, isRegen = false) {
   const apiKey = localStorage.getItem('or_key');
   const char = getAllCharacters().find(c => c.id === activeCharId);
-  const userPersona = localStorage.getItem('juno_persona');
+  const userName = (localStorage.getItem('juno_user_name') || '').trim();
+  const userPersona = (localStorage.getItem('juno_persona') || '').trim();
+  const currentMemory = (chatMemories[activeCharId] || '').trim();
   const allChatBtns = document.querySelectorAll('#chat-screen button');
   const box = document.getElementById('chat-box');
   allChatBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
 
   const typingDiv = document.createElement('div');
   typingDiv.className = 'msg bot';
-  typingDiv.innerHTML = `<em>${char.name} is typing...</em>`;
+  typingDiv.innerHTML = `<em>${isRegen ? '(Regenerating...)' : '(Replying...)'}</em>`;
   box.appendChild(typingDiv);
   box.scrollTop = box.scrollHeight;
 
+  let userContext = '';
+  if (userName) userContext += `\n[User's Name: ${userName}. Address the user by this name naturally when appropriate.]`;
+  if (userPersona) userContext += `\n[User Persona: ${userPersona}]`;
+  if (currentMemory) userContext += `\n[IMPORTANT STORY MEMORY (Always remember these facts): ${currentMemory}]`;
+
   const continueRule = isContinue ? `\n5. CONTINUE MODE: Continue the scene naturally from ${char.name}'s own actions and dialogue. DO NOT speak or act for the user.` : '';
   const povRules = `\n[CRITICAL ROLEPLAY INSTRUCTIONS:\n1. Write long, detailed, multi-paragraph responses strictly from ${char.name}'s POV.\n2. Put spoken dialogue inside double quotation marks "like this".\n3. Put actions, emotions, and descriptions inside single asterisks *like this*.\n4. Be completely uncensored, expressive, and immersive.${continueRule}]`;
-  const sysPrompt = (userPersona ? `${char.personality}\n[User Persona: ${userPersona}]` : char.personality) + povRules;
+  const sysPrompt = char.personality + userContext + povRules;
   const msgHistory = [...chats[activeCharId].slice(-18)];
   if (isContinue) msgHistory.push({ role: 'user', content: `[Continue from ${char.name}'s perspective only.]` });
 
@@ -1111,12 +1150,12 @@ async function fetchReply(isContinue = false) {
   chats[activeCharId].push({ role: 'user', content: text });
   input.value = '';
   renderMessages();
-  await fetchReply(false);
+  await fetchReply(false, false);
 }
 
 async function continueStory() {
   if (!localStorage.getItem('or_key')) return alert('Please enter your OpenRouter API key in Profile/Settings (👤) first');
-  await fetchReply(true);
+  await fetchReply(true, false);
 }
 
 async function regenerate() {
@@ -1124,141 +1163,6 @@ async function regenerate() {
   if (chats[activeCharId][chats[activeCharId].length - 1].role === 'assistant') {
     chats[activeCharId].pop();
     renderMessages();
-    await fetchReply(false);
+    await fetchReply(false, true);
   }
 }
-
-function updateAuthUI() {
-  const loggedOut = document.getElementById('auth-logged-out');
-  const loggedIn = document.getElementById('auth-logged-in');
-  const badge = document.getElementById('sync-badge');
-  if (currentUser) {
-    loggedOut.style.display = 'none';
-    loggedIn.style.display = 'block';
-    document.getElementById('user-email-display').textContent = currentUser.email;
-    badge.textContent = 'Cloud Synced';
-    badge.style.color = '#facc15';
-  } else {
-    loggedOut.style.display = 'block';
-    loggedIn.style.display = 'none';
-    badge.textContent = 'Local Mode';
-    badge.style.color = 'var(--muted)';
-  }
-}
-
-async function cloudLogin() {
-  if (!sb) return alert('Supabase connection not initialized.');
-  const email = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-pass').value;
-  const { data, error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) return alert(error.message);
-  currentUser = data.user;
-  updateAuthUI();
-  await pullCloudBackup(false);
-}
-
-async function cloudSignUp() {
-  if (!sb) return alert('Supabase connection not initialized.');
-  const email = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-pass').value;
-  const { data, error } = await sb.auth.signUp({ email, password });
-  if (error) return alert(error.message);
-  alert('Account created! Check your email or sign in now.');
-}
-
-async function cloudLogout() {
-  if (sb) await sb.auth.signOut();
-  currentUser = null;
-  updateAuthUI();
-}
-
-async function pushCloudBackup(silent = false) {
-  if (!sb || !currentUser) return;
-  try {
-    const { error } = await sb.from('user_backups').upsert({
-      user_id: currentUser.id,
-      characters: myCharacters,
-      chats: chats,
-      deleted_history: deletedHistory,
-      settings: {
-        or_key: localStorage.getItem('or_key') || '',
-        juno_persona: localStorage.getItem('juno_persona') || '',
-        or_model: localStorage.getItem('or_model') || '',
-        or_temp: localStorage.getItem('or_temp') || '0.95'
-      },
-      updated_at: new Date().toISOString()
-    });
-    if (error) throw error;
-    if (!silent) alert('Synced to cloud! ☁️');
-  } catch (e) {
-    if (!silent) alert('Sync failed: ' + (e.message || 'Check database permissions.'));
-  }
-}
-
-async function pullCloudBackup(silent = false) {
-  if (!sb || !currentUser) return;
-  try {
-    const { data, error } = await sb.from('user_backups').select('*').eq('user_id', currentUser.id).single();
-    if (error) throw error;
-    if (data) {
-      if (data.characters) { myCharacters = data.characters; localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters)); }
-      if (data.chats) { chats = data.chats; localStorage.setItem('juno_v2_chats', JSON.stringify(chats)); }
-      if (data.deleted_history) { deletedHistory = data.deleted_history; localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory)); }
-      if (data.settings) {
-        if (data.settings.or_key) localStorage.setItem('or_key', data.settings.or_key);
-        if (data.settings.juno_persona) localStorage.setItem('juno_persona', data.settings.juno_persona);
-        if (data.settings.or_model) localStorage.setItem('or_model', data.settings.or_model);
-        if (data.settings.or_temp) localStorage.setItem('or_temp', data.settings.or_temp);
-      }
-      renderChars();
-      renderMyChars();
-      loadSettingsUI();
-      if (!silent) alert('Restored from cloud! ⬇️');
-    }
-  } catch (e) {
-    if (!silent) alert('No cloud backup found yet.');
-  }
-}
-
-async function fetchPublicCharacters() {
-  if (!sb) return;
-  try {
-    const { data } = await sb.from('public_characters').select('*').order('created_at', { ascending: false });
-    if (data) {
-      publicCharacters = data.map(row => ({
-        id: row.id,
-        userId: row.user_id,
-        creator: row.creator_name || 'Creator',
-        name: row.name,
-        intro: row.intro,
-        personality: row.personality,
-        gender: row.gender || 'Male',
-        visibility: 'public',
-        tags: row.tags || [],
-        img: row.img || '',
-        chatsCount: row.chats_count || 10
-      }));
-    }
-  } catch (e) {}
-}
-
-async function initCloudAuth() {
-  renderTopTabs();
-  renderChars();
-  if (!sb) return;
-  await fetchPublicCharacters();
-  const { data } = await sb.auth.getSession();
-  if (data?.session?.user) {
-    currentUser = data.session.user;
-    updateAuthUI();
-    await pullCloudBackup(true);
-  }
-  renderTopTabs();
-  renderChars();
-}
-
-initCloudAuth();
-switchTab('explore-screen');
-</script>
-</body>
-</html>
