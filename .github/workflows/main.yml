@@ -39,7 +39,7 @@ jobs:
           npx cap copy android
           cat << 'EOF' > icon.svg
           <svg xmlns="http://w3.org" viewBox="0 0 512 512">
-            <rect width="512" height="512" rx="110" fill="#131316"/>
+            <rect width="512" height="512" fill="#131316"/>
             <path d="M288 112a144 144 0 1 0 112 232 112 112 0 1 1-112-232z" fill="#d8b4fe"/>
             <polygon points="352,130 360,152 382,160 360,168 352,190 344,168 322,160 344,152" fill="#f3e8ff"/>
             <text x="320" y="305" fill="#e9d5ff" font-family="Georgia, serif" font-weight="bold" font-size="115">J</text>
@@ -48,6 +48,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y librsvg2-bin
           rsvg-convert -w 512 -h 512 icon.svg -o icon.png
           for dir in android/app/src/main/res/mipmap-*; do
+            rm -f "$dir"/*.webp "$dir"/*.png
             cp icon.png "$dir/ic_launcher.png"
             cp icon.png "$dir/ic_launcher_round.png"
             cp icon.png "$dir/ic_launcher_foreground.png"
