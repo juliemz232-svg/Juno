@@ -9,7 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Juno Chat">
 <title>Juno Chat</title>
-<script src="https://jsdelivr.net"></script>
+<script>
+document.write('<scr' + 'ipt src="https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
+</script>
 <style>
 :root {
   --bg: #09090b;
@@ -262,7 +264,7 @@ textarea { resize: vertical; min-height: 85px; }
 .msg em { color: #f3e8ff; font-style: italic; font-weight: 500; }
 .chat-input-wrap-v2 { position: relative; z-index: 10; padding: 8px 12px 14px; background: linear-gradient(to top, rgba(9, 9, 11, 0.98) 65%, transparent); }
 .chat-pill-bar { background: rgba(28, 28, 33, 0.94); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 28px; padding: 5px 8px 5px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
-.chat-pill-bar textarea { flex: 1; background: transparent; border: none; color: #ffffff; min-height: 36px; max-height: 95px; padding: 7px 0; font-size: 0.92rem; resize: none; line-height: 1.4; }
+.chat-pill-bar textarea { flex: 1; background: transparent; border: none; color: #ffffff; min-height: 36px; max-height: 110px; padding: 7px 0; font-size: 0.92rem; resize: none; line-height: 1.4; }
 .pill-icon-btn { background: transparent; color: #a1a1aa; padding: 6px; border-radius: 50%; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
 .pill-send-btn { background: var(--accent); color: #09090b; width: 36px; height: 36px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; font-weight: 800; }
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: rgba(9, 9, 11, 0.92); backdrop-filter: blur(16px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 20; padding-bottom: 4px; }
@@ -338,8 +340,13 @@ textarea { resize: vertical; min-height: 85px; }
     </select>
   </div>
   <div class="form-group">
-    <label>Intro <span>Opening Message</span></label>
+    <label>Intro <span>Opening Message #1</span></label>
     <textarea id="c-intro" dir="ltr" placeholder="Write the opening scene and first message..."></textarea>
+  </div>
+  <div class="form-group">
+    <label>Alternate Greetings <span>Optional extra openings</span></label>
+    <div id="alt-greetings-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <button type="button" class="secondary" style="font-size:0.78rem; padding:7px 12px; align-self:flex-start;" onclick="addAltGreetingField('')">+ Add Alternate Greeting</button>
   </div>
   <div class="form-group">
     <label>Personality <span>Traits & Backstory (Unlimited)</span></label>
@@ -407,7 +414,12 @@ textarea { resize: vertical; min-height: 85px; }
   </div>
   <div class="form-group"><label>Active Model ID</label><input type="text" id="model-id" dir="ltr" value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free"></div>
   <div class="form-group"><label>Creativity / Temperature (0.8 - 1.1)</label><input type="number" id="temp" step="0.1" min="0.1" max="1.5" value="0.95"></div>
-  <button class="primary-accent" onclick="saveSettings()">Save Settings</button>
+  <button class="primary-accent" style="width:100%;" onclick="saveSettings()">Save Settings</button>
+  <div style="display:flex; gap:8px; margin-top:12px;">
+    <button class="secondary" style="flex:1; font-size:0.8rem;" onclick="exportBackupFile()">📥 Export File Backup</button>
+    <button class="secondary" style="flex:1; font-size:0.8rem;" onclick="document.getElementById('import-file').click()">📤 Import Backup</button>
+    <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importBackupFile(event)">
+  </div>
 </div>
 
 <div id="chat-screen" class="screen" onclick="closeChatMenu()">
@@ -480,7 +492,7 @@ textarea { resize: vertical; min-height: 85px; }
 </div>
 
   <script>
-const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_URL = ['https://', 'bcqxolbcbnnsdrwccnlu', '.supabase.co'].join('');
 const SUPABASE_KEY = 'sb_publishable_cdYxeaKfNyB2KzMbYy-PbQ_9jWqT3la';
 let sb = null;
 try {
@@ -517,6 +529,7 @@ if (myCharacters.length === 0) {
     creator: localStorage.getItem('juno_user_name') || 'Herani',
     gender: 'Male',
     intro: 'The heavy oak doors of the penthouse study clicked shut. Kieran didn\'t look up from the documents spread across his desk, his silver pen tapping a slow, rhythmic beat against the mahogany.\n\n*"You\'re late,"* he said, his voice cool and measured as his sharp gaze finally lifted to meet yours.',
+    altGreetings: [],
     personality: 'You are Kieran Blackwood, a cold, calculating, wealthy CEO with a hidden past. Write long, immersive, multi-paragraph responses.',
     visibility: 'public',
     tags: ['Drama', 'CEO', 'Secretive'],
@@ -731,13 +744,33 @@ function renderActiveChats() {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
-    tempImage = e.target.result;
-    const prev = document.getElementById('img-preview');
-    prev.src = tempImage;
-    prev.style.display = 'block';
-    document.getElementById('img-placeholder').style.display = 'none';
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 420;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      tempImage = canvas.toDataURL('image/jpeg', 0.78);
+      const prev = document.getElementById('img-preview');
+      prev.src = tempImage;
+      prev.style.display = 'block';
+      document.getElementById('img-placeholder').style.display = 'none';
+    };
+    img.src = e.target.result;
   };
   reader.readAsDataURL(file);
+}
+
+function addAltGreetingField(val = '') {
+  const list = document.getElementById('alt-greetings-list');
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex; gap:6px; align-items:flex-start;';
+  wrap.innerHTML = `<textarea class="alt-greeting-input" dir="ltr" style="flex:1; min-height:65px;" placeholder="Write alternative opening scene...">${val}</textarea>
+    <button type="button" class="danger" style="padding:8px 10px;" onclick="this.parentElement.remove()">✕</button>`;
+  list.appendChild(wrap);
 }
 
 function updateWordCount() {
@@ -750,6 +783,8 @@ function openCreate(editId = null) {
   document.getElementById('edit-id').value = editId || '';
   document.getElementById('create-screen-title').textContent = editId ? 'Edit Character' : 'Create Character';
   const delBtn = document.getElementById('del-btn');
+  const altList = document.getElementById('alt-greetings-list');
+  altList.innerHTML = '';
 
   if (editId) {
     const char = myCharacters.find(c => c.id === editId);
@@ -757,6 +792,7 @@ function openCreate(editId = null) {
     document.getElementById('c-name').value = char.name || '';
     document.getElementById('c-gender').value = char.gender || 'Male';
     document.getElementById('c-intro').value = char.intro || '';
+    (char.altGreetings || []).forEach(g => addAltGreetingField(g));
     document.getElementById('c-personality').value = char.personality || '';
     document.getElementById('c-visibility').value = char.visibility || 'public';
     document.getElementById('c-tags').value = (char.tags || []).join(', ');
@@ -799,12 +835,17 @@ async function saveCharacter() {
 
   const editId = document.getElementById('edit-id').value;
   const autoCreator = getCreatorName();
+  const altGreetings = Array.from(document.querySelectorAll('.alt-greeting-input'))
+    .map(el => el.value.trim())
+    .filter(Boolean);
+
   const charObj = {
     id: editId || 'char_' + Date.now(),
     name,
     creator: autoCreator,
     gender: document.getElementById('c-gender').value,
     intro: document.getElementById('c-intro').value.trim(),
+    altGreetings,
     personality: document.getElementById('c-personality').value.trim() || `You are ${name}.`,
     visibility: document.getElementById('c-visibility').value,
     tags: document.getElementById('c-tags').value.split(',').map(t => t.trim()).filter(Boolean),
@@ -839,9 +880,7 @@ async function saveCharacter() {
       } else {
         await sb.from('public_characters').delete().eq('id', charObj.id).eq('user_id', currentUser.id);
       }
-    } catch (e) {
-      console.error(e);
-    }
+    } catch (e) { console.error(e); }
   }
 
   await pushCloudBackup(true);
@@ -854,17 +893,13 @@ async function deleteCharacter() {
   myCharacters = myCharacters.filter(c => c.id !== editId);
   localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters));
   if (sb && currentUser) {
-    try {
-      await sb.from('public_characters').delete().eq('id', editId).eq('user_id', currentUser.id);
-    } catch (e) {
-      console.error(e);
-    }
+    try { await sb.from('public_characters').delete().eq('id', editId).eq('user_id', currentUser.id); } catch (e) {}
   }
   await pushCloudBackup(true);
   switchTab('explore-screen');
 }
 
-function loadSettingsUI() {
+    function loadSettingsUI() {
   document.getElementById('user-name').value = localStorage.getItem('juno_user_name') || '';
   document.getElementById('user-persona').value = localStorage.getItem('juno_persona') || '';
   document.getElementById('api-key').value = localStorage.getItem('or_key') || '';
@@ -888,7 +923,46 @@ function saveSettings() {
   alert('Settings saved! ✅');
 }
 
-    function openChat(id) {
+function exportBackupFile() {
+  const backup = {
+    chars: myCharacters,
+    chats: chats,
+    memories: chatMemories,
+    history: deletedHistory,
+    interests: myInterests,
+    userName: localStorage.getItem('juno_user_name') || '',
+    userPersona: localStorage.getItem('juno_persona') || ''
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `JunoChat_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importBackupFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.chars) { myCharacters = data.chars; localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters)); }
+      if (data.chats) { chats = data.chats; localStorage.setItem('juno_v2_chats', JSON.stringify(chats)); }
+      if (data.memories) { chatMemories = data.memories; localStorage.setItem('juno_v2_memories', JSON.stringify(chatMemories)); }
+      if (data.history) { deletedHistory = data.history; localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory)); }
+      if (data.interests) { myInterests = data.interests; localStorage.setItem('juno_interests', JSON.stringify(myInterests)); }
+      if (data.userName) localStorage.setItem('juno_user_name', data.userName);
+      if (data.userPersona) localStorage.setItem('juno_persona', data.userPersona);
+      renderTopTabs(); renderChars(); renderMyChars(); loadSettingsUI();
+      pushCloudBackup(true);
+      alert('Backup restored successfully! ✅');
+    } catch (err) { alert('Invalid backup file.'); }
+  };
+  reader.readAsText(file);
+}
+
+function openChat(id) {
   const char = getAllCharacters().find(c => c.id === id);
   if (!char) return;
   activeCharId = id;
@@ -905,12 +979,24 @@ function saveSettings() {
   document.getElementById('chat-bg').style.backgroundImage = char.img ? `url(${char.img})` : 'none';
 
   if (!chats[id] || chats[id].length === 0) {
-    chats[id] = char.intro ? [{ role: 'assistant', content: char.intro }] : [];
+    chats[id] = char.intro ? [{ role: 'assistant', content: char.intro, greetingIdx: 0 }] : [];
     localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
   }
 
   renderMessages();
   switchTab('chat-screen');
+}
+
+function switchGreeting(dir) {
+  const char = getAllCharacters().find(c => c.id === activeCharId);
+  if (!char) return;
+  const allGreetings = [char.intro, ...(char.altGreetings || [])].filter(Boolean);
+  if (allGreetings.length <= 1) return;
+  const curIdx = chats[activeCharId][0].greetingIdx || 0;
+  const nextIdx = (curIdx + dir + allGreetings.length) % allGreetings.length;
+  chats[activeCharId][0] = { role: 'assistant', content: allGreetings[nextIdx], greetingIdx: nextIdx };
+  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+  renderMessages();
 }
 
 function toggleChatMenu(e) {
@@ -937,6 +1023,12 @@ function insertAsterisks() {
   input.value = text.substring(0, start) + '*' + selected + '*' + text.substring(end);
   input.focus();
   input.selectionStart = input.selectionEnd = start + 1 + selected.length;
+  autoResizeInput(input);
+}
+
+function autoResizeInput(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 110) + 'px';
 }
 
 function handleEnterSend(e) {
@@ -946,15 +1038,13 @@ function handleEnterSend(e) {
   }
 }
 
-function openMemoryModal() {
+    function openMemoryModal() {
   closeChatMenu();
   document.getElementById('chat-memory-input').value = chatMemories[activeCharId] || '';
   document.getElementById('memory-modal').classList.add('show');
 }
 
-function closeMemoryModal() {
-  document.getElementById('memory-modal').classList.remove('show');
-}
+function closeMemoryModal() { document.getElementById('memory-modal').classList.remove('show'); }
 
 function saveMemory() {
   chatMemories[activeCharId] = document.getElementById('chat-memory-input').value.trim();
@@ -973,7 +1063,7 @@ function resetChat() {
     localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory));
   }
   const char = getAllCharacters().find(c => c.id === activeCharId);
-  chats[activeCharId] = char.intro ? [{ role: 'assistant', content: char.intro }] : [];
+  chats[activeCharId] = char.intro ? [{ role: 'assistant', content: char.intro, greetingIdx: 0 }] : [];
   localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
   pushCloudBackup(true);
   renderMessages();
@@ -1043,7 +1133,7 @@ function toggleMenu(idx) {
   document.querySelectorAll('.msg-menu').forEach((m, i) => { m.style.display = (i === idx && m.style.display !== 'flex') ? 'flex' : 'none'; });
 }
 
-    function formatNarrative(text) {
+function formatNarrative(text) {
   let safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   safe = safe.replace(/"([^"]+)"/g, '<strong style="color:#ffffff; font-weight:600;">"$1"</strong>');
@@ -1054,6 +1144,9 @@ function renderMessages() {
   const box = document.getElementById('chat-box');
   box.innerHTML = '';
   const list = chats[activeCharId] || [];
+  const char = getAllCharacters().find(c => c.id === activeCharId);
+  const allGreetings = char ? [char.intro, ...(char.altGreetings || [])].filter(Boolean) : [];
+
   list.forEach((m, idx) => {
     const div = document.createElement('div');
     div.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');
@@ -1072,15 +1165,25 @@ function renderMessages() {
 
     if (m.role === 'assistant' && idx === list.length - 1) {
       const bottomActions = document.createElement('div');
-      bottomActions.style.cssText = 'display:flex; gap:8px; align-self:flex-start; margin-top:-4px; margin-bottom:4px; padding-left:4px;';
-      bottomActions.innerHTML = `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="continueStory()" title="Continue">⏩</button> ${list.length > 1 ? `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="regenerate()" title="Regenerate">🔄</button>` : ''}`;
+      bottomActions.style.cssText = 'display:flex; gap:8px; align-items:center; align-self:flex-start; margin-top:-4px; margin-bottom:4px; padding-left:4px;';
+      let html = `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="continueStory()" title="Continue">⏩</button>`;
+      if (list.length > 1) {
+        html += `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="regenerate()" title="Regenerate">🔄</button>`;
+      }
+      if (list.length === 1 && allGreetings.length > 1) {
+        const curG = (m.greetingIdx || 0) + 1;
+        html += `<button class="secondary" style="padding:5px 10px; font-size:0.75rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="switchGreeting(-1)">◀</button>` +
+                `<span style="font-size:0.72rem; color:var(--muted); font-weight:700;">${curG}/${allGreetings.length}</span>` +
+                `<button class="secondary" style="padding:5px 10px; font-size:0.75rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="switchGreeting(1)">▶</button>`;
+      }
+      bottomActions.innerHTML = html;
       box.appendChild(bottomActions);
     }
   });
   box.scrollTop = box.scrollHeight;
 }
 
-async function fetchReply(isContinue = false, isRegen = false) {
+    async function fetchReply(isContinue = false, isRegen = false) {
   const apiKey = localStorage.getItem('or_key');
   const char = getAllCharacters().find(c => c.id === activeCharId);
   const userName = (localStorage.getItem('juno_user_name') || '').trim();
@@ -1148,6 +1251,7 @@ async function sendMessage() {
   if (!localStorage.getItem('or_key')) return alert('Please enter your OpenRouter API key in Profile/Settings (👤) first');
   chats[activeCharId].push({ role: 'user', content: text });
   input.value = '';
+  input.style.height = 'auto';
   renderMessages();
   await fetchReply(false, false);
 }
@@ -1166,7 +1270,7 @@ async function regenerate() {
   }
 }
 
-    async function cloudLogin() {
+async function cloudLogin() {
   if (!sb) return alert('Supabase client not initialized.');
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-pass').value;
@@ -1229,33 +1333,24 @@ async function pushCloudBackup(silent = false) {
     const { error } = await sb.from('user_backups').upsert(payload);
     if (error && !silent) alert('Sync error: ' + error.message);
     else if (!silent) alert('Synced to cloud! ☁️✅');
-  } catch (e) {
-    if (!silent) alert('Sync failed.');
-  }
+  } catch (e) { if (!silent) alert('Sync failed.'); }
 }
 
 async function pullCloudBackup(silent = false) {
   if (!sb || !currentUser) return;
   try {
     const { data, error } = await sb.from('user_backups').select('*').eq('user_id', currentUser.id).single();
-    if (error) {
-      if (!silent) alert('No cloud backup found.');
-      return;
-    }
+    if (error) { if (!silent) alert('No cloud backup found.'); return; }
     if (data) {
       if (data.chars) { myCharacters = data.chars; localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters)); }
       if (data.chats) { chats = data.chats; localStorage.setItem('juno_v2_chats', JSON.stringify(chats)); }
       if (data.memories) { chatMemories = data.memories; localStorage.setItem('juno_v2_memories', JSON.stringify(chatMemories)); }
       if (data.history) { deletedHistory = data.history; localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory)); }
       if (data.interests) { myInterests = data.interests; localStorage.setItem('juno_interests', JSON.stringify(myInterests)); }
-      renderTopTabs();
-      renderChars();
-      renderMyChars();
+      renderTopTabs(); renderChars(); renderMyChars();
       if (!silent) alert('Restored from cloud! ⬇️✅');
     }
-  } catch (e) {
-    if (!silent) alert('Restore failed.');
-  }
+  } catch (e) { if (!silent) alert('Restore failed.'); }
 }
 
 async function loadPublicCharacters() {
@@ -1277,14 +1372,14 @@ async function loadPublicCharacters() {
       }));
       renderChars();
     }
-  } catch (e) {
-    console.error('Public chars fetch error:', e);
-  }
+  } catch (e) { console.error('Public chars fetch error:', e); }
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
   renderTopTabs();
   renderChars();
+  const chatInput = document.getElementById('user-input');
+  if (chatInput) chatInput.addEventListener('input', () => autoResizeInput(chatInput));
   if (sb) {
     try {
       const { data } = await sb.auth.getSession();
@@ -1293,9 +1388,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         updateAuthUI();
       }
       await loadPublicCharacters();
-    } catch (e) {
-      console.error(e);
-    }
+    } catch (e) { console.error(e); }
   }
 });
 </script>
