@@ -23,7 +23,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-
       - name: Prepare Web Files & Custom Icon
         run: |
           mkdir -p www assets
@@ -32,14 +31,38 @@ jobs:
           printf '<svg xmlns="http://%s/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#131316"/><path d="M576 224a288 288 0 1 0 224 464 224 224 0 1 1-224-464z" fill="#d8b4fe"/><polygon points="704,260 720,304 764,320 720,336 704,380 688,336 644,320 688,304" fill="#f3e8ff"/><text x="640" y="610" fill="#e9d5ff" font-family="sans-serif" font-weight="bold" font-size="230">J</text></svg>' "www.w3.org" > assets/icon.svg
           sudo apt-get update && sudo apt-get install -y librsvg2-bin
           rsvg-convert -w 1024 -h 1024 assets/icon.svg -o assets/icon.png
-
+          cp assets/icon.png assets/splash.png
       - name: Build Android APK
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
           npx cap init "Juno Chat" "com.junochat.app" --web-dir=www
+          
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.junochat.app",
+            "appName": "Juno Chat",
+            "webDir": "www",
+            "backgroundColor": "#09090b",
+            "plugins": {
+              "SplashScreen": {
+                "launchShowDuration": 800,
+                "launchAutoHide": true,
+                "backgroundColor": "#09090b",
+                "showSpinner": false
+              }
+            }
+          }
+          EOF
+
           npx cap add android
-          npx capacitor-assets generate --android --iconBackgroundColor '#131316'
+          npx capacitor-assets generate --android --iconBackgroundColor '#131316' --splashBackgroundColor '#09090b'
+          
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />|' "$MANIFEST"
+          
+          STYLES="android/app/src/main/res/values/styles.xml"
+          sed -i 's|</style>|    <item name="android:windowBackground">#09090b</item>\n    </style>|' "$STYLES"
           npx cap copy android
           cd android
           chmod +x gradlew
