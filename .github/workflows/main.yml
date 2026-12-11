@@ -21,21 +21,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Initialize Capacitor App
+      - name: Prepare Web Files
         run: |
-          mkdir www
-          cp index.html www/index.html
+          mkdir -p www
+          HTML_FILE=$(find . -maxdepth 2 -name "*.html" | head -n 1)
+          cp "$HTML_FILE" www/index.html
+
+      - name: Build Android APK
+        run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Juno Chat" "com.junochat.app" --web-dir=www
           npx cap add android
           npx cap copy android
-
-      - name: Build Debug APK
-        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
