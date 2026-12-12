@@ -506,7 +506,6 @@ textarea { resize: vertical; min-height: 85px; }
   <h3 style="color:#fff; margin-bottom:12px; font-size:1.05rem;">Active Chats</h3>
   <div id="active-chats-list"></div>
 </div>
-
 <div id="create-screen" class="screen">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
     <h3 id="create-screen-title" style="color:#fff;">Create Character</h3>
@@ -528,6 +527,7 @@ textarea { resize: vertical; min-height: 85px; }
       <button type="button" id="remove-img-btn" class="danger" style="display:none; padding:6px 12px; border-radius:20px; font-size:0.75rem;" onclick="clearPreviewImg()">✕ Remove</button>
     </div>
   </div>
+
   <div class="form-group">
     <label>Name <span>Character Name</span></label>
     <input type="text" id="c-name" placeholder="Character Name...">
@@ -569,7 +569,6 @@ textarea { resize: vertical; min-height: 85px; }
     <button id="del-btn" class="danger" style="display:none;" onclick="deleteCharacter()">Delete</button>
   </div>
 </div>
-
 <div id="me-screen" class="screen">
   <div class="cloud-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -594,6 +593,7 @@ textarea { resize: vertical; min-height: 85px; }
       </div>
     </div>
   </div>
+
   <h3 style="color:#fff; margin-bottom:10px; font-size:1rem;">👤 My Characters</h3>
   <div class="grid" id="my-chars-list" style="margin-bottom:20px;"></div>
 
@@ -620,7 +620,6 @@ textarea { resize: vertical; min-height: 85px; }
     <input type="file" id="import-file" accept=".json" class="file-input-hidden" onchange="importBackupFile(event)">
   </div>
 </div>
-
 <div id="chat-screen" class="screen" onclick="closeChatMenu()">
   <div id="chat-bg"></div>
   <div id="chat-ambient-top"></div>
@@ -735,6 +734,24 @@ const DISCOVER_GROUPS = {
   "Identity": ["Student", "YoungAdult", "Teenager", "Worker", "Wealthy", "Aristocrat", "Adult", "Mafia", "CEO", "Leader", "Husband", "Criminal", "Idol", "Heir"]
 };
 
+if (myCharacters.length === 0 && !localStorage.getItem('juno_demo_seeded')) {
+  myCharacters.push({
+    id: 'demo_julian',
+    name: 'Julian Vance',
+    creator: localStorage.getItem('juno_user_name') || 'Herani',
+    gender: 'Male',
+    intro: 'Rain tapped steadily against the fogged glass of the corner café. Julian closed his worn leather notebook, his dark eyes lifting to meet yours across the dimly lit table.\n\n*"You always show up right when the story gets complicated,"* he murmured, sliding a warm cup of coffee toward your side of the table.',
+    altGreetings: [
+      'The heavy wooden door of the library creaked open. Julian stood beside the tall bookshelves, holding a silver key between his fingers.\n\n*"I kept this safe for you,"* he said quietly, stepping closer as thunder rumbled outside.'
+    ],
+    personality: 'You are Julian Vance, a thoughtful, mysterious novelist with a calm voice and a deeply observant nature. Write vivid, emotional, multi-paragraph roleplay responses.',
+    visibility: 'public',
+    tags: ['Drama', 'Romance', 'Secretive'],
+    img: ''
+  });
+  localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters));
+  localStorage.setItem('juno_demo_seeded', 'true');
+}
 function getRealMsgCount(charId) {
   const msgs = chats[charId];
   if (!msgs || !Array.isArray(msgs)) return 0;
@@ -777,6 +794,7 @@ function switchTab(screenId) {
     loadSettingsUI();
   }
 }
+
 function renderTopTabs() {
   const container = document.getElementById('top-cat-tabs');
   if (!container) return;
@@ -804,7 +822,6 @@ function toggleInterestsScreen() {
     switchTab('interests-screen');
   }
 }
-
 function renderInterestsGrid() {
   const myGrid = document.getElementById('my-interests-grid');
   myGrid.innerHTML = '';
@@ -851,6 +868,7 @@ function renderInterestsGrid() {
     discCont.appendChild(grid);
   });
 }
+
 function buildCharCard(char, allowEdit = false) {
   const card = document.createElement('div');
   card.className = 'char-card';
@@ -870,7 +888,6 @@ function buildCharCard(char, allowEdit = false) {
   </div>`;
   return card;
 }
-
 function renderChars() {
   const grid = document.getElementById('char-list');
   if (!grid) return;
@@ -905,6 +922,7 @@ function renderChars() {
     grid.appendChild(buildCharCard(c, isMine));
   });
 }
+
 function renderMyChars() {
   const grid = document.getElementById('my-chars-list');
   if (!grid) return;
@@ -929,7 +947,12 @@ function renderActiveChats() {
   const activeIds = Object.keys(chats).filter(id => chats[id] && chats[id].length > 0);
 
   if (activeIds.length === 0) {
-    listEl.innerHTML = '<p style="color:var(--muted); font-size:0.85rem; text-align:center; margin-top:30px;">No active conversations yet. Pick a character from Explore to start chatting!</p>';
+    listEl.innerHTML = `
+      <div class="empty-state-card" style="margin-top:36px;" onclick="switchTab('explore-screen')">
+        <div class="empty-plus-circle" style="font-size:1.45rem;">💬</div>
+        <div style="font-size:1.05rem; font-weight:800; color:#ffffff; margin-bottom:6px;">No Active Chats Yet</div>
+        <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">Your conversations will appear here. Start chatting with a character or tap <strong style="color:var(--accent);">+</strong> to create your own!</div>
+      </div>`;
     return;
   }
 
@@ -948,7 +971,6 @@ function renderActiveChats() {
     listEl.appendChild(item);
   });
 }
-
 function clearPreviewImg() {
   tempImage = '';
   const input = document.getElementById('c-img');
@@ -957,6 +979,7 @@ function clearPreviewImg() {
   document.getElementById('img-placeholder').style.display = 'flex';
   document.getElementById('remove-img-btn').style.display = 'none';
 }
+
 function previewImg(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -1455,6 +1478,7 @@ function renderMessages() {
   });
   box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
 }
+
 async function fetchReply(isContinue = false, isRegen = false) {
   const apiKey = localStorage.getItem('or_key');
   const char = getAllCharacters().find(c => c.id === activeCharId);
@@ -1518,7 +1542,6 @@ async function fetchReply(isContinue = false, isRegen = false) {
     allChatBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
   }
 }
-
 async function sendMessage() {
   const input = document.getElementById('user-input');
   const text = input.value.trim();
@@ -1545,6 +1568,7 @@ async function regenerate() {
     await fetchReply(false, true);
   }
 }
+
 async function cloudLogin() {
   initSupabase();
   if (!sb) return showToast('Cloud service unavailable offline');
@@ -1556,7 +1580,8 @@ async function cloudLogin() {
   currentUser = data.user;
   updateAuthUI();
   await pullCloudBackup(true);
-  showToast('Signed in! ✅');
+  await pushCloudBackup(true);
+  showToast('Signed in & synced! ✅');
 }
 
 async function cloudSignUp() {
@@ -1567,7 +1592,12 @@ async function cloudSignUp() {
   if (!email || password.length < 6) return showToast('Password must be at least 6 chars');
   const { data, error } = await sb.auth.signUp({ email, password });
   if (error) return showToast(error.message);
-  showToast('Account created! You can now sign in ✅');
+  if (data && data.user) {
+    currentUser = data.user;
+    updateAuthUI();
+    await pushCloudBackup(true);
+  }
+  showToast('Account created & synced! ✅');
 }
 
 async function cloudLogout() {
@@ -1677,6 +1707,7 @@ window.addEventListener('DOMContentLoaded', () => {
         if (data && data.session) {
           currentUser = data.session.user;
           updateAuthUI();
+          await pullCloudBackup(true);
         }
         await loadPublicCharacters();
       } catch (e) { console.error(e); }
