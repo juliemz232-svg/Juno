@@ -10,7 +10,13 @@
 <meta name="apple-mobile-web-app-title" content="Juno Chat">
 <title>Juno Chat</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23131316'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z' fill='%23d8b4fe'/%3E%3Ccircle cx='44' cy='20' r='2.5' fill='%23f3e8ff'/%3E%3Ctext x='41' y='37' fill='%23e9d5ff' font-family='Georgia, serif' font-weight='bold' font-size='14'%3EJ%3C/text%3E%3C/svg%3E">
-<script src="https://jsdelivr.net"></script>
+<script>
+(function(){
+  var s = document.createElement('script');
+  s.src = ['https://', 'cdn.jsdelivr.net', '/npm/@supabase/supabase-js@2'].join('');
+  document.head.appendChild(s);
+})();
+</script>
 <style>
 :root {
   --bg: #09090b;
@@ -750,7 +756,7 @@ textarea { resize: vertical; min-height: 85px; }
   <button class="nav-btn" id="nav-me" onclick="switchTab('me-screen')">👤</button>
 </div>
 <script>
-const CLOUDFLARE_WORKER_URL = 'https://workers.dev';
+const CLOUDFLARE_WORKER_URL = ['https://', 'floral-field-d0ae.juliemz232', '.workers.dev/api/v1/chat/completions'].join('');
 const SUPABASE_URL = ['https://', 'bcqxolbcbnnsdrwccnlu', '.supabase.co'].join('');
 const SUPABASE_KEY = 'sb_publishable_cdYxeaKfNyB2KzMbYy-PbQ_9jWqT3la';
 let sb = null;
@@ -799,7 +805,6 @@ function updateDailyUsageUI() {
   if (b1) b1.textContent = `⚡ Today: ${data.count} / 50`;
   if (b2) b2.textContent = `${data.count}/50`;
 }
-
 let currentUser = null;
 let myCharacters = JSON.parse(localStorage.getItem('juno_v2_chars') || '[]');
 let publicCharacters = [];
