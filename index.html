@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Juno Chat">
 <title>Juno Chat</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23131316'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z' fill='%23d8b4fe'/%3E%3Ccircle cx='44' cy='20' r='2.5' fill='%23f3e8ff'/%3E%3Ctext x='41' y='37' fill='%23e9d5ff' font-family='Georgia, serif' font-weight='bold' font-size='14'%3EJ%3C/text%3E%3C/svg%3E">
-<script src="https://jsdelivr.net" async></script>
+<script src="https://jsdelivr.net"></script>
 <style>
 :root {
   --bg: #09090b;
@@ -44,6 +44,7 @@ html, body {
   overflow: hidden;
   scroll-behavior: smooth;
 }
+
 #app-splash {
   position: fixed;
   inset: 0;
@@ -104,24 +105,27 @@ html, body {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(240%); }
 }
+
 #toast-msg {
   position: fixed;
   top: 18px;
   left: 50%;
-  transform: translateX(-50%) translateY(-80px);
-  background: rgba(24, 24, 29, 0.95);
+  transform: translateX(-50%) translateY(-100px);
+  background: rgba(24, 24, 29, 0.96);
   backdrop-filter: blur(14px);
   color: #fff;
   border: 1px solid rgba(216, 180, 254, 0.35);
   padding: 10px 18px;
-  border-radius: 24px;
+  border-radius: 20px;
   font-size: 0.84rem;
   font-weight: 600;
   z-index: 9000;
   box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 15px rgba(216, 180, 254, 0.15);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
-  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+  line-height: 1.4;
 }
 #toast-msg.show {
   transform: translateX(-50%) translateY(0);
@@ -171,6 +175,7 @@ html, body {
   cursor: pointer;
 }
 .gender-select option { background: #18181b; color: var(--text); }
+
 .cat-tabs-row {
   display: flex;
   align-items: center;
@@ -234,6 +239,7 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
 .screen { display: none; flex: 1; overflow-y: auto; padding: 12px 12px 86px 12px; flex-direction: column; position: relative; animation: fadeIn 0.22s ease; scroll-behavior: smooth; }
 .screen.active { display: flex; }
 @keyframes fadeIn { from { opacity: 0.5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
 .empty-state-card {
   grid-column: span 2;
@@ -289,6 +295,7 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
   background: radial-gradient(circle at top, #27272a, #121215);
   z-index: 1;
 }
+
 .char-card .overlay {
   position: relative; z-index: 2;
   padding: 32px 11px 11px;
@@ -314,6 +321,14 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
   font-size: 0.7rem; font-weight: 700;
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
+.share-badge {
+  position: absolute; top: 9px; left: 9px; z-index: 3;
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(8px);
+  color: #d8b4fe; padding: 5px 9px; border-radius: 12px;
+  font-size: 0.7rem; font-weight: 700;
+  border: 1px solid rgba(216, 180, 254, 0.25);
+}
 #interests-screen { background: var(--bg); padding-top: 8px; }
 .section-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 4px; }
 .section-head h3 { font-size: 1rem; font-weight: 800; color: #ffffff; }
@@ -326,6 +341,7 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
   cursor: pointer; transition: all 0.18s ease;
 }
 .interest-pill.selected { background: rgba(216, 180, 254, 0.16); border-color: var(--accent); color: #ffffff; font-weight: 700; box-shadow: 0 0 12px rgba(216, 180, 254, 0.15); }
+
 .chat-item {
   display: flex; align-items: center; gap: 12px;
   background: var(--card); padding: 12px 14px; border-radius: 18px;
@@ -338,6 +354,17 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
   width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
   background: #27272a; display: flex; align-items: center; justify-content: center;
   font-weight: bold; color: #fff; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.del-chat-icon-btn {
+  background: rgba(127, 29, 29, 0.28);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.22);
+  width: 34px; height: 34px;
+  border-radius: 12px;
+  padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
 }
 .form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
 label { font-size: 0.84rem; color: #e4e4e7; font-weight: 700; display: flex; justify-content: space-between; }
@@ -364,6 +391,7 @@ textarea { resize: vertical; min-height: 85px; }
   box-shadow: 0 6px 20px rgba(0,0,0,0.35);
 }
 .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+
 .file-input-hidden {
   position: absolute;
   width: 1px;
@@ -396,13 +424,35 @@ textarea { resize: vertical; min-height: 85px; }
   border-radius: 18px; padding: 15px; margin-bottom: 18px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(192, 132, 252, 0.06);
 }
+.quota-bar-wrap {
+  background: #141418;
+  border: 1px solid #27272a;
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin-bottom: 14px;
+}
+.quota-progress-bg {
+  width: 100%;
+  height: 6px;
+  background: #27272a;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 7px;
+}
+.quota-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c084fc, #f3e8ff);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
 #chat-screen { padding: 0; background: #09090b; }
-#chat-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(22px) brightness(0.3); z-index: 0; pointer-events: none; transform: scale(1.1); }
+#chat-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(22px) brightness(0.3); z-index: 0; pointer-events: none; transform: scale(1.1); transition: filter 0.2s ease; }
 #chat-ambient-top {
   position: absolute; top: 0; left: 0; right: 0; height: 140px;
   background: radial-gradient(ellipse at top, rgba(192, 132, 252, 0.18), transparent 70%);
   z-index: 1; pointer-events: none;
 }
+
 .chat-header-v2 { position: relative; z-index: 15; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: linear-gradient(to bottom, rgba(9, 9, 11, 0.92), rgba(9, 9, 11, 0.55), transparent); }
 .chat-header-left { display: flex; align-items: center; gap: 10px; overflow: hidden; }
 .back-arrow-btn { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: none; font-size: 1.25rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -412,7 +462,7 @@ textarea { resize: vertical; min-height: 85px; }
 .header-creator-sub { font-size: 0.72rem; color: #a1a1aa; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
 .header-right-pill { background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px; padding: 4px 12px; display: flex; align-items: center; }
 .header-right-pill button { background: transparent; color: #ffffff; padding: 3px 4px; font-size: 1.15rem; display: flex; align-items: center; }
-.chat-dropdown { display: none; position: absolute; top: 60px; right: 14px; background: rgba(20, 20, 24, 0.96); backdrop-filter: blur(18px); border: 1px solid #3f3f46; border-radius: 18px; padding: 13px; width: 260px; z-index: 30; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85); flex-direction: column; gap: 8px; }
+.chat-dropdown { display: none; position: absolute; top: 60px; right: 14px; background: rgba(20, 20, 24, 0.96); backdrop-filter: blur(18px); border: 1px solid #3f3f46; border-radius: 18px; padding: 13px; width: 270px; z-index: 30; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85); flex-direction: column; gap: 8px; }
 .chat-dropdown.show { display: flex; }
 .chat-dropdown button { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; padding: 9px 11px; font-size: 0.82rem; }
 .chat-dropdown select { width: 100%; padding: 8px; font-size: 0.78rem; background: var(--card-2); }
@@ -422,6 +472,7 @@ textarea { resize: vertical; min-height: 85px; }
 .msg.user { background: linear-gradient(135deg, #27272a 0%, #323238 100%); align-self: flex-end; border-bottom-right-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.1); color: #e4e4e7; }
 .msg.bot { background: rgba(18, 18, 22, 0.88); backdrop-filter: blur(14px); align-self: flex-start; border-bottom-left-radius: 6px; border: 1px solid rgba(216, 180, 254, 0.14); color: #e4e4e7; }
 .msg em { color: #e9d5ff; font-style: italic; font-weight: 500; opacity: 0.92; }
+
 .typing-dots { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
 .typing-dots span {
   width: 7px; height: 7px; border-radius: 50%;
@@ -435,8 +486,27 @@ textarea { resize: vertical; min-height: 85px; }
   0%, 80%, 100% { transform: scale(0.45); opacity: 0.4; }
   40% { transform: scale(1); opacity: 1; }
 }
-.chat-input-wrap-v2 { position: relative; z-index: 10; padding: 8px 12px 14px; background: linear-gradient(to top, rgba(9, 9, 11, 0.98) 65%, transparent); }
-.chat-pill-bar { background: rgba(28, 28, 33, 0.94); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 28px; padding: 5px 8px 5px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); transition: border-color 0.2s, box-shadow 0.2s; }
+.quick-replies-row {
+  display: none;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 0 2px 8px;
+}
+.quick-replies-row.show { display: flex; }
+.quick-chip {
+  background: rgba(24, 24, 30, 0.92);
+  border: 1px solid rgba(216, 180, 254, 0.32);
+  color: #e9d5ff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.chat-input-wrap-v2 { position: relative; z-index: 10; padding: 6px 12px 14px; background: linear-gradient(to top, rgba(9, 9, 11, 0.98) 65%, transparent); }
+.chat-pill-bar { background: rgba(28, 28, 33, 0.94); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 28px; padding: 5px 8px 5px 12px; display: flex; align-items: center; gap: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); transition: border-color 0.2s, box-shadow 0.2s; }
 .chat-pill-bar:focus-within { border-color: rgba(216, 180, 254, 0.42); box-shadow: 0 6px 24px rgba(192, 132, 252, 0.14); }
 .chat-pill-bar textarea { flex: 1; background: transparent; border: none; color: #ffffff; min-height: 36px; max-height: 110px; padding: 7px 0; font-size: 0.92rem; resize: none; line-height: 1.4; }
 .pill-icon-btn { background: transparent; color: #a1a1aa; padding: 6px; border-radius: 50%; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
@@ -451,6 +521,7 @@ textarea { resize: vertical; min-height: 85px; }
 .history-item { background: var(--card-2); padding: 11px; border-radius: 14px; margin-bottom: 8px; border: 1px solid rgba(255, 255, 255, 0.06); }
 </style>
 </head>
+
 <body>
 <div id="app-splash">
   <div class="splash-logo-wrap">
@@ -506,10 +577,14 @@ textarea { resize: vertical; min-height: 85px; }
   <h3 style="color:#fff; margin-bottom:12px; font-size:1.05rem;">Active Chats</h3>
   <div id="active-chats-list"></div>
 </div>
+
 <div id="create-screen" class="screen">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:6px;">
     <h3 id="create-screen-title" style="color:#fff;">Create Character</h3>
-    <button type="button" class="secondary" style="padding:6px 12px; font-size:0.76rem; border-radius:20px; border-color:rgba(216,180,254,0.3); color:var(--accent);" onclick="fillRandomIdea()">✨ Quick Idea</button>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="secondary" style="padding:6px 10px; font-size:0.74rem; border-radius:20px;" onclick="openImportCardModal()">📥 Import Code</button>
+      <button type="button" class="secondary" style="padding:6px 10px; font-size:0.74rem; border-radius:20px; border-color:rgba(216,180,254,0.3); color:var(--accent);" onclick="fillRandomIdea()">✨ Idea</button>
+    </div>
   </div>
   <input type="hidden" id="edit-id">
   <input type="file" id="c-img" accept="image/*" class="file-input-hidden" onchange="previewImg(event)">
@@ -569,6 +644,7 @@ textarea { resize: vertical; min-height: 85px; }
     <button id="del-btn" class="danger" style="display:none;" onclick="deleteCharacter()">Delete</button>
   </div>
 </div>
+
 <div id="me-screen" class="screen">
   <div class="cloud-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -594,6 +670,15 @@ textarea { resize: vertical; min-height: 85px; }
     </div>
   </div>
 
+  <div class="quota-bar-wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+      <span style="color:#fff; font-weight:700;">⚡ Daily Free Quota (OpenRouter)</span>
+      <span id="quota-text" style="color:var(--accent); font-weight:800;">0 / 50 msgs</span>
+    </div>
+    <div class="quota-progress-bg"><div id="quota-fill" class="quota-progress-fill" style="width:0%;"></div></div>
+    <div style="font-size:0.7rem; color:var(--muted); margin-top:5px;">Resets automatically every 24 hours across all free models.</div>
+  </div>
+
   <h3 style="color:#fff; margin-bottom:10px; font-size:1rem;">👤 My Characters</h3>
   <div class="grid" id="my-chars-list" style="margin-bottom:20px;"></div>
 
@@ -602,16 +687,17 @@ textarea { resize: vertical; min-height: 85px; }
   <div class="form-group"><label>My Persona <span>Your appearance, role & traits</span></label><textarea id="user-persona" dir="ltr" placeholder="Your appearance, backstory, and personality traits..."></textarea></div>
   <div class="form-group"><label>OpenRouter API Key</label><input type="password" id="api-key" placeholder="sk-or-v1-..."></div>
   <div class="form-group">
-    <label>Select Free Model (Uncensored)</label>
+    <label>Select Free Model (2026 Updated)</label>
     <select id="model-select" dir="ltr" onchange="syncModelInput()">
-      <option value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free">Venice Dolphin 24B (Uncensored - Free)</option>
-      <option value="mistralai/mistral-small-3.1-24b-instruct:free">Mistral Small 3.1 24B (Free)</option>
-      <option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek Chat V3 (Detailed - Free)</option>
-      <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct (Free)</option>
+      <option value="openrouter/free">Auto Free Router (Best Active Model - Free)</option>
+      <option value="nvidia/nemotron-3-ultra-550b-a55b:free">NVIDIA Nemotron 3 Ultra 550B (Deep Story - Free)</option>
+      <option value="google/gemma-4-31b-it:free">Google Gemma 4 31B (Emotional & Literary - Free)</option>
+      <option value="meta/muse-ember-1.1:free">Meta Muse Ember 1.1 (Creative Roleplay - Free)</option>
+      <option value="nvidia/nemotron-3.5-lightning:free">NVIDIA Nemotron 3.5 Lightning (Fast - Free)</option>
       <option value="custom">Custom Model ID (Manual Input)</option>
     </select>
   </div>
-  <div class="form-group"><label>Active Model ID</label><input type="text" id="model-id" dir="ltr" value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free"></div>
+  <div class="form-group"><label>Active Model ID</label><input type="text" id="model-id" dir="ltr" value="openrouter/free"></div>
   <div class="form-group"><label>Creativity / Temperature (0.8 - 1.1)</label><input type="number" id="temp" step="0.1" min="0.1" max="1.5" value="0.95"></div>
   <button class="primary-accent" style="width:100%;" onclick="saveSettings()">Save Settings</button>
   <div style="display:flex; gap:8px; margin-top:12px;">
@@ -620,6 +706,7 @@ textarea { resize: vertical; min-height: 85px; }
     <input type="file" id="import-file" accept=".json" class="file-input-hidden" onchange="importBackupFile(event)">
   </div>
 </div>
+
 <div id="chat-screen" class="screen" onclick="closeChatMenu()">
   <div id="chat-bg"></div>
   <div id="chat-ambient-top"></div>
@@ -642,12 +729,21 @@ textarea { resize: vertical; min-height: 85px; }
     <div id="chat-menu-dropdown" class="chat-dropdown" onclick="event.stopPropagation()">
       <div style="font-size:0.75rem; color:var(--muted); text-align:left; font-weight:700;">Switch Free Model:</div>
       <select id="chat-model-select" onchange="changeChatModel(this.value)">
-        <option value="cognitivecomputations/dolphin-mistral-24b-venice-edition:free">Venice Dolphin 24B (Uncensored)</option>
-        <option value="mistralai/mistral-small-3.1-24b-instruct:free">Mistral Small 3.1 24B</option>
-        <option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek Chat V3</option>
-        <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct</option>
+        <option value="openrouter/free">Auto Free Router (Best Active)</option>
+        <option value="nvidia/nemotron-3-ultra-550b-a55b:free">Nemotron 3 Ultra 550B (Deep)</option>
+        <option value="google/gemma-4-31b-it:free">Google Gemma 4 31B</option>
+        <option value="meta/muse-ember-1.1:free">Meta Muse Ember 1.1</option>
+        <option value="nvidia/nemotron-3.5-lightning:free">Nemotron 3.5 Lightning (Fast)</option>
       </select>
+      <div style="padding:4px 2px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-bottom:4px;">
+          <span>Background Blur</span>
+          <span id="blur-val-label">22px</span>
+        </div>
+        <input type="range" id="bg-blur-slider" min="0" max="40" value="22" style="width:100%; padding:0; accent-color:var(--accent);" oninput="updateChatBlur(this.value)">
+      </div>
       <button class="secondary" onclick="openMemoryModal()">🧠 Chat Memory (Lorebook)</button>
+      <button class="secondary" onclick="shareActiveCharacter()">🔗 Copy Character Code</button>
       <button class="secondary" onclick="exportChatTxt()">📄 Export Story (TXT)</button>
       <button class="secondary" onclick="openHistoryModal()">📜 Chat History (Deleted)</button>
       <button class="danger" onclick="resetChat()">🗑️ Reset Chat</button>
@@ -655,8 +751,9 @@ textarea { resize: vertical; min-height: 85px; }
   </div>
   <div id="chat-box" dir="ltr" style="text-align:left;"></div>
   <div class="chat-input-wrap-v2">
+    <div id="quick-replies-bar" class="quick-replies-row"></div>
     <div class="chat-pill-bar">
-      <button class="pill-icon-btn" onclick="insertAsterisks()" title="Insert Action">💡</button>
+      <button class="pill-icon-btn" onclick="toggleQuickReplies()" title="Suggested Replies">✨</button>
       <textarea id="user-input" dir="ltr" rows="1" placeholder="Message" onkeydown="handleEnterSend(event)"></textarea>
       <button class="pill-icon-btn" onclick="insertAsterisks()" title="Action Asterisks">**</button>
       <button class="pill-send-btn" onclick="sendMessage()">➤</button>
@@ -684,6 +781,18 @@ textarea { resize: vertical; min-height: 85px; }
   </div>
 </div>
 
+<div id="import-card-modal" class="modal-backdrop" onclick="closeImportCardModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 style="color:#fff; margin-bottom:6px; font-size:1rem;">📥 Import Character Code</h3>
+    <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">Paste a shared Juno Character JSON code below to add it to your list.</p>
+    <textarea id="import-card-input" dir="ltr" style="width:100%; min-height:110px; margin-bottom:10px;" placeholder='{"name":"...","intro":"..."}'></textarea>
+    <div style="display:flex; gap:8px;">
+      <button class="primary-accent" style="flex:1;" onclick="processImportCard()">Import</button>
+      <button class="secondary" onclick="closeImportCardModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div class="bottom-nav" id="bottom-nav">
   <button class="nav-btn active" id="nav-explore" onclick="switchTab('explore-screen')">🧭</button>
   <button class="nav-btn" id="nav-chats" onclick="switchTab('chats-list-screen')">💬</button>
@@ -691,7 +800,8 @@ textarea { resize: vertical; min-height: 85px; }
   <button class="nav-btn" id="nav-me" onclick="switchTab('me-screen')">👤</button>
 </div>
 <script>
-const SUPABASE_URL = ['https://', 'bcqxolbcbnnsdrwccnlu', '.supabase.co'].join('');
+const CF_BRIDGE_URL = 'https://workers.dev';
+const SUPABASE_URL = 'https://supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cdYxeaKfNyB2KzMbYy-PbQ_9jWqT3la';
 let sb = null;
 
@@ -706,777 +816,617 @@ function initSupabase() {
   return sb;
 }
 
-function showToast(msg) {
+function showToast(msg, duration = 3000) {
   const t = document.getElementById('toast-msg');
   if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), duration);
 }
 
-let currentUser = null;
-let myCharacters = JSON.parse(localStorage.getItem('juno_v2_chars') || '[]');
-let publicCharacters = [];
-let chats = JSON.parse(localStorage.getItem('juno_v2_chats') || '{}');
-let chatMemories = JSON.parse(localStorage.getItem('juno_v2_memories') || '{}');
-let deletedHistory = JSON.parse(localStorage.getItem('juno_v2_history') || '{}');
-let myInterests = JSON.parse(localStorage.getItem('juno_interests') || '["Explore","Trending","RPG","Romance","Drama","Dark Romance","Fantasy","CEO","Mafia","Possessive"]');
-let activeCharId = null;
-let tempImage = '';
-let selectedTag = 'Explore';
-let pressTimer = null;
-
-const DISCOVER_GROUPS = {
-  "Theme": ["Slice of life", "Dark Romance", "BL", "Coming of Age", "Horror", "Crime", "Forced Marriage", "Betrayal", "Military", "Ancient Court", "Knight & Kingdom", "Magic Academy", "Vampire & Werewolf", "Sci-Fi Interstellar", "Office Romance"],
-  "Personality": ["Playful", "Loyal", "Possessive", "Emotional", "Flirty", "Kind", "Protective", "Secretive", "Affectionate", "Teasing", "Gentle", "Strong-willed", "Introverted", "Manipulative", "Arrogant", "Hostile", "Intelligent", "Dominant", "Jealous", "Strict"],
-  "Relationship with User": ["Love Interest", "Potential Love", "Stranger", "Friend", "Spouse", "Romantic Partner", "Classmate", "Enemy", "Obsessive Lover", "Captor", "Forbidden Love", "Protector", "Boyfriend", "Rival"],
-  "Identity": ["Student", "YoungAdult", "Teenager", "Worker", "Wealthy", "Aristocrat", "Adult", "Mafia", "CEO", "Leader", "Husband", "Criminal", "Idol", "Heir"]
-};
-
-if (myCharacters.length === 0 && !localStorage.getItem('juno_demo_seeded')) {
-  myCharacters.push({
-    id: 'demo_julian',
-    name: 'Julian Vance',
-    creator: localStorage.getItem('juno_user_name') || 'Herani',
-    gender: 'Male',
-    intro: 'Rain tapped steadily against the fogged glass of the corner café. Julian closed his worn leather notebook, his dark eyes lifting to meet yours across the dimly lit table.\n\n*"You always show up right when the story gets complicated,"* he murmured, sliding a warm cup of coffee toward your side of the table.',
-    altGreetings: [
-      'The heavy wooden door of the library creaked open. Julian stood beside the tall bookshelves, holding a silver key between his fingers.\n\n*"I kept this safe for you,"* he said quietly, stepping closer as thunder rumbled outside.'
-    ],
-    personality: 'You are Julian Vance, a thoughtful, mysterious novelist with a calm voice and a deeply observant nature. Write vivid, emotional, multi-paragraph roleplay responses.',
-    visibility: 'public',
-    tags: ['Drama', 'Romance', 'Secretive'],
-    img: ''
-  });
-  localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters));
-  localStorage.setItem('juno_demo_seeded', 'true');
-}
-function getRealMsgCount(charId) {
-  const msgs = chats[charId];
-  if (!msgs || !Array.isArray(msgs)) return 0;
-  return msgs.length;
-}
-
-function getAllCharacters() {
-  const map = new Map();
-  publicCharacters.forEach(c => map.set(c.id, c));
-  myCharacters.forEach(c => map.set(c.id, c));
-  return Array.from(map.values());
-}
-
-function switchTab(screenId) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const target = document.getElementById(screenId);
-  if (target) target.classList.add('active');
-
-  const topBar = document.getElementById('global-top-bar');
-  const bottomNav = document.getElementById('bottom-nav');
-
-  if (screenId === 'chat-screen') {
-    topBar.style.display = 'none';
-    bottomNav.style.display = 'none';
-  } else {
-    topBar.style.display = (screenId === 'explore-screen') ? 'block' : 'none';
-    bottomNav.style.display = 'flex';
-  }
-
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  if (screenId === 'explore-screen' || screenId === 'interests-screen') {
-    document.getElementById('nav-explore').classList.add('active');
-    renderChars();
-  } else if (screenId === 'chats-list-screen') {
-    document.getElementById('nav-chats').classList.add('active');
-    renderActiveChats();
-  } else if (screenId === 'me-screen') {
-    document.getElementById('nav-me').classList.add('active');
-    renderMyChars();
-    loadSettingsUI();
-  }
-}
-
-function renderTopTabs() {
-  const container = document.getElementById('top-cat-tabs');
-  if (!container) return;
-  container.innerHTML = '';
-  myInterests.forEach(tag => {
-    const span = document.createElement('span');
-    span.className = 'cat-tab' + (selectedTag === tag ? ' active' : '');
-    span.textContent = tag;
-    span.onclick = () => {
-      selectedTag = tag;
-      renderTopTabs();
-      renderChars();
-    };
-    container.appendChild(span);
-  });
-}
-
-function toggleInterestsScreen() {
-  const isInterests = document.getElementById('interests-screen').classList.contains('active');
-  if (isInterests) {
-    renderTopTabs();
-    switchTab('explore-screen');
-  } else {
-    renderInterestsGrid();
-    switchTab('interests-screen');
-  }
-}
-function renderInterestsGrid() {
-  const myGrid = document.getElementById('my-interests-grid');
-  myGrid.innerHTML = '';
-  myInterests.forEach(tag => {
-    const pill = document.createElement('div');
-    pill.className = 'interest-pill selected';
-    pill.textContent = tag;
-    pill.onclick = () => {
-      if (tag === 'Explore') return;
-      myInterests = myInterests.filter(t => t !== tag);
-      if (selectedTag === tag) selectedTag = 'Explore';
-      localStorage.setItem('juno_interests', JSON.stringify(myInterests));
-      renderInterestsGrid();
-    };
-    myGrid.appendChild(pill);
-  });
-
-  const discCont = document.getElementById('discover-categories-container');
-  discCont.innerHTML = '';
-  Object.entries(DISCOVER_GROUPS).forEach(([groupName, tags]) => {
-    const h = document.createElement('div');
-    h.style.cssText = 'font-size:0.85rem; font-weight:700; color:#d4d4d8; margin:12px 0 8px;';
-    h.textContent = groupName;
-    discCont.appendChild(h);
-
-    const grid = document.createElement('div');
-    grid.className = 'pills-grid';
-    tags.forEach(t => {
-      const isSel = myInterests.includes(t);
-      const pill = document.createElement('div');
-      pill.className = 'interest-pill' + (isSel ? ' selected' : '');
-      pill.textContent = t;
-      pill.onclick = () => {
-        if (isSel) {
-          myInterests = myInterests.filter(item => item !== t);
-        } else {
-          myInterests.push(t);
-        }
-        localStorage.setItem('juno_interests', JSON.stringify(myInterests));
-        renderInterestsGrid();
-      };
-      grid.appendChild(pill);
-    });
-    discCont.appendChild(grid);
-  });
-}
-
-function buildCharCard(char, allowEdit = false) {
-  const card = document.createElement('div');
-  card.className = 'char-card';
-  card.onclick = () => openChat(char.id);
-
-  const cleanDesc = (char.intro || char.personality || '').replace(/\*/g, '').replace(/"/g, '');
-  const tagsHtml = (char.tags || []).slice(0, 3).map(t => `<span class="card-tag">${t}</span>`).join('');
-  const msgCount = getRealMsgCount(char.id);
-
-  card.innerHTML = `${char.img ? `<img class="bg-img" src="${char.img}">` : `<div class="fallback-face">${char.name ? char.name[0].toUpperCase() : '?'}</div>`}
-  ${allowEdit ? `<div class="edit-badge" onclick="event.stopPropagation(); openCreate('${char.id}')">✏️ Edit</div>` : ''}
-  <div class="overlay">
-    <div class="stats-pill">💬 ${msgCount}</div>
-    <div class="char-name">${char.name}</div>
-    <div class="char-desc">${cleanDesc}</div>
-    <div class="card-tags">${tagsHtml}</div>
-  </div>`;
-  return card;
-}
-function renderChars() {
-  const grid = document.getElementById('char-list');
-  if (!grid) return;
-  const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
-  const gender = document.getElementById('gender-filter')?.value || 'All';
-
-  const list = getAllCharacters().filter(c => {
-    if (gender !== 'All' && c.gender !== gender) return false;
-    if (selectedTag !== 'Explore' && selectedTag !== 'Trending') {
-      const hasTag = (c.tags || []).some(t => t.toLowerCase() === selectedTag.toLowerCase());
-      if (!hasTag) return false;
-    }
-    if (query) {
-      const hay = `${c.name} ${c.creator || ''} ${c.intro || ''} ${(c.tags || []).join(' ')}`.toLowerCase();
-      if (!hay.includes(query)) return false;
-    }
-    return true;
-  });
-
-  grid.innerHTML = '';
-  if (list.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-state-card" onclick="openCreate(null)">
-        <div class="empty-plus-circle">+</div>
-        <div style="font-size:1.05rem; font-weight:800; color:#ffffff; margin-bottom:6px;">No Characters Yet</div>
-        <div style="font-size:0.8rem; color:var(--muted); line-height:1.45;">Your world is ready to begin. Tap the <strong style="color:var(--accent);">+</strong> button below to create your first character!</div>
-      </div>`;
-    return;
-  }
-  list.forEach(c => {
-    const isMine = myCharacters.some(m => m.id === c.id);
-    grid.appendChild(buildCharCard(c, isMine));
-  });
-}
-
-function renderMyChars() {
-  const grid = document.getElementById('my-chars-list');
-  if (!grid) return;
-  grid.innerHTML = '';
-  if (myCharacters.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-state-card" style="margin:8px auto;" onclick="openCreate(null)">
-        <div class="empty-plus-circle" style="width:46px; height:46px; font-size:1.5rem;">+</div>
-        <div style="font-size:0.95rem; font-weight:800; color:#ffffff; margin-bottom:4px;">Create Your First Character</div>
-        <div style="font-size:0.76rem; color:var(--muted);">Tap here or press <strong style="color:var(--accent);">+</strong> to bring a new story to life.</div>
-      </div>`;
-    return;
-  }
-  myCharacters.forEach(c => grid.appendChild(buildCharCard(c, true)));
-}
-
-function renderActiveChats() {
-  const listEl = document.getElementById('active-chats-list');
-  if (!listEl) return;
-  listEl.innerHTML = '';
-  const allChars = getAllCharacters();
-  const activeIds = Object.keys(chats).filter(id => chats[id] && chats[id].length > 0);
-
-  if (activeIds.length === 0) {
-    listEl.innerHTML = `
-      <div class="empty-state-card" style="margin-top:36px;" onclick="switchTab('explore-screen')">
-        <div class="empty-plus-circle" style="font-size:1.45rem;">💬</div>
-        <div style="font-size:1.05rem; font-weight:800; color:#ffffff; margin-bottom:6px;">No Active Chats Yet</div>
-        <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">Your conversations will appear here. Start chatting with a character or tap <strong style="color:var(--accent);">+</strong> to create your own!</div>
-      </div>`;
-    return;
-  }
-
-  activeIds.forEach(id => {
-    const char = allChars.find(c => c.id === id);
-    if (!char) return;
-    const lastMsg = chats[id][chats[id].length - 1]?.content || '';
-    const item = document.createElement('div');
-    item.className = 'chat-item';
-    item.onclick = () => openChat(id);
-    item.innerHTML = `${char.img ? `<img src="${char.img}">` : `<div class="chat-avatar-fallback">${char.name[0].toUpperCase()}</div>`}
-    <div style="flex:1; overflow:hidden;">
-      <div style="font-weight:800; color:#fff; font-size:0.95rem; margin-bottom:3px;">${char.name}</div>
-      <div style="font-size:0.78rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${lastMsg.replace(/\*/g, '')}</div>
-    </div>`;
-    listEl.appendChild(item);
-  });
-}
-function clearPreviewImg() {
-  tempImage = '';
-  const input = document.getElementById('c-img');
-  if (input) input.value = '';
-  document.getElementById('img-preview').style.display = 'none';
-  document.getElementById('img-placeholder').style.display = 'flex';
-  document.getElementById('remove-img-btn').style.display = 'none';
-}
-
-function previewImg(event) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-  showToast('Compressing image... ⏳');
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const maxDim = 380;
-      let w = img.width;
-      let h = img.height;
-      if (w > maxDim || h > maxDim) {
-        if (w > h) {
-          h = Math.round((h * maxDim) / w);
-          w = maxDim;
-        } else {
-          w = Math.round((w * maxDim) / h);
-          h = maxDim;
-        }
+    let h = img.height;
+    if (w > maxDim || h > maxDim) {
+      if (w > h) {
+        h = Math.round((h * maxDim) / w);
+        w = maxDim;
+      } else {
+        w = Math.round((w * maxDim) / h);
+        h = maxDim;
       }
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      tempImage = canvas.toDataURL('image/jpeg', 0.72);
-      const prev = document.getElementById('img-preview');
-      prev.src = tempImage;
-      prev.style.display = 'block';
-      document.getElementById('img-placeholder').style.display = 'none';
-      document.getElementById('remove-img-btn').style.display = 'inline-block';
-      showToast('Avatar ready! ✨');
-    };
-    img.onerror = () => showToast('Could not load image ❌');
-    img.src = e.target.result;
+    }
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    tempImage = canvas.toDataURL('image/jpeg', 0.72);
+    const prev = document.getElementById('img-preview');
+    prev.src = tempImage;
+    prev.style.display = 'block';
+    document.getElementById('img-placeholder').style.display = 'none';
+    document.getElementById('remove-img-btn').style.display = 'inline-block';
+    showToast('Avatar ready! ✨');
   };
-  reader.readAsDataURL(file);
+  img.onerror = () => showToast('Could not load image ❌');
+  img.src = e.target.result;
+};
+reader.readAsDataURL(file);
 }
 
 function fillRandomIdea() {
-  const ideas = [
-    { name: 'Damian Vance', gender: 'Male', tags: 'Dark Romance, Mafia, Possessive', intro: 'Rain lashed against the tall glass windows of his private club. Damian swirled the amber liquid in his glass, his dark eyes locking onto yours the moment you stepped inside.\n\n*"I told you not to come here alone,"* he murmured, stepping closer until his shadow fell over you.', personality: 'You are Damian Vance, a ruthless yet fiercely protective syndicate leader with a soft spot only for the user.' },
-    { name: 'Elena Rostova', gender: 'Female', tags: 'Fantasy, Knight & Kingdom, Rival', intro: 'She lowered the tip of her silver blade just an inch from your throat, a smirk tugging at the corner of her lips.\n\n*"You fight well for someone who wasn\'t supposed to survive tonight,"* Elena said softly.', personality: 'You are Elena Rostova, an elite royal guard commander torn between duty and forbidden loyalty.' },
-    { name: 'Julian Thorne', gender: 'Male', tags: 'CEO, Office Romance, Secretive', intro: 'The elevator doors slid shut, trapping the two of you in sudden silence. Julian loosened his silk tie, leaning against the mirrored wall as he studied your expression.\n\n*"Still pretending you don\'t know why I called this late meeting?"*', personality: 'You are Julian Thorne, a sharp-tongued tech billionaire who hides genuine affection behind teasing remarks.' }
-  ];
-  const pick = ideas[Math.floor(Math.random() * ideas.length)];
-  document.getElementById('c-name').value = pick.name;
-  document.getElementById('c-gender').value = pick.gender;
-  document.getElementById('c-tags').value = pick.tags;
-  document.getElementById('c-intro').value = pick.intro;
-  document.getElementById('c-personality').value = pick.personality;
-  updateWordCount();
-  showToast('Character idea filled! ✨');
+const ideas = [
+  { name: 'Damian Vance', gender: 'Male', tags: 'Dark Romance, Mafia, Possessive', intro: 'Rain lashed against the tall glass windows of his private club. Damian swirled the amber liquid in his glass, his dark eyes locking onto yours the moment you stepped inside.\n\n*"I told you not to come here alone,"* he murmured, stepping closer until his shadow fell over you.', personality: 'You are Damian Vance, a ruthless yet fiercely protective syndicate leader with a soft spot only for the user.' },
+  { name: 'Elena Rostova', gender: 'Female', tags: 'Fantasy, Knight & Kingdom, Rival', intro: 'She lowered the tip of her silver blade just an inch from your throat, a smirk tugging at the corner of her lips.\n\n*"You fight well for someone who wasn\'t supposed to survive tonight,"* Elena said softly.', personality: 'You are Elena Rostova, an elite royal guard commander torn between duty and forbidden loyalty.' },
+  { name: 'Julian Thorne', gender: 'Male', tags: 'CEO, Office Romance, Secretive', intro: 'The elevator doors slid shut, trapping the two of you in sudden silence. Julian loosened his silk tie, leaning against the mirrored wall as he studied your expression.\n\n*"Still pretending you don\'t know why I called this late meeting?"*', personality: 'You are Julian Thorne, a sharp-tongued tech billionaire who hides genuine affection behind teasing remarks.' }
+];
+const pick = ideas[Math.floor(Math.random() * ideas.length)];
+document.getElementById('c-name').value = pick.name;
+document.getElementById('c-gender').value = pick.gender;
+document.getElementById('c-tags').value = pick.tags;
+document.getElementById('c-intro').value = pick.intro;
+document.getElementById('c-personality').value = pick.personality;
+updateWordCount();
+showToast('Character idea filled! ✨');
 }
-
 function addAltGreetingField(val = '') {
-  const list = document.getElementById('alt-greetings-list');
-  const wrap = document.createElement('div');
-  wrap.style.cssText = 'display:flex; gap:6px; align-items:flex-start;';
-  wrap.innerHTML = `<textarea class="alt-greeting-input" dir="ltr" style="flex:1; min-height:65px;" placeholder="Write alternative opening scene...">${val}</textarea>
-  <button type="button" class="danger" style="padding:8px 10px;" onclick="this.parentElement.remove()">✕</button>`;
-  list.appendChild(wrap);
+const list = document.getElementById('alt-greetings-list');
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex; gap:6px; align-items:flex-start;';
+wrap.innerHTML = `<textarea class="alt-greeting-input" dir="ltr" style="flex:1; min-height:65px;" placeholder="Write alternative opening scene...">${val}</textarea>
+<button type="button" class="danger" style="padding:8px 10px;" onclick="this.parentElement.remove()">✕</button>`;
+list.appendChild(wrap);
 }
 
 function updateWordCount() {
-  const text = document.getElementById('c-personality').value.trim();
-  const count = text ? text.split(/\s+/).length : 0;
-  document.getElementById('word-counter').textContent = `${count} words (Unlimited)`;
+const text = document.getElementById('c-personality').value.trim();
+const count = text ? text.split(/\s+/).length : 0;
+document.getElementById('word-counter').textContent = `${count} words (Unlimited)`;
 }
-function openCreate(editId = null) {
-  document.getElementById('edit-id').value = editId || '';
-  document.getElementById('create-screen-title').textContent = editId ? 'Edit Character' : 'Create Character';
-  const delBtn = document.getElementById('del-btn');
-  const altList = document.getElementById('alt-greetings-list');
-  altList.innerHTML = '';
 
-  if (editId) {
-    const char = myCharacters.find(c => c.id === editId);
-    if (!char) return;
-    document.getElementById('c-name').value = char.name || '';
-    document.getElementById('c-gender').value = char.gender || 'Male';
-    document.getElementById('c-intro').value = char.intro || '';
-    (char.altGreetings || []).forEach(g => addAltGreetingField(g));
-    document.getElementById('c-personality').value = char.personality || '';
-    document.getElementById('c-visibility').value = char.visibility || 'public';
-    document.getElementById('c-tags').value = (char.tags || []).join(', ');
-    tempImage = char.img || '';
-    if (tempImage) {
-      document.getElementById('img-preview').src = tempImage;
-      document.getElementById('img-preview').style.display = 'block';
-      document.getElementById('img-placeholder').style.display = 'none';
-      document.getElementById('remove-img-btn').style.display = 'inline-block';
-    } else {
-      clearPreviewImg();
-    }
-    delBtn.style.display = 'block';
+function openCreate(editId = null) {
+document.getElementById('edit-id').value = editId || '';
+document.getElementById('create-screen-title').textContent = editId ? 'Edit Character' : 'Create Character';
+const delBtn = document.getElementById('del-btn');
+const shareBtn = document.getElementById('share-char-btn');
+const altList = document.getElementById('alt-greetings-list');
+altList.innerHTML = '';
+
+if (editId) {
+  const char = myCharacters.find(c => c.id === editId);
+  if (!char) return;
+  document.getElementById('c-name').value = char.name || '';
+  document.getElementById('c-gender').value = char.gender || 'Male';
+  document.getElementById('c-intro').value = char.intro || '';
+  (char.altGreetings || []).forEach(g => addAltGreetingField(g));
+  document.getElementById('c-personality').value = char.personality || '';
+  document.getElementById('c-visibility').value = char.visibility || 'public';
+  document.getElementById('c-tags').value = (char.tags || []).join(', ');
+  tempImage = char.img || '';
+  if (tempImage) {
+    document.getElementById('img-preview').src = tempImage;
+    document.getElementById('img-preview').style.display = 'block';
+    document.getElementById('img-placeholder').style.display = 'none';
+    document.getElementById('remove-img-btn').style.display = 'inline-block';
   } else {
-    document.getElementById('c-name').value = '';
-    document.getElementById('c-gender').value = 'Male';
-    document.getElementById('c-intro').value = '';
-    document.getElementById('c-personality').value = '';
-    document.getElementById('c-visibility').value = 'public';
-    document.getElementById('c-tags').value = '';
     clearPreviewImg();
-    delBtn.style.display = 'none';
   }
-  updateWordCount();
-  switchTab('create-screen');
+  delBtn.style.display = 'block';
+  if (shareBtn) shareBtn.style.display = 'block';
+} else {
+  document.getElementById('c-name').value = '';
+  document.getElementById('c-gender').value = 'Male';
+  document.getElementById('c-intro').value = '';
+  document.getElementById('c-personality').value = '';
+  document.getElementById('c-visibility').value = 'public';
+  document.getElementById('c-tags').value = '';
+  clearPreviewImg();
+  delBtn.style.display = 'none';
+  if (shareBtn) shareBtn.style.display = 'none';
+}
+updateWordCount();
+switchTab('create-screen');
+}
+function exportSingleChar() {
+const editId = document.getElementById('edit-id').value;
+const char = myCharacters.find(c => c.id === editId);
+if (!char) return;
+const code = btoa(unescape(encodeURIComponent(JSON.stringify(char))));
+navigator.clipboard.writeText(code).then(() => {
+  showToast('Character code copied! Share it anywhere 📋✨');
+}).catch(() => {
+  prompt('Copy this character code:', code);
+});
+}
+
+function importSingleChar() {
+const code = prompt('Paste the shared Character Code here:');
+if (!code || !code.trim()) return;
+try {
+  const decoded = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+  if (!decoded.name) throw new Error('Invalid');
+  decoded.id = 'char_' + Date.now();
+  myCharacters.unshift(decoded);
+  localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters));
+  renderChars();
+  renderMyChars();
+  pushCloudBackup(true);
+  showToast(`Imported "${decoded.name}"! ✅`);
+} catch (e) {
+  showToast('Invalid character code ❌');
+}
 }
 
 function getCreatorName() {
-  const savedName = (localStorage.getItem('juno_user_name') || '').trim();
-  if (savedName) return savedName;
-  if (currentUser && currentUser.email) return currentUser.email.split('@')[0];
-  return 'Creator';
+const savedName = (localStorage.getItem('juno_user_name') || '').trim();
+if (savedName) return savedName;
+if (currentUser && currentUser.email) return currentUser.email.split('@')[0];
+return 'Creator';
 }
 
 async function saveCharacter() {
-  const name = document.getElementById('c-name').value.trim();
-  if (!name) return showToast('Please enter a character name ⚠️');
+const name = document.getElementById('c-name').value.trim();
+if (!name) return showToast('Please enter a character name ⚠️');
 
-  const editId = document.getElementById('edit-id').value;
-  const autoCreator = getCreatorName();
-  const altGreetings = Array.from(document.querySelectorAll('.alt-greeting-input'))
-    .map(el => el.value.trim())
-    .filter(Boolean);
+const editId = document.getElementById('edit-id').value;
+const autoCreator = getCreatorName();
+const altGreetings = Array.from(document.querySelectorAll('.alt-greeting-input'))
+  .map(el => el.value.trim())
+  .filter(Boolean);
 
-  const charObj = {
-    id: editId || 'char_' + Date.now(),
-    name,
-    creator: autoCreator,
-    gender: document.getElementById('c-gender').value,
-    intro: document.getElementById('c-intro').value.trim(),
-    altGreetings,
-    personality: document.getElementById('c-personality').value.trim() || `You are ${name}.`,
-    visibility: document.getElementById('c-visibility').value,
-    tags: document.getElementById('c-tags').value.split(',').map(t => t.trim()).filter(Boolean),
-    img: tempImage
-  };
-
-  if (editId) {
-    const idx = myCharacters.findIndex(c => c.id === editId);
-    if (idx !== -1) myCharacters[idx] = { ...myCharacters[idx], ...charObj };
-  } else {
-    myCharacters.unshift(charObj);
-  }
-
-  try {
-    localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters));
-  } catch (storageErr) {
-    showToast('Storage full! Try a smaller image ⚠️');
-    return;
-  }
-
-  initSupabase();
-  if (sb && currentUser) {
-    try {
-      if (charObj.visibility === 'public') {
-        await sb.from('public_characters').upsert({
-          id: charObj.id,
-          user_id: currentUser.id,
-          creator_name: charObj.creator,
-          name: charObj.name,
-          intro: charObj.intro,
-          personality: charObj.personality,
-          gender: charObj.gender,
-          tags: charObj.tags,
-          img: charObj.img,
-          chats_count: getRealMsgCount(charObj.id)
-        });
-      } else {
-        await sb.from('public_characters').delete().eq('id', charObj.id).eq('user_id', currentUser.id);
-      }
-    } catch (e) { console.error(e); }
-  }
-
-  pushCloudBackup(true);
-  showToast('Character saved! ✅');
-  openChat(charObj.id);
+const charObj = {
+  id: editId || 'char_' + Date.now(),
+  name,
+  creator: autoCreator,
+  gender: document.getElementById('c-gender').value,
+  intro: document.getElementById('c-intro').value.trim(),
+  altGreetings,
+  personality: document.getElementById('c-personality').value.trim() || `You are ${name}.`,
+  visibility: document.getElementById('c-visibility').value,
+  tags: document.getElementById('c-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+  img: tempImage
+};
+if (editId) {
+  const idx = myCharacters.findIndex(c => c.id === editId);
+  if (idx !== -1) myCharacters[idx] = { ...myCharacters[idx], ...charObj };
+} else {
+  myCharacters.unshift(charObj);
 }
-async function deleteCharacter() {
-  const editId = document.getElementById('edit-id').value;
-  if (!editId || !confirm('Delete this character permanently?')) return;
-  myCharacters = myCharacters.filter(c => c.id !== editId);
+
+try {
   localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters));
-  initSupabase();
-  if (sb && currentUser) {
-    try { await sb.from('public_characters').delete().eq('id', editId).eq('user_id', currentUser.id); } catch (e) {}
-  }
-  pushCloudBackup(true);
-  showToast('Character deleted 🗑️');
-  switchTab('explore-screen');
+} catch (storageErr) {
+  showToast('Storage full! Try a smaller image ⚠️');
+  return;
 }
 
+initSupabase();
+if (sb && currentUser) {
+  try {
+    if (charObj.visibility === 'public') {
+      await sb.from('public_characters').upsert({
+        id: charObj.id,
+        user_id: currentUser.id,
+        creator_name: charObj.creator,
+        name: charObj.name,
+        intro: charObj.intro,
+        personality: charObj.personality,
+        gender: charObj.gender,
+        tags: charObj.tags,
+        img: charObj.img,
+        chats_count: getRealMsgCount(charObj.id)
+      });
+    } else {
+      await sb.from('public_characters').delete().eq('id', charObj.id).eq('user_id', currentUser.id);
+    }
+  } catch (e) { console.error(e); }
+}
+
+pushCloudBackup(true);
+showToast('Character saved! ✅');
+openChat(charObj.id);
+}
+
+async function deleteCharacter() {
+const editId = document.getElementById('edit-id').value;
+if (!editId || !confirm('Delete this character permanently?')) return;
+myCharacters = myCharacters.filter(c => c.id !== editId);
+localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters));
+initSupabase();
+if (sb && currentUser) {
+  try { await sb.from('public_characters').delete().eq('id', editId).eq('user_id', currentUser.id); } catch (e) {}
+}
+pushCloudBackup(true);
+showToast('Character deleted 🗑️');
+switchTab('explore-screen');
+}
 function loadSettingsUI() {
-  document.getElementById('user-name').value = localStorage.getItem('juno_user_name') || '';
-  document.getElementById('user-persona').value = localStorage.getItem('juno_persona') || '';
-  document.getElementById('api-key').value = localStorage.getItem('or_key') || '';
-  const savedModel = localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free';
-  document.getElementById('model-id').value = savedModel;
-  document.getElementById('temp').value = localStorage.getItem('or_temp') || '0.95';
+document.getElementById('user-name').value = localStorage.getItem('juno_user_name') || '';
+document.getElementById('user-persona').value = localStorage.getItem('juno_persona') || '';
+document.getElementById('api-key').value = localStorage.getItem('or_key') || '';
+const savedModel = localStorage.getItem('or_model') || 'openrouter/free';
+document.getElementById('model-id').value = savedModel;
+const modelSel = document.getElementById('model-select');
+const exists = Array.from(modelSel.options).some(o => o.value === savedModel);
+modelSel.value = exists ? savedModel : 'custom';
+document.getElementById('temp').value = localStorage.getItem('or_temp') || '0.95';
+updateDailyUsageUI();
 }
 
 function syncModelInput() {
-  const sel = document.getElementById('model-select').value;
-  if (sel !== 'custom') document.getElementById('model-id').value = sel;
+const sel = document.getElementById('model-select').value;
+if (sel !== 'custom') document.getElementById('model-id').value = sel;
 }
 
 function saveSettings() {
-  localStorage.setItem('juno_user_name', document.getElementById('user-name').value.trim());
-  localStorage.setItem('juno_persona', document.getElementById('user-persona').value.trim());
-  localStorage.setItem('or_key', document.getElementById('api-key').value.trim());
-  localStorage.setItem('or_model', document.getElementById('model-id').value.trim());
-  localStorage.setItem('or_temp', document.getElementById('temp').value);
-  pushCloudBackup(true);
-  showToast('Settings saved! ✅');
+localStorage.setItem('juno_user_name', document.getElementById('user-name').value.trim());
+localStorage.setItem('juno_persona', document.getElementById('user-persona').value.trim());
+localStorage.setItem('or_key', document.getElementById('api-key').value.trim());
+localStorage.setItem('or_model', document.getElementById('model-id').value.trim());
+localStorage.setItem('or_temp', document.getElementById('temp').value);
+pushCloudBackup(true);
+showToast('Settings saved! ✅');
 }
 
 function exportBackupFile() {
-  const backup = {
-    chars: myCharacters,
-    chats: chats,
-    memories: chatMemories,
-    history: deletedHistory,
-    interests: myInterests,
-    userName: localStorage.getItem('juno_user_name') || '',
-    userPersona: localStorage.getItem('juno_persona') || ''
-  };
-  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `JunoChat_Backup_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
+const backup = {
+  chars: myCharacters,
+  chats: chats,
+  memories: chatMemories,
+  history: deletedHistory,
+  interests: myInterests,
+  userName: localStorage.getItem('juno_user_name') || '',
+  userPersona: localStorage.getItem('juno_persona') || ''
+};
+const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = `JunoChat_Backup_${new Date().toISOString().slice(0,10)}.json`;
+a.click();
 }
-
 function importBackupFile(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (data.chars) { myCharacters = data.chars; localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters)); }
-      if (data.chats) { chats = data.chats; localStorage.setItem('juno_v2_chats', JSON.stringify(chats)); }
-      if (data.memories) { chatMemories = data.memories; localStorage.setItem('juno_v2_memories', JSON.stringify(chatMemories)); }
-      if (data.history) { deletedHistory = data.history; localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory)); }
-      if (data.interests) { myInterests = data.interests; localStorage.setItem('juno_interests', JSON.stringify(myInterests)); }
-      if (data.userName) localStorage.setItem('juno_user_name', data.userName);
-      if (data.userPersona) localStorage.setItem('juno_persona', data.userPersona);
-      renderTopTabs(); renderChars(); renderMyChars(); loadSettingsUI();
-      pushCloudBackup(true);
-      showToast('Backup restored! ✅');
-    } catch (err) { showToast('Invalid backup file ❌'); }
-  };
-  reader.readAsText(file);
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = e => {
+  try {
+    const data = JSON.parse(e.target.result);
+    if (data.chars) { myCharacters = data.chars; localStorage.setItem('juno_v2_chars', JSON.stringify(myCharacters)); }
+    if (data.chats) { chats = data.chats; localStorage.setItem('juno_v2_chats', JSON.stringify(chats)); }
+    if (data.memories) { chatMemories = data.memories; localStorage.setItem('juno_v2_memories', JSON.stringify(chatMemories)); }
+    if (data.history) { deletedHistory = data.history; localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory)); }
+    if (data.interests) { myInterests = data.interests; localStorage.setItem('juno_interests', JSON.stringify(myInterests)); }
+    if (data.userName) localStorage.setItem('juno_user_name', data.userName);
+    if (data.userPersona) localStorage.setItem('juno_persona', data.userPersona);
+    renderTopTabs(); renderChars(); renderMyChars(); loadSettingsUI();
+    pushCloudBackup(true);
+    showToast('Backup restored! ✅');
+  } catch (err) { showToast('Invalid backup file ❌'); }
+};
+reader.readAsText(file);
 }
 
 function exportChatTxt() {
-  closeChatMenu();
-  const char = getAllCharacters().find(c => c.id === activeCharId);
-  const msgs = chats[activeCharId] || [];
-  if (!char || msgs.length === 0) return showToast('No messages to export yet');
+closeChatMenu();
+const char = getAllCharacters().find(c => c.id === activeCharId);
+const msgs = chats[activeCharId] || [];
+if (!char || msgs.length === 0) return showToast('No messages to export yet');
 
-  const userName = (localStorage.getItem('juno_user_name') || 'You').trim();
-  let txt = `=== ${char.name} - Story Export ===\nDate: ${new Date().toLocaleDateString()}\n====================================\n\n`;
-  msgs.forEach(m => {
-    const speaker = m.role === 'user' ? userName : char.name;
-    txt += `[${speaker}]:\n${m.content}\n\n------------------------------------\n\n`;
-  });
+const userName = (localStorage.getItem('juno_user_name') || 'You').trim();
+let txt = `=== ${char.name} - Story Export ===\nDate: ${new Date().toLocaleDateString()}\n====================================\n\n`;
+msgs.forEach(m => {
+  const speaker = m.role === 'user' ? userName : char.name;
+  txt += `[${speaker}]:\n${m.content}\n\n------------------------------------\n\n`;
+});
 
-  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `${char.name.replace(/\s+/g, '_')}_Story.txt`;
-  a.click();
+const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = `${char.name.replace(/\s+/g, '_')}_Story.txt`;
+a.click();
+}
+
+function updateChatBlur(val) {
+localStorage.setItem('juno_chat_blur', val);
+const bg = document.getElementById('chat-bg');
+if (bg) bg.style.filter = `blur(${val}px) brightness(0.32)`;
 }
 function openChat(id) {
-  const char = getAllCharacters().find(c => c.id === id);
-  if (!char) return;
-  activeCharId = id;
+const char = getAllCharacters().find(c => c.id === id);
+if (!char) return;
+activeCharId = id;
 
-  if (!chats[id] || chats[id].length === 0) {
-    chats[id] = char.intro ? [{ role: 'assistant', content: char.intro, greetingIdx: 0 }] : [];
-    localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
-  }
+if (!chats[id] || chats[id].length === 0) {
+  chats[id] = char.intro ? [{ role: 'assistant', content: char.intro, greetingIdx: 0 }] : [];
+  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+}
 
-  document.getElementById('active-char-name').textContent = char.name;
-  document.getElementById('active-char-creator').textContent = '👤 ' + (char.creator || 'Creator');
-  document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(id);
+document.getElementById('active-char-name').textContent = char.name;
+document.getElementById('active-char-creator').textContent = '👤 ' + (char.creator || 'Creator');
+document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(id);
 
-  const avBox = document.getElementById('header-avatar-box');
-  avBox.innerHTML = char.img
-    ? `<img class="header-avatar" src="${char.img}">`
-    : `<div class="header-avatar">${char.name[0].toUpperCase()}</div>`;
+const avBox = document.getElementById('header-avatar-box');
+avBox.innerHTML = char.img
+  ? `<img class="header-avatar" src="${char.img}">`
+  : `<div class="header-avatar">${char.name[0].toUpperCase()}</div>`;
 
-  document.getElementById('chat-bg').style.backgroundImage = char.img ? `url(${char.img})` : 'none';
+const savedBlur = localStorage.getItem('juno_chat_blur') || '22';
+const blurSlider = document.getElementById('blur-slider');
+if (blurSlider) blurSlider.value = savedBlur;
 
-  renderMessages();
-  switchTab('chat-screen');
+const chatBg = document.getElementById('chat-bg');
+chatBg.style.backgroundImage = char.img ? `url(${char.img})` : 'none';
+chatBg.style.filter = `blur(${savedBlur}px) brightness(0.32)`;
+
+document.getElementById('quick-replies-bar').style.display = 'none';
+renderMessages();
+switchTab('chat-screen');
 }
 
 function switchGreeting(dir) {
-  const char = getAllCharacters().find(c => c.id === activeCharId);
-  if (!char) return;
-  const allGreetings = [char.intro, ...(char.altGreetings || [])].filter(Boolean);
-  if (allGreetings.length <= 1) return;
-  const curIdx = chats[activeCharId][0].greetingIdx || 0;
-  const nextIdx = (curIdx + dir + allGreetings.length) % allGreetings.length;
-  chats[activeCharId][0] = { role: 'assistant', content: allGreetings[nextIdx], greetingIdx: nextIdx };
-  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
-  renderMessages();
+const char = getAllCharacters().find(c => c.id === activeCharId);
+if (!char) return;
+const allGreetings = [char.intro, ...(char.altGreetings || [])].filter(Boolean);
+if (allGreetings.length <= 1) return;
+const curIdx = chats[activeCharId][0].greetingIdx || 0;
+const nextIdx = (curIdx + dir + allGreetings.length) % allGreetings.length;
+chats[activeCharId][0] = { role: 'assistant', content: allGreetings[nextIdx], greetingIdx: nextIdx };
+localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+renderMessages();
 }
 
 function toggleChatMenu(e) {
-  e.stopPropagation();
-  const menu = document.getElementById('chat-menu-dropdown');
-  document.getElementById('chat-model-select').value = localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free';
-  menu.classList.toggle('show');
+e.stopPropagation();
+const menu = document.getElementById('chat-menu-dropdown');
+const curModel = localStorage.getItem('or_model') || 'openrouter/free';
+const sel = document.getElementById('chat-model-select');
+if (Array.from(sel.options).some(o => o.value === curModel)) sel.value = curModel;
+updateDailyUsageUI();
+menu.classList.toggle('show');
 }
 
 function closeChatMenu() { const m = document.getElementById('chat-menu-dropdown'); if (m) m.classList.remove('show'); }
 
 function changeChatModel(val) {
-  localStorage.setItem('or_model', val);
-  document.getElementById('model-id').value = val;
-  closeChatMenu();
-  pushCloudBackup(true);
-  showToast('Model switched! 🤖');
+localStorage.setItem('or_model', val);
+document.getElementById('model-id').value = val;
+closeChatMenu();
+pushCloudBackup(true);
+showToast('Model switched! 🤖');
 }
-
 function insertAsterisks() {
-  const input = document.getElementById('user-input');
-  const start = input.selectionStart, end = input.selectionEnd, text = input.value;
-  const selected = text.substring(start, end);
-  input.value = text.substring(0, start) + '*' + selected + '*' + text.substring(end);
-  input.focus();
-  input.selectionStart = input.selectionEnd = start + 1 + selected.length;
-  autoResizeInput(input);
+const input = document.getElementById('user-input');
+const start = input.selectionStart, end = input.selectionEnd, text = input.value;
+const selected = text.substring(start, end);
+input.value = text.substring(0, start) + '*' + selected + '*' + text.substring(end);
+input.focus();
+input.selectionStart = input.selectionEnd = start + 1 + selected.length;
+autoResizeInput(input);
 }
 
 function autoResizeInput(el) {
-  el.style.height = 'auto';
-  el.style.height = Math.min(el.scrollHeight, 110) + 'px';
+el.style.height = 'auto';
+el.style.height = Math.min(el.scrollHeight, 110) + 'px';
 }
 
 function handleEnterSend(e) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
-  }
+if (e.key === 'Enter' && !e.shiftKey) {
+  e.preventDefault();
+  sendMessage();
+}
 }
 
 function openMemoryModal() {
-  closeChatMenu();
-  document.getElementById('chat-memory-input').value = chatMemories[activeCharId] || '';
-  document.getElementById('memory-modal').classList.add('show');
+closeChatMenu();
+document.getElementById('chat-memory-input').value = chatMemories[activeCharId] || '';
+document.getElementById('memory-modal').classList.add('show');
 }
 
 function closeMemoryModal() { document.getElementById('memory-modal').classList.remove('show'); }
 
 function saveMemory() {
-  chatMemories[activeCharId] = document.getElementById('chat-memory-input').value.trim();
-  localStorage.setItem('juno_v2_memories', JSON.stringify(chatMemories));
-  pushCloudBackup(true);
-  closeMemoryModal();
-  showToast('Memory saved! 🧠');
-}
-function resetChat() {
-  closeChatMenu();
-  if (!confirm('Reset chat? Current conversation will be saved in Chat History.')) return;
-  if (chats[activeCharId] && chats[activeCharId].length > 1) {
-    if (!deletedHistory[activeCharId]) deletedHistory[activeCharId] = [];
-    deletedHistory[activeCharId].unshift({ id: Date.now().toString(), date: new Date().toLocaleString(), messages: [...chats[activeCharId]] });
-    localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory));
-  }
-  const char = getAllCharacters().find(c => c.id === activeCharId);
-  chats[activeCharId] = char.intro ? [{ role: 'assistant', content: char.intro, greetingIdx: 0 }] : [];
-  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
-  document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
-  pushCloudBackup(true);
-  renderMessages();
+chatMemories[activeCharId] = document.getElementById('chat-memory-input').value.trim();
+localStorage.setItem('juno_v2_memories', JSON.stringify(chatMemories));
+pushCloudBackup(true);
+closeMemoryModal();
+showToast('Memory saved! 🧠');
 }
 
+function resetChat() {
+closeChatMenu();
+if (!confirm('Reset chat? Current conversation will be saved in Chat History.')) return;
+if (chats[activeCharId] && chats[activeCharId].length > 1) {
+  if (!deletedHistory[activeCharId]) deletedHistory[activeCharId] = [];
+  deletedHistory[activeCharId].unshift({ id: Date.now().toString(), date: new Date().toLocaleString(), messages: [...chats[activeCharId]] });
+  localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory));
+}
+const char = getAllCharacters().find(c => c.id === activeCharId);
+chats[activeCharId] = char.intro ? [{ role: 'assistant', content: char.intro, greetingIdx: 0 }] : [];
+localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
+pushCloudBackup(true);
+renderMessages();
+}
 function openHistoryModal() {
-  closeChatMenu();
-  const list = document.getElementById('history-list');
-  const items = deletedHistory[activeCharId] || [];
-  list.innerHTML = items.length === 0 ? '<p style="color:var(--muted); font-size:0.82rem;">No deleted chats found.</p>' : '';
-  items.forEach((h, i) => {
-    const preview = h.messages[h.messages.length - 1]?.content || 'Empty chat';
-    const div = document.createElement('div');
-    div.className = 'history-item';
-    div.innerHTML = `<div style="font-size:0.72rem; color:var(--accent); margin-bottom:4px;">${h.date} (${h.messages.length} msgs)</div><div style="font-size:0.78rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:8px;">${preview}</div><div style="display:flex; gap:6px;"><button style="flex:1; padding:6px; font-size:0.75rem;" onclick="restoreHistory(${i})">Restore</button><button class="danger" style="padding:6px 10px; font-size:0.75rem;" onclick="deleteHistoryItem(${i})">Delete</button></div>`;
-    list.appendChild(div);
-  });
-  document.getElementById('history-modal').classList.add('show');
+closeChatMenu();
+const list = document.getElementById('history-list');
+const items = deletedHistory[activeCharId] || [];
+list.innerHTML = items.length === 0 ? '<p style="color:var(--muted); font-size:0.82rem;">No deleted chats found.</p>' : '';
+items.forEach((h, i) => {
+  const preview = h.messages[h.messages.length - 1]?.content || 'Empty chat';
+  const div = document.createElement('div');
+  div.className = 'history-item';
+  div.innerHTML = `<div style="font-size:0.72rem; color:var(--accent); margin-bottom:4px;">${h.date} (${h.messages.length} msgs)</div><div style="font-size:0.78rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:8px;">${preview}</div><div style="display:flex; gap:6px;"><button style="flex:1; padding:6px; font-size:0.75rem;" onclick="restoreHistory(${i})">Restore</button><button class="danger" style="padding:6px 10px; font-size:0.75rem;" onclick="deleteHistoryItem(${i})">Delete</button></div>`;
+  list.appendChild(div);
+});
+document.getElementById('history-modal').classList.add('show');
 }
 
 function closeHistoryModal() { document.getElementById('history-modal').classList.remove('show'); }
 
 function restoreHistory(idx) {
-  chats[activeCharId] = [...deletedHistory[activeCharId][idx].messages];
-  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
-  document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
-  pushCloudBackup(true);
-  closeHistoryModal();
-  renderMessages();
+chats[activeCharId] = [...deletedHistory[activeCharId][idx].messages];
+localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
+pushCloudBackup(true);
+closeHistoryModal();
+renderMessages();
 }
 
 function deleteHistoryItem(idx) {
-  deletedHistory[activeCharId].splice(idx, 1);
-  localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory));
-  pushCloudBackup(true);
-  openHistoryModal();
+deletedHistory[activeCharId].splice(idx, 1);
+localStorage.setItem('juno_v2_history', JSON.stringify(deletedHistory));
+pushCloudBackup(true);
+openHistoryModal();
 }
 
 function copyMsg(idx) { navigator.clipboard.writeText(chats[activeCharId][idx].content); showToast('Copied 📋'); }
 
 function editMsg(idx) {
-  const updated = prompt('Edit message:', chats[activeCharId][idx].content);
-  if (updated !== null && updated.trim() !== '') {
-    chats[activeCharId][idx].content = updated.trim();
-    localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
-    pushCloudBackup(true);
-    renderMessages();
-  }
+const updated = prompt('Edit message:', chats[activeCharId][idx].content);
+if (updated !== null && updated.trim() !== '') {
+  chats[activeCharId][idx].content = updated.trim();
+  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+  pushCloudBackup(true);
+  renderMessages();
+}
 }
 
 function deleteMsg(idx) {
-  if (!confirm('Delete this message?')) return;
-  chats[activeCharId].splice(idx, 1);
-  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
-  document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
-  pushCloudBackup(true);
-  renderMessages();
+if (!confirm('Delete this message?')) return;
+chats[activeCharId].splice(idx, 1);
+localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
+pushCloudBackup(true);
+renderMessages();
 }
 
 function rewindMsg(idx) {
-  if (!confirm('Rewind story to this message?')) return;
-  chats[activeCharId] = chats[activeCharId].slice(0, idx + 1);
-  localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
-  document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
-  pushCloudBackup(true);
-  renderMessages();
+if (!confirm('Rewind story to this message?')) return;
+chats[activeCharId] = chats[activeCharId].slice(0, idx + 1);
+localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
+document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
+pushCloudBackup(true);
+renderMessages();
 }
-
 function toggleMenu(idx) {
-  document.querySelectorAll('.msg-menu').forEach((m, i) => { m.style.display = (i === idx && m.style.display !== 'flex') ? 'flex' : 'none'; });
+document.querySelectorAll('.msg-menu').forEach((m, i) => { m.style.display = (i === idx && m.style.display !== 'flex') ? 'flex' : 'none'; });
 }
 
 function formatNarrative(text) {
-  let safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  safe = safe.replace(/"([^"]+)"/g, '<strong style="color:#ffffff; font-weight:600;">"$1"</strong>');
-  return safe;
+let safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+safe = safe.replace(/"([^"]+)"/g, '<strong style="color:#ffffff; font-weight:600;">"$1"</strong>');
+return safe;
 }
+
 function renderMessages() {
-  const box = document.getElementById('chat-box');
-  box.innerHTML = '';
-  const list = chats[activeCharId] || [];
-  const char = getAllCharacters().find(c => c.id === activeCharId);
-  const allGreetings = char ? [char.intro, ...(char.altGreetings || [])].filter(Boolean) : [];
+const box = document.getElementById('chat-box');
+box.innerHTML = '';
+const list = chats[activeCharId] || [];
+const char = getAllCharacters().find(c => c.id === activeCharId);
+const allGreetings = char ? [char.intro, ...(char.altGreetings || [])].filter(Boolean) : [];
 
-  list.forEach((m, idx) => {
-    const div = document.createElement('div');
-    div.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');
-    div.innerHTML = `<div>${formatNarrative(m.content)}</div>
-    <div class="msg-menu" style="display:none; gap:12px; margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.75rem; color:#fafafa;">
-      <span onclick="event.stopPropagation(); copyMsg(${idx})">📋 Copy</span>
-      <span onclick="event.stopPropagation(); editMsg(${idx})">✏️ Edit</span>
-      <span onclick="event.stopPropagation(); rewindMsg(${idx})">⏪ Rewind</span>
-      <span style="color:#fca5a5;" onclick="event.stopPropagation(); deleteMsg(${idx})">🗑️ Delete</span>
-    </div>`;
-    div.addEventListener('touchstart', () => { pressTimer = setTimeout(() => toggleMenu(idx), 450); });
-    div.addEventListener('touchend', () => clearTimeout(pressTimer));
-    div.addEventListener('contextmenu', (e) => { e.preventDefault(); toggleMenu(idx); });
-    div.onclick = () => toggleMenu(idx);
-    box.appendChild(div);
+list.forEach((m, idx) => {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');
+  div.innerHTML = `<div>${formatNarrative(m.content)}</div>
+  <div class="msg-menu" style="display:none; gap:12px; margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.75rem; color:#fafafa;">
+    <span onclick="event.stopPropagation(); copyMsg(${idx})">📋 Copy</span>
+    <span onclick="event.stopPropagation(); editMsg(${idx})">✏️ Edit</span>
+    <span onclick="event.stopPropagation(); rewindMsg(${idx})">⏪ Rewind</span>
+    <span style="color:#fca5a5;" onclick="event.stopPropagation(); deleteMsg(${idx})">🗑️ Delete</span>
+  </div>`;
+  div.addEventListener('touchstart', () => { pressTimer = setTimeout(() => toggleMenu(idx), 450); });
+  div.addEventListener('touchend', () => clearTimeout(pressTimer));
+  div.addEventListener('contextmenu', (e) => { e.preventDefault(); toggleMenu(idx); });
+  div.onclick = () => toggleMenu(idx);
+  box.appendChild(div);
 
-    if (m.role === 'assistant' && idx === list.length - 1) {
-      const bottomActions = document.createElement('div');
-      bottomActions.style.cssText = 'display:flex; gap:8px; align-items:center; align-self:flex-start; margin-top:-4px; margin-bottom:4px; padding-left:4px;';
-      let html = `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="continueStory()" title="Continue">⏩</button>`;
-      if (list.length > 1) {
-        html += `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="regenerate()" title="Regenerate">🔄</button>`;
-      }
-      if (list.length === 1 && allGreetings.length > 1) {
-        const curG = (m.greetingIdx || 0) + 1;
-        html += `<button class="secondary" style="padding:5px 10px; font-size:0.75rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="switchGreeting(-1)">◀</button>` +
-          `<span style="font-size:0.72rem; color:var(--muted); font-weight:700;">${curG}/${allGreetings.length}</span>` +
-          `<button class="secondary" style="padding:5px 10px; font-size:0.75rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="switchGreeting(1)">▶</button>`;
-      }
-      bottomActions.innerHTML = html;
-      box.appendChild(bottomActions);
+  if (m.role === 'assistant' && idx === list.length - 1) {
+    const bottomActions = document.createElement('div');
+    bottomActions.style.cssText = 'display:flex; gap:8px; align-items:center; align-self:flex-start; margin-top:-4px; margin-bottom:4px; padding-left:4px;';
+    let html = `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="continueStory()" title="Continue">⏩</button>`;
+    if (list.length > 1) {
+      html += `<button class="secondary" style="padding:5px 11px; font-size:0.78rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="regenerate()" title="Regenerate">🔄</button>`;
     }
+    if (list.length === 1 && allGreetings.length > 1) {
+      const curG = (m.greetingIdx || 0) + 1;
+      html += `<button class="secondary" style="padding:5px 10px; font-size:0.75rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="switchGreeting(-1)">◀</button>` +
+        `<span style="font-size:0.72rem; color:var(--muted); font-weight:700;">${curG}/${allGreetings.length}</span>` +
+        `<button class="secondary" style="padding:5px 10px; font-size:0.75rem; border-radius:10px; background:rgba(24,24,27,0.85); border:1px solid rgba(255,255,255,0.12);" onclick="switchGreeting(1)">▶</button>`;
+    }
+    bottomActions.innerHTML = html;
+    box.appendChild(bottomActions);
+  }
+});
+box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+}
+
+function getFriendlyOpenRouterError(status, errData) {
+const rawMsg = (errData?.error?.message || '').toLowerCase();
+if (status === 401) return '⚠️ Invalid or expired API Key. Please check your key in Profile (👤).';
+if (status === 402) return '⚠️ Insufficient credits for this model. Please select a free (:free) model from the menu.';
+if (status === 429 || rawMsg.includes('rate limit') || rawMsg.includes('quota')) {
+  return '⏳ Daily free limit reached (50 messages/day) or high traffic on this model. Try switching to another model or "Auto Best Free".';
+}
+if (status === 404 || status === 503 || rawMsg.includes('no endpoints') || rawMsg.includes('overloaded')) {
+  return '🛠️ This free model is currently offline or overloaded. Please switch to another model from the menu.';
+}
+return `❌ OpenRouter Error (${status}): ${errData?.error?.message || 'An unexpected error occurred.'}`;
+}
+
+async function generateQuickReplies() {
+const apiKey = localStorage.getItem('or_key');
+if (!apiKey) return showToast('Enter OpenRouter API key in Profile (👤) first');
+const bar = document.getElementById('quick-replies-bar');
+bar.style.display = 'flex';
+bar.innerHTML = '<span style="font-size:0.75rem; color:var(--accent); padding:4px 8px;">✨ Thinking of ideas...</span>';
+
+const char = getAllCharacters().find(c => c.id === activeCharId);
+const recent = (chats[activeCharId] || []).slice(-4).map(m => `${m.role === 'user' ? 'User' : char.name}: ${m.content}`).join('\n');
+
+try {
+  const res = await fetch(CLOUDFLARE_WORKER_URL, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      'HTTP-Referer': 'https://junochat.app',
+      'X-Title': 'Juno Chat'
+    },
+    body: JSON.stringify({
+      model: localStorage.getItem('or_model') || 'openrouter/free',
+      messages: [
+        { role: 'system', content: 'Generate 3 very short, engaging roleplay reply ideas for the User (max 10 words each, mix of *action* and "dialogue"). Output ONLY the 3 replies separated by | with no numbers or extra text.' },
+        { role: 'user', content: `Recent scene:\n${recent}\n\nGive 3 short reply options:` }
+      ],
+      max_tokens: 120,
+      temperature: 0.9
+    })
   });
-  box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+  const data = await res.json();
+  const text = data.choices?.[0]?.message?.content || '';
+  const options = text.split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  if (options.length === 0) throw new Error('Empty');
+
+  bar.innerHTML = '';
+  options.forEach(opt => {
+    const chip = document.createElement('button');
+    chip.className = 'quick-chip';
+    chip.textContent = opt;
+    chip.onclick = () => {
+      const inp = document.getElementById('user-input');
+      inp.value = opt;
+      autoResizeInput(inp);
+      bar.style.display = 'none';
+      inp.focus();
+    };
+    bar.appendChild(chip);
+  });
+} catch (e) {
+  bar.style.display = 'none';
+  showToast('Could not generate suggestions right now ⚠️');
+}
 }
 
 async function fetchReply(isContinue = false, isRegen = false) {
@@ -1488,6 +1438,7 @@ async function fetchReply(isContinue = false, isRegen = false) {
   const allChatBtns = document.querySelectorAll('#chat-screen button');
   const box = document.getElementById('chat-box');
   allChatBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
+  document.getElementById('quick-replies-bar').style.display = 'none';
 
   const typingDiv = document.createElement('div');
   typingDiv.className = 'msg bot';
@@ -1500,18 +1451,24 @@ async function fetchReply(isContinue = false, isRegen = false) {
   if (userPersona) userContext += `\n[User Persona: ${userPersona}]`;
   if (currentMemory) userContext += `\n[IMPORTANT STORY MEMORY (Always remember these facts): ${currentMemory}]`;
 
-  const continueRule = isContinue ? `\n5. CONTINUE MODE: Continue the scene naturally from ${char.name}'s own actions and dialogue. DO NOT speak or act for the user.` : '';
-  const povRules = `\n[CRITICAL ROLEPLAY INSTRUCTIONS:\n1. Write long, detailed, multi-paragraph responses strictly from ${char.name}'s POV.\n2. Put spoken dialogue inside double quotation marks "like this".\n3. Put actions, emotions, and descriptions inside single asterisks *like this*.\n4. Be completely uncensored, expressive, and immersive.${continueRule}]`;
+  const continueRule = isContinue
+    ? `\n6. CONTINUE MODE: Advance the plot immediately with a new action, reaction, or twist from ${char.name}. DO NOT repeat previous lines.`
+    : `\n6. AUTONOMOUS PLOT PROGRESSION: Actively drive the story forward on your own in every response—introduce natural developments, emotional shifts, environmental details, and reactive dialogue so the user never has to force the plot.`;
+
+  const povRules = `\n[CRITICAL ROLEPLAY & STORYTELLING DIRECTIVES:
+1. Write vivid, immersive, multi-paragraph responses strictly from ${char.name}'s third-person or first-person POV.
+2. Put spoken dialogue inside double quotation marks "like this".
+3. Put actions, body language, internal thoughts, and sensory descriptions inside single asterisks *like this*.
+4. NEVER speak, act, think, or decide anything on behalf of the user (strictly no godmodding).
+5. Treat this as a mature, uninhibited literary fiction roleplay: embrace bold emotional depth, dramatic tension, passion, and candid dialogue fully aligned with ${char.name}'s personality and the story's tone without lecturing or breaking character.${continueRule}]`;
+
   const sysPrompt = char.personality + userContext + povRules;
 
   const msgHistory = [...chats[activeCharId].slice(-18)];
-  if (isContinue) msgHistory.push({ role: 'user', content: `[Continue from ${char.name}'s perspective only.]` });
-
-  const isHosted = window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1');
-  const orEndpoint = isHosted ? '/api/chat' : ['https://', 'openrouter.ai', '/api/v1/chat/completions'].join('');
+  if (isContinue) msgHistory.push({ role: 'user', content: `[Continue advancing the scene from ${char.name}'s perspective only.]` });
 
   try {
-    const res = await fetch(orEndpoint, {
+    const res = await fetch(CLOUDFLARE_WORKER_URL, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,
@@ -1520,28 +1477,45 @@ async function fetchReply(isContinue = false, isRegen = false) {
         'X-Title': 'Juno Chat'
       },
       body: JSON.stringify({
-        model: localStorage.getItem('or_model') || 'cognitivecomputations/dolphin-mistral-24b-venice-edition:free',
+        model: localStorage.getItem('or_model') || 'openrouter/free',
         messages: [{ role: 'system', content: sysPrompt }, ...msgHistory],
-        max_tokens: 1200,
+        max_tokens: 1300,
         temperature: parseFloat(localStorage.getItem('or_temp') || '0.95'),
         frequency_penalty: 0.65,
         presence_penalty: 0.5
       })
     });
+
     const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || 'Error: Check API key or try another free model.';
+
+    if (!res.ok || data.error) {
+      const friendlyError = getFriendlyOpenRouterError(res.status, data);
+      chats[activeCharId].push({ role: 'assistant', content: friendlyError });
+      renderMessages();
+      return;
+    }
+
+    const reply = data.choices?.[0]?.message?.content;
+    if (!reply) {
+      chats[activeCharId].push({ role: 'assistant', content: '⚠️ Received an empty response from the model. Try clicking Regenerate 🔄 or switching models.' });
+      renderMessages();
+      return;
+    }
+
+    incrementDailyUsage();
     chats[activeCharId].push({ role: 'assistant', content: reply });
     localStorage.setItem('juno_v2_chats', JSON.stringify(chats));
     document.getElementById('active-char-stats').textContent = '💬 ' + getRealMsgCount(activeCharId);
     pushCloudBackup(true);
     renderMessages();
   } catch (e) {
-    showToast('Connection error with OpenRouter ❌');
+    chats[activeCharId].push({ role: 'assistant', content: '🌐 Could not reach Cloudflare bridge or weak network connection. Check your internet and try again.' });
     renderMessages();
   } finally {
     allChatBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
   }
 }
+
 async function sendMessage() {
   const input = document.getElementById('user-input');
   const text = input.value.trim();
@@ -1694,6 +1668,7 @@ function hideSplashScreen() {
 window.addEventListener('DOMContentLoaded', () => {
   renderTopTabs();
   renderChars();
+  updateDailyUsageUI();
   const chatInput = document.getElementById('user-input');
   if (chatInput) chatInput.addEventListener('input', () => autoResizeInput(chatInput));
 
@@ -1717,3 +1692,4 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+
