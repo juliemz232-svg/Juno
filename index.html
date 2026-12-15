@@ -149,9 +149,7 @@ html, body {
   pointer-events: none;
   white-space: nowrap;
 }
-#toast-msg.show {
-  transform: translateX(-50%) translateY(0);
-}
+#toast-msg.show { transform: translateX(-50%) translateY(0); }
 .top-search-bar {
   padding: 12px 14px 6px;
   background: rgba(9, 9, 11, 0.82);
@@ -332,13 +330,158 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
 .char-desc { font-size: 0.74rem; color: #a1a1aa; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; line-height: 1.38; }
 .card-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
 .card-tag { font-size: 0.64rem; background: rgba(255, 255, 255, 0.08); color: #e4e4e7; padding: 3px 8px; border-radius: 8px; }
-.edit-badge {
-  position: absolute; top: 9px; right: 9px; z-index: 3;
-  background: rgba(9, 9, 11, 0.78);
+/* Card Top Badges, 3-Dots Menu, Pin & Save */
+.card-top-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.card-pin-badge {
+  background: rgba(var(--accent-dark-rgb), 0.85);
   backdrop-filter: blur(8px);
-  color: #fafafa; padding: 5px 10px; border-radius: 12px;
-  font-size: 0.7rem; font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #09090b;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  pointer-events: auto;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+.card-action-icon {
+  pointer-events: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 0;
+  margin-left: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+}
+.card-action-icon.saved {
+  background: rgba(var(--accent-rgb), 0.25);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.card-dots-menu {
+  display: none;
+  position: absolute;
+  top: 42px;
+  right: 8px;
+  z-index: 10;
+  background: rgba(20, 20, 25, 0.97);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  padding: 5px;
+  min-width: 132px;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.85);
+}
+.card-dots-menu.show { display: flex; }
+.card-dots-menu button {
+  background: transparent;
+  color: #fafafa;
+  font-size: 0.76rem;
+  padding: 7px 10px;
+  border-radius: 10px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+.card-dots-menu button:hover { background: rgba(255,255,255,0.08); }
+.card-dots-menu button.del-opt { color: #fca5a5; }
+/* Organized Me Screen Tabs */
+.me-tabs-bar {
+  display: flex;
+  background: #141418;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.me-tab-btn {
+  flex: 1;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 6px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.me-tab-btn.active {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-dark-rgb), 0.25));
+  color: #ffffff;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.me-subpane { display: none; flex-direction: column; animation: fadeIn 0.2s ease; }
+.me-subpane.active { display: flex; }
+
+/* Character Profile Preview Sheet */
+.profile-sheet-box {
+  background: linear-gradient(165deg, #16161c 0%, #0e0e12 100%);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-radius: 24px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+}
+.profile-sheet-header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.profile-sheet-avatar {
+  width: 78px;
+  height: 96px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: #27272a;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+.profile-sheet-bio {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 0.82rem;
+  color: #d4d4d8;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  max-height: 150px;
+  overflow-y: auto;
+  white-space: pre-wrap;
 }
 #interests-screen { background: var(--bg); padding-top: 8px; }
 .section-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 4px; }
@@ -376,6 +519,7 @@ button.danger { background: rgba(127, 29, 29, 0.35); color: #fca5a5; border: 1px
   font-size: 0.95rem;
   flex-shrink: 0;
 }
+
 .form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
 label { font-size: 0.84rem; color: #e4e4e7; font-weight: 700; display: flex; justify-content: space-between; }
 label span { color: var(--muted); font-weight: 400; font-size: 0.74rem; }
@@ -415,6 +559,7 @@ textarea { resize: vertical; min-height: 85px; }
   overflow: hidden;
   z-index: -1;
 }
+
 .avatar-actions-row {
   display: flex;
   gap: 8px;
@@ -436,7 +581,7 @@ textarea { resize: vertical; min-height: 85px; }
 .cloud-box {
   background: linear-gradient(145deg, #16161b, #111114);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
-  border-radius: 18px; padding: 15px; margin-bottom: 18px;
+  border-radius: 18px; padding: 15px; margin-bottom: 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(var(--accent-dark-rgb), 0.06);
 }
 .usage-pill {
@@ -451,7 +596,6 @@ textarea { resize: vertical; min-height: 85px; }
   font-size: 0.75rem;
   font-weight: 700;
 }
-
 #chat-screen { padding: 0; background: #09090b; }
 #chat-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(22px) brightness(0.32); z-index: 0; pointer-events: none; transform: scale(1.1); transition: filter 0.2s ease; }
 #chat-ambient-top {
@@ -459,6 +603,7 @@ textarea { resize: vertical; min-height: 85px; }
   background: radial-gradient(ellipse at top, rgba(var(--accent-dark-rgb), 0.18), transparent 70%);
   z-index: 1; pointer-events: none;
 }
+
 .chat-header-v2 { position: relative; z-index: 15; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: linear-gradient(to bottom, rgba(9, 9, 11, 0.92), rgba(9, 9, 11, 0.55), transparent); }
 .chat-header-left { display: flex; align-items: center; gap: 10px; overflow: hidden; }
 .back-arrow-btn { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: none; font-size: 1.25rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -580,7 +725,14 @@ textarea { resize: vertical; min-height: 85px; }
 </div>
 
 <div id="chats-list-screen" class="screen">
-  <h3 style="color:#fff; margin-bottom:12px; font-size:1.05rem;">Active Chats</h3>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <h3 style="color:#fff; font-size:1.05rem;">Active Chats</h3>
+    <span id="chats-count-pill" style="font-size:0.75rem; color:var(--accent); font-weight:700;"></span>
+  </div>
+  <div class="search-input-wrap" style="margin-bottom:12px; padding:8px 14px;">
+    <span style="color:var(--muted); font-size:0.85rem;">🔍</span>
+    <input type="text" id="active-chats-search" placeholder="Filter active chats by name..." oninput="renderActiveChats()">
+  </div>
   <div id="active-chats-list"></div>
 </div>
 
@@ -620,6 +772,7 @@ textarea { resize: vertical; min-height: 85px; }
       <option value="Female">Female</option>
     </select>
   </div>
+
   <div class="form-group">
     <label>Intro <span>Opening Message #1</span></label>
     <textarea id="c-intro" dir="ltr" placeholder="Write the opening scene and first message..."></textarea>
@@ -652,68 +805,93 @@ textarea { resize: vertical; min-height: 85px; }
   </div>
 </div>
 
-<div id="me-screen" class="screen">
-  <div class="cloud-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h3 style="color:#fff; font-size:0.98rem;">☁️ Cloud Account & Sync</h3>
-      <span id="sync-badge" style="font-size:0.72rem; color:var(--muted); background:#1c1c21; padding:3px 10px; border-radius:20px; border:1px solid #27272a;">Local Mode</span>
-    </div>
-    <div id="auth-logged-out">
-      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Sign in to save chats permanently & privately in the cloud.</p>
-      <div class="form-group" style="margin-bottom:8px;"><input type="email" id="auth-email" placeholder="Email address..."></div>
-      <div class="form-group" style="margin-bottom:10px;"><input type="password" id="auth-pass" placeholder="Password (min 6 chars)..."></div>
-      <div style="display:flex; gap:8px;">
-        <button class="primary-accent" style="flex:1;" onclick="cloudLogin()">Sign In</button>
-        <button class="secondary" style="flex:1;" onclick="cloudSignUp()">Create Account</button>
-      </div>
-    </div>
-    <div id="auth-logged-in" style="display:none;">
-      <p style="font-size:0.82rem; color:var(--text); margin-bottom:10px;">Signed in as: <strong id="user-email-display" style="color:var(--accent);"></strong></p>
-      <div style="display:flex; gap:8px;">
-        <button style="flex:1; font-size:0.78rem;" onclick="pushCloudBackup(false)">⬆️ Sync Now</button>
-        <button class="secondary" style="flex:1; font-size:0.78rem;" onclick="pullCloudBackup(false)">⬇️ Restore</button>
-        <button class="danger" style="padding:8px 12px; font-size:0.78rem;" onclick="cloudLogout()">Logout</button>
-      </div>
-    </div>
+<div id="me-screen" class="screen" onclick="closeAllCardMenus()">
+  <div class="me-tabs-bar">
+    <button id="me-tab-my" class="me-tab-btn active" onclick="switchMeSubTab('my')">👤 My Chars</button>
+    <button id="me-tab-saved" class="me-tab-btn" onclick="switchMeSubTab('saved')">🔖 Saved</button>
+    <button id="me-tab-settings" class="me-tab-btn" onclick="switchMeSubTab('settings')">⚙️ Settings</button>
   </div>
 
-  <h3 style="color:#fff; margin-bottom:10px; font-size:1rem;">👤 My Characters</h3>
-  <div class="grid" id="my-chars-list" style="margin-bottom:20px;"></div>
-
-  <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #27272a; padding-top:14px; margin-bottom:10px;">
-    <h3 style="color:#fff; font-size:1rem;">⚙️ Profile & Settings</h3>
-    <span id="daily-usage-badge" class="usage-pill">⚡ Today: 0 / 50</span>
-  </div>
-  <div class="form-group">
-    <label>App Accent Color <span>Customize theme glow</span></label>
-    <div class="theme-dots-row" id="theme-dots">
-      <div class="theme-dot active" data-theme="default" style="background:linear-gradient(135deg,#e9d5ff,#c084fc);" onclick="setAppTheme('default')"></div>
-      <div class="theme-dot" data-theme="crimson" style="background:linear-gradient(135deg,#fda4af,#f43f5e);" onclick="setAppTheme('crimson')"></div>
-      <div class="theme-dot" data-theme="ocean" style="background:linear-gradient(135deg,#93c5fd,#3b82f6);" onclick="setAppTheme('ocean')"></div>
-      <div class="theme-dot" data-theme="gold" style="background:linear-gradient(135deg,#fcd34d,#f59e0b);" onclick="setAppTheme('gold')"></div>
+  <!-- Sub-tab 1: My Characters -->
+  <div id="me-pane-my" class="me-subpane active">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="color:#fff; font-size:0.98rem;">My Created Characters</h3>
+      <button class="secondary" style="padding:5px 11px; font-size:0.74rem; border-radius:12px;" onclick="openCreate(null)">+ New</button>
     </div>
+    <div class="grid" id="my-chars-list"></div>
   </div>
-  <div class="form-group"><label>My Name <span>Bots will call you by this name & update creator name</span></label><input type="text" id="user-name" placeholder="Enter your name (e.g. Herani)..."></div>
-  <div class="form-group"><label>My Persona <span>Your appearance, role & traits</span></label><textarea id="user-persona" dir="ltr" placeholder="Your appearance, backstory, and personality traits..."></textarea></div>
-  <div class="form-group"><label>OpenRouter API Key</label><input type="password" id="api-key" placeholder="sk-or-v1-..."></div>
-  <div class="form-group">
-    <label>Select Free Model (2026 Updated)</label>
-    <select id="model-select" dir="ltr" onchange="syncModelInput()">
-      <option value="openrouter/free">Auto Best Free Model (Recommended)</option>
-      <option value="nvidia/nemotron-3-ultra-550b-a55b:free">NVIDIA Nemotron 3 Ultra 550B (Deep Story - Free)</option>
-      <option value="google/gemma-4-31b-it:free">Google Gemma 4 31B (Emotional & Vivid - Free)</option>
-      <option value="meta/muse-ember-1.1:free">Meta Muse Ember 1.1 (Creative Roleplay - Free)</option>
-      <option value="nvidia/nemotron-3.5-lightning:free">NVIDIA Nemotron 3.5 Lightning (Fast - Free)</option>
-      <option value="custom">Custom Model ID (Manual Input)</option>
-    </select>
+
+  <!-- Sub-tab 2: Saved Characters -->
+  <div id="me-pane-saved" class="me-subpane">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="color:#fff; font-size:0.98rem;">Saved Characters</h3>
+      <span id="saved-count-badge" style="font-size:0.74rem; color:var(--accent); font-weight:700;">0 Saved</span>
+    </div>
+    <div class="grid" id="saved-chars-list"></div>
   </div>
-  <div class="form-group"><label>Active Model ID</label><input type="text" id="model-id" dir="ltr" value="openrouter/free"></div>
-  <div class="form-group"><label>Creativity / Temperature (0.8 - 1.1)</label><input type="number" id="temp" step="0.1" min="0.1" max="1.5" value="0.95"></div>
-  <button class="primary-accent" style="width:100%;" onclick="saveSettings()">Save Settings</button>
-  <div style="display:flex; gap:8px; margin-top:12px;">
-    <button class="secondary" style="flex:1; font-size:0.8rem;" onclick="exportBackupFile()">📥 Export File Backup</button>
-    <label for="import-file" class="secondary" style="flex:1; font-size:0.8rem; padding:10px 15px; border-radius:14px; text-align:center; cursor:pointer; background:#222227; border:1px solid var(--border); justify-content:center;">📤 Import Backup</label>
-    <input type="file" id="import-file" accept=".json" class="file-input-hidden" onchange="importBackupFile(event)">
+
+  <!-- Sub-tab 3: Settings & Cloud -->
+  <div id="me-pane-settings" class="me-subpane">
+    <div class="cloud-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="color:#fff; font-size:0.98rem;">☁️ Cloud Account & Sync</h3>
+        <span id="sync-badge" style="font-size:0.72rem; color:var(--muted); background:#1c1c21; padding:3px 10px; border-radius:20px; border:1px solid #27272a;">Local Mode</span>
+      </div>
+      <div id="auth-logged-out">
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Sign in to save chats permanently & privately in the cloud.</p>
+        <div class="form-group" style="margin-bottom:8px;"><input type="email" id="auth-email" placeholder="Email address..."></div>
+        <div class="form-group" style="margin-bottom:10px;"><input type="password" id="auth-pass" placeholder="Password (min 6 chars)..."></div>
+        <div style="display:flex; gap:8px;">
+          <button class="primary-accent" style="flex:1;" onclick="cloudLogin()">Sign In</button>
+          <button class="secondary" style="flex:1;" onclick="cloudSignUp()">Create Account</button>
+        </div>
+      </div>
+
+      <div id="auth-logged-in" style="display:none;">
+        <p style="font-size:0.82rem; color:var(--text); margin-bottom:10px;">Signed in as: <strong id="user-email-display" style="color:var(--accent);"></strong></p>
+        <div style="display:flex; gap:8px;">
+          <button style="flex:1; font-size:0.78rem;" onclick="pushCloudBackup(false)">⬆️ Sync Now</button>
+          <button class="secondary" style="flex:1; font-size:0.78rem;" onclick="pullCloudBackup(false)">⬇️ Restore</button>
+          <button class="danger" style="padding:8px 12px; font-size:0.78rem;" onclick="cloudLogout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="color:#fff; font-size:1rem;">⚙️ Profile & AI Settings</h3>
+      <span id="daily-usage-badge" class="usage-pill">⚡ Today: 0 / 50</span>
+    </div>
+    <div class="form-group">
+      <label>App Accent Color <span>Customize theme glow</span></label>
+      <div class="theme-dots-row" id="theme-dots">
+        <div class="theme-dot active" data-theme="default" style="background:linear-gradient(135deg,#e9d5ff,#c084fc);" onclick="setAppTheme('default')"></div>
+        <div class="theme-dot" data-theme="crimson" style="background:linear-gradient(135deg,#fda4af,#f43f5e);" onclick="setAppTheme('crimson')"></div>
+        <div class="theme-dot" data-theme="ocean" style="background:linear-gradient(135deg,#93c5fd,#3b82f6);" onclick="setAppTheme('ocean')"></div>
+        <div class="theme-dot" data-theme="gold" style="background:linear-gradient(135deg,#fcd34d,#f59e0b);" onclick="setAppTheme('gold')"></div>
+      </div>
+    </div>
+    <div class="form-group"><label>My Name <span>Bots will call you by this name & update creator name</span></label><input type="text" id="user-name" placeholder="Enter your name (e.g. Herani)..."></div>
+    <div class="form-group"><label>My Persona <span>Your appearance, role & traits</span></label><textarea id="user-persona" dir="ltr" placeholder="Your appearance, backstory, and personality traits..."></textarea></div>
+    <div class="form-group"><label>OpenRouter API Key</label><input type="password" id="api-key" placeholder="sk-or-v1-..."></div>
+    <div class="form-group">
+      <label>Select Free Model (2026 Updated)</label>
+      <select id="model-select" dir="ltr" onchange="syncModelInput()">
+        <option value="openrouter/free">Auto Best Free Model (Recommended)</option>
+        <option value="nvidia/nemotron-3-ultra-550b-a55b:free">NVIDIA Nemotron 3 Ultra 550B (Deep Story - Free)</option>
+        <option value="google/gemma-4-31b-it:free">Google Gemma 4 31B (Emotional & Vivid - Free)</option>
+        <option value="meta/muse-ember-1.1:free">Meta Muse Ember 1.1 (Creative Roleplay - Free)</option>
+        <option value="nvidia/nemotron-3.5-lightning:free">NVIDIA Nemotron 3.5 Lightning (Fast - Free)</option>
+        <option value="custom">Custom Model ID (Manual Input)</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Active Model ID</label><input type="text" id="model-id" dir="ltr" value="openrouter/free"></div>
+    <div class="form-group"><label>Creativity / Temperature (0.8 - 1.1)</label><input type="number" id="temp" step="0.1" min="0.1" max="1.5" value="0.95"></div>
+    <button class="primary-accent" style="width:100%;" onclick="saveSettings()">Save Settings</button>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="secondary" style="flex:1; font-size:0.8rem;" onclick="exportBackupFile()">📥 Export File Backup</button>
+      <label for="import-file" class="secondary" style="flex:1; font-size:0.8rem; padding:10px 15px; border-radius:14px; text-align:center; cursor:pointer; background:#222227; border:1px solid var(--border); justify-content:center;">📤 Import Backup</label>
+      <input type="file" id="import-file" accept=".json" class="file-input-hidden" onchange="importBackupFile(event)">
+    </div>
   </div>
 </div>
 
@@ -774,6 +952,27 @@ textarea { resize: vertical; min-height: 85px; }
   </div>
 </div>
 
+<!-- Character Profile Sheet Modal -->
+<div id="char-profile-modal" class="modal-backdrop" onclick="closeCharProfileModal()">
+  <div class="profile-sheet-box" onclick="event.stopPropagation()">
+    <div class="profile-sheet-header">
+      <div id="ps-avatar-wrap"></div>
+      <div style="flex:1; overflow:hidden;">
+        <h3 id="ps-name" style="color:#fff; font-size:1.15rem; font-weight:800; margin-bottom:4px;"></h3>
+        <div id="ps-creator" style="font-size:0.76rem; color:var(--muted); margin-bottom:6px;"></div>
+        <div id="ps-tags" class="card-tags"></div>
+      </div>
+    </div>
+    <div style="font-size:0.75rem; font-weight:700; color:var(--accent); margin-bottom:6px;">Opening Scene / Bio</div>
+    <div id="ps-bio" class="profile-sheet-bio"></div>
+    <div style="display:flex; gap:8px;">
+      <button id="ps-start-btn" class="primary-accent" style="flex:2;">💬 Start Chat</button>
+      <button id="ps-save-btn" class="secondary" style="flex:1;">🔖 Save</button>
+      <button class="secondary" style="padding:10px 12px;" onclick="closeCharProfileModal()">✕</button>
+    </div>
+  </div>
+</div>
+
 <div id="director-modal" class="modal-backdrop" onclick="closeDirectorModal()">
   <div class="modal-box" onclick="event.stopPropagation()">
     <h3 style="color:#fff; margin-bottom:6px; font-size:1rem;">🎬 Director's Whisper</h3>
@@ -829,8 +1028,6 @@ textarea { resize: vertical; min-height: 85px; }
   <button class="nav-btn" id="nav-me" onclick="switchTab('me-screen')">👤</button>
 </div>
 <script>
-
-
 const CLOUDFLARE_WORKER_URL = ['https://', 'floral-field-d0ae.juliemz232', '.workers.dev/api/v1/chat/completions'].join('');
 const SUPABASE_URL = ['https://', 'bcqxolbcbnnsdrwccnlu', '.supabase.co'].join('');
 const SUPABASE_KEY = 'sb_publishable_cdYxeaKfNyB2KzMbYy-PbQ_9jWqT3la';
@@ -886,7 +1083,6 @@ const JunoDB = {
     } catch (e) {}
   }
 };
-
 
 let _dialogResolve = null;
 
@@ -976,10 +1172,11 @@ function updateDailyUsageUI() {
   if (b2) b2.textContent = `${data.count}/50`;
 }
 
-
 let currentUser = null;
 let myCharacters = [];
 let publicCharacters = [];
+let savedCharIds = [];
+let pinnedCharIds = [];
 let chats = {};
 let chatMemories = {};
 let directorNotes = {};
@@ -999,6 +1196,8 @@ const DISCOVER_GROUPS = {
 
 async function initAppStorage() {
   myCharacters = await JunoDB.get('juno_v2_chars', []);
+  savedCharIds = await JunoDB.get('juno_v2_saved', []);
+  pinnedCharIds = await JunoDB.get('juno_v2_pinned', []);
   chats = await JunoDB.get('juno_v2_chats', {});
   chatMemories = await JunoDB.get('juno_v2_memories', {});
   directorNotes = await JunoDB.get('juno_v2_directors', {});
@@ -1038,8 +1237,16 @@ function getAllCharacters() {
   return Array.from(map.values());
 }
 
+function sortPinnedFirst(list) {
+  return [...list].sort((a, b) => {
+    const aPin = pinnedCharIds.includes(a.id) ? 1 : 0;
+    const bPin = pinnedCharIds.includes(b.id) ? 1 : 0;
+    return bPin - aPin;
+  });
+}
 
 function switchTab(screenId) {
+  closeAllCardMenus();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const target = document.getElementById(screenId);
   if (target) target.classList.add('active');
@@ -1065,8 +1272,172 @@ function switchTab(screenId) {
   } else if (screenId === 'me-screen') {
     document.getElementById('nav-me').classList.add('active');
     renderMyChars();
+    renderSavedChars();
     loadSettingsUI();
   }
+}
+
+function switchMeSubTab(tabName) {
+  closeAllCardMenus();
+  document.querySelectorAll('.me-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.me-subpane').forEach(p => p.classList.remove('active'));
+  document.getElementById('me-tab-' + tabName).classList.add('active');
+  document.getElementById('me-pane-' + tabName).classList.add('active');
+  if (tabName === 'my') renderMyChars();
+  if (tabName === 'saved') renderSavedChars();
+}
+
+function closeAllCardMenus() {
+  document.querySelectorAll('.card-dots-menu').forEach(m => m.classList.remove('show'));
+}
+
+function toggleCardDotsMenu(e, menuId) {
+  e.stopPropagation();
+  const target = document.getElementById(menuId);
+  const wasOpen = target && target.classList.contains('show');
+  closeAllCardMenus();
+  if (target && !wasOpen) target.classList.add('show');
+}
+
+async function togglePinChar(e, id) {
+  e.stopPropagation();
+  closeAllCardMenus();
+  if (pinnedCharIds.includes(id)) {
+    pinnedCharIds = pinnedCharIds.filter(x => x !== id);
+    showToast('Unpinned character');
+  } else {
+    pinnedCharIds.unshift(id);
+    showToast('Pinned to top! 📌');
+  }
+  await JunoDB.set('juno_v2_pinned', pinnedCharIds);
+  renderChars();
+  renderMyChars();
+  pushCloudBackup(true);
+}
+
+async function toggleSaveChar(e, id) {
+  if (e) e.stopPropagation();
+  if (savedCharIds.includes(id)) {
+    savedCharIds = savedCharIds.filter(x => x !== id);
+    showToast('Removed from Saved');
+  } else {
+    savedCharIds.unshift(id);
+    showToast('Character Saved! 🔖');
+  }
+  await JunoDB.set('juno_v2_saved', savedCharIds);
+  renderChars();
+  renderSavedChars();
+  pushCloudBackup(true);
+}
+
+async function quickDeleteMyChar(e, id) {
+  e.stopPropagation();
+  closeAllCardMenus();
+  const char = myCharacters.find(c => c.id === id);
+  if (!char) return;
+  const ok = await junoConfirm(`Delete "${char.name}" permanently?`, 'Delete Character', true);
+  if (!ok) return;
+  myCharacters = myCharacters.filter(c => c.id !== id);
+  pinnedCharIds = pinnedCharIds.filter(x => x !== id);
+  savedCharIds = savedCharIds.filter(x => x !== id);
+  await JunoDB.set('juno_v2_chars', myCharacters);
+  await JunoDB.set('juno_v2_pinned', pinnedCharIds);
+  await JunoDB.set('juno_v2_saved', savedCharIds);
+  initSupabase();
+  if (sb && currentUser) {
+    try { await sb.from('public_characters').delete().eq('id', id).eq('user_id', currentUser.id); } catch (err) {}
+  }
+  pushCloudBackup(true);
+  renderChars();
+  renderMyChars();
+  renderSavedChars();
+  showToast('Character deleted 🗑️');
+}
+
+function openCharProfileModal(id) {
+  closeAllCardMenus();
+  const char = getAllCharacters().find(c => c.id === id);
+  if (!char) return;
+
+  const avWrap = document.getElementById('ps-avatar-wrap');
+  avWrap.innerHTML = char.img
+    ? `<img class="profile-sheet-avatar" src="${char.img}">`
+    : `<div class="profile-sheet-avatar">${char.name ? char.name[0].toUpperCase() : '?'}</div>`;
+
+  document.getElementById('ps-name').textContent = char.name;
+  document.getElementById('ps-creator').textContent = `👤 ${char.creator || 'Creator'} • ${char.gender || 'All'} • 💬 ${getRealMsgCount(id)}`;
+  document.getElementById('ps-tags').innerHTML = (char.tags || []).map(t => `<span class="card-tag">${t}</span>`).join('');
+  document.getElementById('ps-bio').textContent = (char.intro || char.personality || 'No description provided.').replace(/\*/g, '');
+
+  const startBtn = document.getElementById('ps-start-btn');
+  const hasHistory = chats[id] && chats[id].length > 1;
+  startBtn.textContent = hasHistory ? '💬 Continue Chat' : '💬 Start Chat';
+  startBtn.onclick = () => {
+    closeCharProfileModal();
+    openChat(id);
+  };
+
+  const saveBtn = document.getElementById('ps-save-btn');
+  const updateSaveBtn = () => {
+    const isSaved = savedCharIds.includes(id);
+    saveBtn.textContent = isSaved ? '🔖 Saved' : '🔖 Save';
+    saveBtn.style.borderColor = isSaved ? 'var(--accent)' : 'var(--border)';
+    saveBtn.style.color = isSaved ? 'var(--accent)' : 'var(--text)';
+  };
+  updateSaveBtn();
+  saveBtn.onclick = async () => {
+    await toggleSaveChar(null, id);
+    updateSaveBtn();
+  };
+
+  document.getElementById('char-profile-modal').classList.add('show');
+}
+
+function closeCharProfileModal() {
+  document.getElementById('char-profile-modal').classList.remove('show');
+}
+
+function buildCharCard(char, mode = 'explore') {
+  const card = document.createElement('div');
+  card.className = 'char-card';
+  card.onclick = () => openCharProfileModal(char.id);
+
+  const cleanDesc = (char.intro || char.personality || '').replace(/\*/g, '').replace(/"/g, '');
+  const tagsHtml = (char.tags || []).slice(0, 3).map(t => `<span class="card-tag">${t}</span>`).join('');
+  const msgCount = getRealMsgCount(char.id);
+  const isPinned = pinnedCharIds.includes(char.id);
+  const isSaved = savedCharIds.includes(char.id);
+  const menuId = `dots_${mode}_${char.id}`;
+
+  let topActionsHtml = '';
+  if (mode === 'my') {
+    topActionsHtml = `
+      <div class="card-top-actions">
+        ${isPinned ? `<span class="card-pin-badge">📌 Pinned</span>` : `<span></span>`}
+        <button class="card-action-icon" onclick="toggleCardDotsMenu(event, '${menuId}')" title="Options">⋮</button>
+      </div>
+      <div id="${menuId}" class="card-dots-menu" onclick="event.stopPropagation()">
+        <button onclick="togglePinChar(event, '${char.id}')">${isPinned ? '📍 Unpin' : '📌 Pin to Top'}</button>
+        <button onclick="closeAllCardMenus(); openCreate('${char.id}')">✏️ Edit</button>
+        <button class="del-opt" onclick="quickDeleteMyChar(event, '${char.id}')">🗑️ Delete</button>
+      </div>`;
+  } else {
+    topActionsHtml = `
+      <div class="card-top-actions">
+        ${isPinned ? `<span class="card-pin-badge">📌</span>` : `<span></span>`}
+        <button class="card-action-icon ${isSaved ? 'saved' : ''}" onclick="toggleSaveChar(event, '${char.id}')" title="${isSaved ? 'Saved' : 'Save Character'}">🔖</button>
+      </div>`;
+  }
+
+  card.innerHTML = `${char.img ? `<img class="bg-img" src="${char.img}">` : `<div class="fallback-face">${char.name ? char.name[0].toUpperCase() : '?'}</div>`}
+  ${topActionsHtml}
+  <div class="overlay">
+    <div class="stats-pill">💬 ${msgCount}</div>
+    <div class="char-name">${char.name}</div>
+    <div class="char-desc">${cleanDesc}</div>
+    <div class="card-tags">${tagsHtml}</div>
+  </div>`;
+  return card;
 }
 
 function renderTopTabs() {
@@ -1141,34 +1512,13 @@ function renderInterestsGrid() {
   });
 }
 
-
-function buildCharCard(char, allowEdit = false) {
-  const card = document.createElement('div');
-  card.className = 'char-card';
-  card.onclick = () => openChat(char.id);
-
-  const cleanDesc = (char.intro || char.personality || '').replace(/\*/g, '').replace(/"/g, '');
-  const tagsHtml = (char.tags || []).slice(0, 3).map(t => `<span class="card-tag">${t}</span>`).join('');
-  const msgCount = getRealMsgCount(char.id);
-
-  card.innerHTML = `${char.img ? `<img class="bg-img" src="${char.img}">` : `<div class="fallback-face">${char.name ? char.name[0].toUpperCase() : '?'}</div>`}
-  ${allowEdit ? `<div class="edit-badge" onclick="event.stopPropagation(); openCreate('${char.id}')">✏️ Edit</div>` : ''}
-  <div class="overlay">
-    <div class="stats-pill">💬 ${msgCount}</div>
-    <div class="char-name">${char.name}</div>
-    <div class="char-desc">${cleanDesc}</div>
-    <div class="card-tags">${tagsHtml}</div>
-  </div>`;
-  return card;
-}
-
 function renderChars() {
   const grid = document.getElementById('char-list');
   if (!grid) return;
   const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
   const gender = document.getElementById('gender-filter')?.value || 'All';
 
-  const list = getAllCharacters().filter(c => {
+  const filtered = getAllCharacters().filter(c => {
     if (gender !== 'All' && c.gender !== gender) return false;
     if (selectedTag !== 'Explore' && selectedTag !== 'Trending') {
       const hasTag = (c.tags || []).some(t => t.toLowerCase() === selectedTag.toLowerCase());
@@ -1181,27 +1531,26 @@ function renderChars() {
     return true;
   });
 
+  const list = sortPinnedFirst(filtered);
   grid.innerHTML = '';
   if (list.length === 0) {
     grid.innerHTML = `
       <div class="empty-state-card" onclick="openCreate(null)">
         <div class="empty-plus-circle">+</div>
-        <div style="font-size:1.05rem; font-weight:800; color:#ffffff; margin-bottom:6px;">No Characters Yet</div>
-        <div style="font-size:0.8rem; color:var(--muted); line-height:1.45;">Your world is ready to begin. Tap the <strong style="color:var(--accent);">+</strong> button below to create your first character!</div>
+        <div style="font-size:1.05rem; font-weight:800; color:#ffffff; margin-bottom:6px;">No Characters Found</div>
+        <div style="font-size:0.8rem; color:var(--muted); line-height:1.45;">Tap the <strong style="color:var(--accent);">+</strong> button to create your own character!</div>
       </div>`;
     return;
   }
-  list.forEach(c => {
-    const isMine = myCharacters.some(m => m.id === c.id);
-    grid.appendChild(buildCharCard(c, isMine));
-  });
+  list.forEach(c => grid.appendChild(buildCharCard(c, 'explore')));
 }
 
 function renderMyChars() {
   const grid = document.getElementById('my-chars-list');
   if (!grid) return;
   grid.innerHTML = '';
-  if (myCharacters.length === 0) {
+  const sorted = sortPinnedFirst(myCharacters);
+  if (sorted.length === 0) {
     grid.innerHTML = `
       <div class="empty-state-card" style="margin:8px auto;" onclick="openCreate(null)">
         <div class="empty-plus-circle" style="width:46px; height:46px; font-size:1.5rem;">+</div>
@@ -1210,9 +1559,28 @@ function renderMyChars() {
       </div>`;
     return;
   }
-  myCharacters.forEach(c => grid.appendChild(buildCharCard(c, true)));
+  sorted.forEach(c => grid.appendChild(buildCharCard(c, 'my')));
 }
 
+function renderSavedChars() {
+  const grid = document.getElementById('saved-chars-list');
+  const badge = document.getElementById('saved-count-badge');
+  if (!grid) return;
+  const allChars = getAllCharacters();
+  const savedList = savedCharIds.map(id => allChars.find(c => c.id === id)).filter(Boolean);
+  if (badge) badge.textContent = `${savedList.length} Saved`;
+  grid.innerHTML = '';
+  if (savedList.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state-card" style="margin:8px auto;" onclick="switchTab('explore-screen')">
+        <div class="empty-plus-circle" style="width:46px; height:46px; font-size:1.35rem;">🔖</div>
+        <div style="font-size:0.95rem; font-weight:800; color:#ffffff; margin-bottom:4px;">No Saved Characters Yet</div>
+        <div style="font-size:0.76rem; color:var(--muted);">Tap the <strong style="color:var(--accent);">🔖</strong> icon on any character in Explore to save it for later.</div>
+      </div>`;
+    return;
+  }
+  savedList.forEach(c => grid.appendChild(buildCharCard(c, 'saved')));
+}
 
 async function deleteActiveChat(id, name) {
   const ok = await junoConfirm(`Delete conversation with ${name}?`, 'Delete Chat', true);
@@ -1227,22 +1595,32 @@ async function deleteActiveChat(id, name) {
 
 function renderActiveChats() {
   const listEl = document.getElementById('active-chats-list');
+  const countPill = document.getElementById('chats-count-pill');
+  const filterQ = (document.getElementById('active-chats-search')?.value || '').toLowerCase().trim();
   if (!listEl) return;
   listEl.innerHTML = '';
   const allChars = getAllCharacters();
   const activeIds = Object.keys(chats).filter(id => chats[id] && chats[id].length > 0);
+  if (countPill) countPill.textContent = activeIds.length > 0 ? `${activeIds.length} Active` : '';
 
-  if (activeIds.length === 0) {
+  const filteredIds = activeIds.filter(id => {
+    const char = allChars.find(c => c.id === id);
+    if (!char) return false;
+    if (!filterQ) return true;
+    return char.name.toLowerCase().includes(filterQ);
+  });
+
+  if (filteredIds.length === 0) {
     listEl.innerHTML = `
       <div class="empty-state-card" style="margin-top:36px;" onclick="switchTab('explore-screen')">
         <div class="empty-plus-circle" style="font-size:1.45rem;">💬</div>
-        <div style="font-size:1.05rem; font-weight:800; color:#ffffff; margin-bottom:6px;">No Active Chats Yet</div>
-        <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">Your conversations will appear here. Start chatting with a character or tap <strong style="color:var(--accent);">+</strong> to create your own!</div>
+        <div style="font-size:1.05rem; font-weight:800; color:#ffffff; margin-bottom:6px;">${filterQ ? 'No Matching Chats' : 'No Active Chats Yet'}</div>
+        <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">${filterQ ? 'Try a different name in the search box above.' : 'Your conversations will appear here. Start chatting with a character from Explore!'}</div>
       </div>`;
     return;
   }
 
-  activeIds.forEach(id => {
+  filteredIds.forEach(id => {
     const char = allChars.find(c => c.id === id);
     if (!char) return;
     const lastMsg = chats[id][chats[id].length - 1]?.content || '';
@@ -1301,8 +1679,6 @@ function previewImg(event) {
   };
   reader.readAsDataURL(file);
 }
-
-
 function fillRandomIdea() {
   const ideas = [
     { name: 'Damian Vance', gender: 'Male', tags: 'Dark Romance, Mafia, Possessive', intro: 'Rain lashed against the tall glass windows of his private club. Damian swirled the amber liquid in his glass, his dark eyes locking onto yours the moment you stepped inside.\n\n*"I told you not to come here alone,"* he murmured, stepping closer until his shadow fell over you.', personality: 'You are Damian Vance, a ruthless yet fiercely protective syndicate leader with a soft spot only for the user.' },
@@ -1405,8 +1781,6 @@ async function importSingleChar() {
     showToast('Invalid character code ❌');
   }
 }
-
-
 function getCreatorName() {
   const savedName = (localStorage.getItem('juno_user_name') || '').trim();
   if (savedName) return savedName;
@@ -1479,7 +1853,11 @@ async function deleteCharacter() {
   const ok = await junoConfirm('Delete this character permanently?', 'Delete Character', true);
   if (!ok) return;
   myCharacters = myCharacters.filter(c => c.id !== editId);
+  pinnedCharIds = pinnedCharIds.filter(x => x !== editId);
+  savedCharIds = savedCharIds.filter(x => x !== editId);
   await JunoDB.set('juno_v2_chars', myCharacters);
+  await JunoDB.set('juno_v2_pinned', pinnedCharIds);
+  await JunoDB.set('juno_v2_saved', savedCharIds);
   initSupabase();
   if (sb && currentUser) {
     try { await sb.from('public_characters').delete().eq('id', editId).eq('user_id', currentUser.id); } catch (e) {}
@@ -1527,10 +1905,11 @@ async function saveSettings() {
   showToast('Settings saved! ✅');
 }
 
-
 function exportBackupFile() {
   const backup = {
     chars: myCharacters,
+    saved: savedCharIds,
+    pinned: pinnedCharIds,
     chats: chats,
     memories: chatMemories,
     directors: directorNotes,
@@ -1555,6 +1934,8 @@ function importBackupFile(event) {
     try {
       const data = JSON.parse(e.target.result);
       if (data.chars) { myCharacters = data.chars; await JunoDB.set('juno_v2_chars', myCharacters); }
+      if (data.saved) { savedCharIds = data.saved; await JunoDB.set('juno_v2_saved', savedCharIds); }
+      if (data.pinned) { pinnedCharIds = data.pinned; await JunoDB.set('juno_v2_pinned', pinnedCharIds); }
       if (data.chats) { chats = data.chats; await JunoDB.set('juno_v2_chats', chats); }
       if (data.memories) { chatMemories = data.memories; await JunoDB.set('juno_v2_memories', chatMemories); }
       if (data.directors) { directorNotes = data.directors; await JunoDB.set('juno_v2_directors', directorNotes); }
@@ -1563,14 +1944,13 @@ function importBackupFile(event) {
       if (data.userName) localStorage.setItem('juno_user_name', data.userName);
       if (data.userPersona) localStorage.setItem('juno_persona', data.userPersona);
       if (data.theme) setAppTheme(data.theme);
-      renderTopTabs(); renderChars(); renderMyChars(); loadSettingsUI();
+      renderTopTabs(); renderChars(); renderMyChars(); renderSavedChars(); loadSettingsUI();
       pushCloudBackup(true);
       showToast('Backup restored! ✅');
     } catch (err) { showToast('Invalid backup file ❌'); }
   };
   reader.readAsText(file);
 }
-
 function exportChatTxt() {
   closeChatMenu();
   const char = getAllCharacters().find(c => c.id === activeCharId);
@@ -1651,7 +2031,6 @@ function switchReplyAlt(msgIdx, dir) {
   JunoDB.set('juno_v2_chats', chats);
   renderMessages();
 }
-
 
 function toggleChatMenu(e) {
   e.stopPropagation();
@@ -1735,7 +2114,6 @@ function saveMemory() {
   closeMemoryModal();
   showToast('Memory saved! 🧠');
 }
-
 async function autoSummarizeMemory() {
   const apiKey = localStorage.getItem('or_key');
   if (!apiKey) return showToast('Enter OpenRouter API key in Profile (👤) first');
@@ -1799,7 +2177,6 @@ async function resetChat() {
   pushCloudBackup(true);
   renderMessages();
 }
-
 
 function openHistoryModal() {
   closeChatMenu();
@@ -1878,7 +2255,6 @@ function formatNarrative(text) {
   safe = safe.replace(/"([^"]+)"/g, '<strong style="color:#ffffff; font-weight:600;">"$1"</strong>');
   return safe;
 }
-
 function renderMessages() {
   const box = document.getElementById('chat-box');
   box.innerHTML = '';
@@ -1927,7 +2303,6 @@ function renderMessages() {
   });
   box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
 }
-
 
 function getFriendlyOpenRouterError(status, errData) {
   const rawMsg = (errData?.error?.message || '').toLowerCase();
@@ -2059,8 +2434,6 @@ async function enhanceUserText() {
     inp.focus();
   }
 }
-
-
 async function fetchReply(isContinue = false, regenTargetMsg = null) {
   const apiKey = localStorage.getItem('or_key');
   const char = getAllCharacters().find(c => c.id === activeCharId);
@@ -2167,6 +2540,7 @@ async function fetchReply(isContinue = false, regenTargetMsg = null) {
     allChatBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
   }
 }
+
 async function sendMessage() {
   const input = document.getElementById('user-input');
   const text = input.value.trim();
@@ -2192,7 +2566,6 @@ async function regenerate() {
     await fetchReply(false, lastMsg);
   }
 }
-
 async function cloudLogin() {
   initSupabase();
   if (!sb) return showToast('Cloud service unavailable offline');
@@ -2282,7 +2655,7 @@ async function pullCloudBackup(silent = false) {
       if (data.memories) { chatMemories = data.memories; await JunoDB.set('juno_v2_memories', chatMemories); }
       if (data.history) { deletedHistory = data.history; await JunoDB.set('juno_v2_history', deletedHistory); }
       if (data.interests) { myInterests = data.interests; await JunoDB.set('juno_interests', myInterests); }
-      renderTopTabs(); renderChars(); renderMyChars();
+      renderTopTabs(); renderChars(); renderMyChars(); renderSavedChars();
       if (!silent) showToast('Restored from cloud! ⬇️✅');
     }
   } catch (e) { if (!silent) showToast('Restore failed'); }
@@ -2320,6 +2693,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   await initAppStorage();
   renderTopTabs();
   renderChars();
+  renderMyChars();
+  renderSavedChars();
   updateDailyUsageUI();
   const chatInput = document.getElementById('user-input');
   if (chatInput) chatInput.addEventListener('input', () => autoResizeInput(chatInput));
