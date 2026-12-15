@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Juno">
 <title>Juno</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23131316'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z' fill='%23d8b4fe'/%3E%3Ccircle cx='44' cy='20' r='2.5' fill='%23f3e8ff'/%3E%3Ctext x='41' y='37' fill='%23e9d5ff' font-family='Georgia, serif' font-weight='bold' font-size='14'%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23131316'/%3E%3Cpath d='M102 38a52 52 0 1 0 40 84 40 40 0 1 1-40-84z' fill='%23d8b4fe'/%3E%3Ccircle cx='124' cy='56' r='7' fill='%23f3e8ff'/%3E%3Ctext x='115' y='105' fill='%23e9d5ff' font-family='Georgia, serif' font-weight='bold' font-size='40'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23131316'/%3E%3Cpath d='M102 38a52 52 0 1 0 40 84 40 40 0 1 1-40-84z' fill='%23d8b4fe'/%3E%3Ccircle cx='124' cy='56' r='7' fill='%23f3e8ff'/%3E%3Ctext x='115' y='105' fill='%23e9d5ff' font-family='Georgia, serif' font-weight='bold' font-size='40'%3EJ%3C/text%3E%3C/svg%3E">
 <script>(function(){var s=document.createElement('script');s.src=['https://','cdn.jsdelivr.net','/npm/@supabase/supabase-js@2'].join('');document.head.appendChild(s);})();</script>
 <style>
 :root{--bg:#09090b;--card:#131316;--card-2:#1c1c21;--accent:#d8b4fe;--accent-dark:#c084fc;--accent-rgb:216,180,254;--accent-dark-rgb:192,132,252;--accent-soft:#e4e4e7;--accent-text:#09090b;--text:#fafafa;--muted:#a1a1aa;--border:rgba(255,255,255,0.08);--ambient-glow:radial-gradient(circle at 50% 0%,rgba(var(--accent-dark-rgb),0.14) 0%,transparent 65%);}
@@ -819,7 +819,7 @@ function closeChatMenu(){const m=document.getElementById('chat-menu-dropdown');i
 function changeChatModel(val){localStorage.setItem('or_model',val);document.getElementById('model-id').value=val;closeChatMenu();pushCloudBackup(true);showToast('Model switched! 🤖');}
 
 
-  function insertAsterisks(){const input=document.getElementById('user-input'),start=input.selectionStart,end=input.selectionEnd,text=input.value,selected=text.substring(start,end);input.value=text.substring(0,start)+'*'+selected+'*'+text.substring(end);input.focus();input.selectionStart=input.selectionEnd=start+1+selected.length;autoResizeInput(input);}
+function insertAsterisks(){const input=document.getElementById('user-input'),start=input.selectionStart,end=input.selectionEnd,text=input.value,selected=text.substring(start,end);input.value=text.substring(0,start)+'*'+selected+'*'+text.substring(end);input.focus();input.selectionStart=input.selectionEnd=start+1+selected.length;autoResizeInput(input);}
 function autoResizeInput(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px';}
 function handleEnterSend(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
 function openDirectorModal(){closeChatMenu();document.getElementById('director-note-input').value=directorNotes[activeCharId]||'';document.getElementById('director-modal').classList.add('show');}
@@ -977,4 +977,3 @@ window.addEventListener('DOMContentLoaded',async()=>{setAppTheme(localStorage.ge
 </script>
 </body>
 </html>
-
