@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Juno">
-<title>Juno</title>
+<meta name="apple-mobile-web-app-title" content="Jume">
+<title>Jume</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23131316'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z' fill='%23d8b4fe'/%3E%3Ccircle cx='44' cy='20' r='2.5' fill='%23f3e8ff'/%3E%3Ctext x='41' y='37' fill='%23e9d5ff' font-family='Georgia, serif' font-weight='bold' font-size='14'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23131316'/%3E%3Cpath d='M102 38a52 52 0 1 0 40 84 40 40 0 1 1-40-84z' fill='%23d8b4fe'/%3E%3Ccircle cx='124' cy='56' r='7' fill='%23f3e8ff'/%3E%3Ctext x='115' y='105' fill='%23e9d5ff' font-family='Georgia, serif' font-weight='bold' font-size='40'%3EJ%3C/text%3E%3C/svg%3E">
 <script>(function(){var s=document.createElement('script');s.src=['https://','cdn.jsdelivr.net','/npm/@supabase/supabase-js@2'].join('');document.head.appendChild(s);})();</script>
@@ -132,7 +132,6 @@ textarea{resize:vertical;min-height:85px;}
 .chat-dropdown button{width:100%;text-align:left;display:flex;align-items:center;gap:8px;padding:9px 11px;font-size:0.82rem;}
 .chat-dropdown select{width:100%;padding:8px;font-size:0.78rem;background:var(--card-2);}
 #chat-box{position:relative;z-index:2;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:8px 14px 14px;scroll-behavior:smooth;}
-
 .msg{max-width:88%;padding:14px 16px;border-radius:20px;line-height:1.65;font-size:0.95rem;white-space:pre-wrap;position:relative;box-shadow:0 4px 16px rgba(0,0,0,0.25);animation:msgPop 0.22s ease;}
 @keyframes msgPop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 .msg.user{background:linear-gradient(135deg,#27272a 0%,#323238 100%);align-self:flex-end;border-bottom-right-radius:6px;border:1px solid rgba(255,255,255,0.1);color:#e4e4e7;}
@@ -147,7 +146,6 @@ textarea{resize:vertical;min-height:85px;}
 .typing-dots span:nth-child(1){animation-delay:-0.32s;}
 .typing-dots span:nth-child(2){animation-delay:-0.16s;}
 @keyframes dotBounce{0%,80%,100%{transform:scale(0.45);opacity:0.4;}40%{transform:scale(1);opacity:1;}}
-
 .quick-replies-bar{display:none;gap:6px;overflow-x:auto;padding:0 2px 8px;}
 .quick-chip{background:rgba(24,24,30,0.92);border:1px solid rgba(var(--accent-rgb),0.35);color:#ffffff;padding:6px 12px;border-radius:16px;font-size:0.76rem;font-weight:600;white-space:nowrap;cursor:pointer;}
 .chat-input-wrap-v2{position:relative;z-index:10;padding:8px 12px 14px;background:linear-gradient(to top,rgba(9,9,11,0.98) 65%,transparent);}
@@ -179,7 +177,7 @@ textarea{resize:vertical;min-height:85px;}
       <text x="640" y="610" fill="#e9d5ff" font-family="sans-serif" font-weight="bold" font-size="230">J</text>
     </svg>
   </div>
-  <div class="splash-title">Juno</div>
+  <div class="splash-title">Jume</div>
   <div class="splash-loader"><div class="splash-loader-bar"></div></div>
 </div>
 
@@ -336,7 +334,6 @@ textarea{resize:vertical;min-height:85px;}
     <div class="form-group"><label>My Name <span>Bots will call you by this name & update creator name</span></label><input type="text" id="user-name" placeholder="Enter your name (e.g. Herani)..."></div>
     <div class="form-group"><label>My Persona <span>Your appearance, role & traits</span></label><textarea id="user-persona" dir="ltr" placeholder="Your appearance, backstory, and personality traits..."></textarea></div>
 
-
     <div class="form-group">
       <label>AI Provider <span>100% Free Models Only</span></label>
       <div class="provider-switch-row">
@@ -367,7 +364,6 @@ textarea{resize:vertical;min-height:85px;}
     </div>
   </div>
 </div>
-
 
 <div id="chat-screen" class="screen" onclick="closeChatMenu()">
   <div id="chat-bg"></div><div id="chat-ambient-top"></div>
@@ -412,7 +408,6 @@ textarea{resize:vertical;min-height:85px;}
   </div>
 </div>
 
-
 <div id="char-profile-modal" class="modal-backdrop" onclick="closeCharProfileModal()">
   <div class="profile-sheet-box" onclick="event.stopPropagation()">
     <div class="profile-sheet-header">
@@ -444,7 +439,6 @@ textarea{resize:vertical;min-height:85px;}
     </div>
   </div>
 </div>
-
 
 <div id="memory-modal" class="modal-backdrop" onclick="closeMemoryModal()">
   <div class="modal-box" onclick="event.stopPropagation()">
@@ -486,17 +480,15 @@ textarea{resize:vertical;min-height:85px;}
   <button class="nav-btn" id="nav-me" onclick="switchTab('me-screen')">👤</button>
 </div>
 <script>
-
-
 const CLOUDFLARE_WORKER_URL=['https://','floral-field-d0ae.juliemz232','.workers.dev/api/v1/chat/completions'].join('');
 const OPENROUTER_MODELS_URL=['https://','openrouter.ai','/api/v1/models'].join('');
-const GOOGLE_MODELS_URL='https://googleapis.com';
-const GOOGLE_BASE_URL='https://googleapis.com';
+const GOOGLE_MODELS_URL=['https://','https://googleapis.com','/v1beta/models'].join('');
+const GOOGLE_BASE_URL=['https://','https://googleapis.com','/v1beta/models'].join('');
 const SUPABASE_URL=['https://','bcqxolbcbnnsdrwccnlu','.supabase.co'].join('');
 const SUPABASE_KEY='sb_publishable_cdYxeaKfNyB2KzMbYy-PbQ_9jWqT3la';
 let sb=null;
-const JunoDB={
-  dbName:'JunoStorage',storeName:'kv',_db:null,
+const JumeDB={
+  dbName:'JumeStorage',storeName:'kv',_db:null,
   async init(){if(this._db)return this._db;return new Promise((resolve)=>{try{const req=indexedDB.open(this.dbName,1);req.onupgradeneeded=(e)=>{const db=e.target.result;if(!db.objectStoreNames.contains(this.storeName))db.createObjectStore(this.storeName);};req.onsuccess=(e)=>{this._db=e.target.result;resolve(this._db);};req.onerror=()=>resolve(null);}catch(err){resolve(null);}});},
   async get(key,fallback){const db=await this.init();if(!db){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}return new Promise((resolve)=>{try{const tx=db.transaction(this.storeName,'readonly');const req=tx.objectStore(this.storeName).get(key);req.onsuccess=()=>{if(req.result!==undefined)resolve(req.result);else{const ls=localStorage.getItem(key);if(ls!==null){try{const parsed=JSON.parse(ls);this.set(key,parsed);resolve(parsed);}catch(e){resolve(fallback);}}else resolve(fallback);}};req.onerror=()=>resolve(fallback);}catch(e){resolve(fallback);}});},
   async set(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}const db=await this.init();if(!db)return;try{const tx=db.transaction(this.storeName,'readwrite');tx.objectStore(this.storeName).put(val,key);}catch(e){}}
@@ -505,18 +497,16 @@ const JunoDB={
 let _dialogResolve=null;
 function openCustomDialog({title,message,showInput=false,defaultValue='',isDanger=false,okText='Confirm'}){return new Promise((resolve)=>{_dialogResolve=resolve;document.getElementById('cd-title').textContent=title||'Confirm';document.getElementById('cd-message').textContent=message||'';const inp=document.getElementById('cd-input');inp.style.display=showInput?'block':'none';inp.value=defaultValue;const okBtn=document.getElementById('cd-ok-btn');okBtn.textContent=okText;okBtn.className=isDanger?'danger':'primary-accent';document.getElementById('custom-dialog-modal').classList.add('show');if(showInput)setTimeout(()=>inp.focus(),60);});}
 function closeCustomDialog(confirmed){document.getElementById('custom-dialog-modal').classList.remove('show');if(!_dialogResolve)return;const inp=document.getElementById('cd-input');const res=confirmed?(inp.style.display==='block'?inp.value:true):(inp.style.display==='block'?null:false);const fn=_dialogResolve;_dialogResolve=null;fn(res);}
-function junoConfirm(message,title='Confirm Action',isDanger=true){return openCustomDialog({title,message,showInput:false,isDanger,okText:'Yes'});}
-function junoPrompt(message,defaultValue='',title='Edit Text'){return openCustomDialog({title,message,showInput:true,defaultValue,isDanger:false,okText:'Save'});}
-function setAppTheme(themeName){document.body.classList.remove('theme-crimson','theme-ocean','theme-gold');if(themeName&&themeName!=='default')document.body.classList.add('theme-'+themeName);localStorage.setItem('juno_app_theme',themeName||'default');document.querySelectorAll('.theme-dot').forEach(dot=>{dot.classList.toggle('active',dot.dataset.theme===(themeName||'default'));});}
+function jumeConfirm(message,title='Confirm Action',isDanger=true){return openCustomDialog({title,message,showInput:false,isDanger,okText:'Yes'});}
+function jumePrompt(message,defaultValue='',title='Edit Text'){return openCustomDialog({title,message,showInput:true,defaultValue,isDanger:false,okText:'Save'});}
+function setAppTheme(themeName){document.body.classList.remove('theme-crimson','theme-ocean','theme-gold');if(themeName&&themeName!=='default')document.body.classList.add('theme-'+themeName);localStorage.setItem('jume_app_theme',themeName||'default');document.querySelectorAll('.theme-dot').forEach(dot=>{dot.classList.toggle('active',dot.dataset.theme===(themeName||'default'));});}
 function initSupabase(){try{if(!sb&&window.supabase&&SUPABASE_URL.includes('.supabase.co'))sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){console.error(e);}return sb;}
 function showToast(msg){const t=document.getElementById('toast-msg');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
-
-
-function getActiveProvider(){return localStorage.getItem('juno_ai_provider')||'google';}
+function getActiveProvider(){return localStorage.getItem('jume_ai_provider')||'google';}
 function getActiveApiKey(){const prov=getActiveProvider();return prov==='google'?(localStorage.getItem('google_key')||'').trim():(localStorage.getItem('or_key')||'').trim();}
 function getActiveModel(){const prov=getActiveProvider();return prov==='google'?(localStorage.getItem('google_model')||'gemini-2.5-flash'):(localStorage.getItem('or_model')||'openrouter/free');}
-function getDailyUsageData(){const today=new Date().toISOString().slice(0,10);let data=JSON.parse(localStorage.getItem('juno_daily_usage')||'{"date":"","count":0}');if(data.date!==today){data={date:today,count:0};localStorage.setItem('juno_daily_usage',JSON.stringify(data));}return data;}
-function incrementDailyUsage(){if(getActiveProvider()!=='openrouter')return;const data=getDailyUsageData();data.count+=1;localStorage.setItem('juno_daily_usage',JSON.stringify(data));updateDailyUsageUI();}
+function getDailyUsageData(){const today=new Date().toISOString().slice(0,10);let data=JSON.parse(localStorage.getItem('jume_daily_usage')||'{"date":"","count":0}');if(data.date!==today){data={date:today,count:0};localStorage.setItem('jume_daily_usage',JSON.stringify(data));}return data;}
+function incrementDailyUsage(){if(getActiveProvider()!=='openrouter')return;const data=getDailyUsageData();data.count+=1;localStorage.setItem('jume_daily_usage',JSON.stringify(data));updateDailyUsageUI();}
 function updateDailyUsageUI(){
   const prov=getActiveProvider(),data=getDailyUsageData();
   const b1=document.getElementById('daily-usage-badge'),b2=document.getElementById('menu-usage-badge'),lbl=document.getElementById('menu-provider-label');
@@ -547,8 +537,6 @@ const FALLBACK_STORY_MODELS=[
   {id:'meta-llama/llama-3.3-70b-instruct:free',name:'Llama 3.3 70B (Creative Roleplay - Free)'},
   {id:'mistralai/mistral-small-3.1-24b-instruct:free',name:'Mistral Small 3.1 (Uninhibited - Free)'}
 ];
-
-
 function isTopStoryModel(m){const hay=`${m.id} ${m.name}`.toLowerCase();const good=['deepseek','qwen','gemma','llama','muse','nemotron','mistral','hermes','mythomax','nous','dolphin'];const bad=['coder','code','vl-','vision','guard','safeguard','embed','3b','4b','1b','2b'];return good.some(k=>hay.includes(k))&&!bad.some(k=>hay.includes(k));}
 function isValidFreeGoogleModel(m){
   const rawId=(m.name||'').replace('models/','').toLowerCase();
@@ -585,8 +573,6 @@ function populateModelDropdowns(){
     });
   }
 }
-
-
 async function toggleAllFreeModels(){
   if(getActiveProvider()==='google'){
     showToast('Updating free Google models... 🔄');
@@ -623,7 +609,7 @@ async function fetchLiveFreeModels(){try{const res=await fetch(OPENROUTER_MODELS
 let _gKeyTimer=null;
 function onGoogleKeyInput(){clearTimeout(_gKeyTimer);_gKeyTimer=setTimeout(()=>fetchLiveGoogleModels(false),650);}
 function switchAIProvider(prov){
-  localStorage.setItem('juno_ai_provider',prov);
+  localStorage.setItem('jume_ai_provider',prov);
   const bg=document.getElementById('prov-btn-google'),bo=document.getElementById('prov-btn-openrouter');
   const gg=document.getElementById('google-key-group'),og=document.getElementById('openrouter-key-group');
   if(bg)bg.classList.toggle('active',prov==='google');
@@ -636,8 +622,6 @@ function switchAIProvider(prov){
   populateModelDropdowns();
   if(prov==='google')fetchLiveGoogleModels(false);
 }
-
-
 let currentUser=null,myCharacters=[],publicCharacters=[],savedCharIds=[],pinnedCharIds=[],chats={},chatMemories={},directorNotes={},deletedHistory={};
 let myInterests=["Explore","Trending","RPG","Romance","Drama","Dark Romance","Fantasy","CEO","Mafia","Possessive"];
 let activeCharId=null,tempImage='',selectedTag='Explore',pressTimer=null,currentAbortController=null,isGeneratingReply=false;
@@ -648,19 +632,17 @@ const DISCOVER_GROUPS={
   "Identity":["Student","YoungAdult","Teenager","Worker","Wealthy","Aristocrat","Adult","Mafia","CEO","Leader","Husband","Criminal","Idol","Heir"]
 };
 async function initAppStorage(){
-  myCharacters=await JunoDB.get('juno_v2_chars',[]);savedCharIds=await JunoDB.get('juno_v2_saved',[]);pinnedCharIds=await JunoDB.get('juno_v2_pinned',[]);
-  chats=await JunoDB.get('juno_v2_chats',{});chatMemories=await JunoDB.get('juno_v2_memories',{});directorNotes=await JunoDB.get('juno_v2_directors',{});
-  deletedHistory=await JunoDB.get('juno_v2_history',{});myInterests=await JunoDB.get('juno_interests',myInterests);
-  if(myCharacters.length===0&&!localStorage.getItem('juno_demo_seeded')){
-    myCharacters.push({id:'demo_julian',name:'Julian Vance',creator:localStorage.getItem('juno_user_name')||'Herani',gender:'Male',intro:'Rain tapped steadily against the fogged glass of the corner café. Julian closed his worn leather notebook, his dark eyes lifting to meet yours across the dimly lit table.\n\n*"You always show up right when the story gets complicated,"* he murmured, sliding a warm cup of coffee toward your side of the table.',altGreetings:['The heavy wooden door of the library creaked open. Julian stood beside the tall bookshelves, holding a silver key between his fingers.\n\n*"I kept this safe for you,"* he said quietly, stepping closer as thunder rumbled outside.'],personality:'You are Julian Vance, a thoughtful, mysterious novelist with a calm voice and a deeply observant nature. Write vivid, emotional, multi-paragraph roleplay responses.',visibility:'public',tags:['Drama','Romance','Secretive'],img:''});
-    await JunoDB.set('juno_v2_chars',myCharacters);localStorage.setItem('juno_demo_seeded','true');
+  myCharacters=await JumeDB.get('jume_v2_chars',[]);savedCharIds=await JumeDB.get('jume_v2_saved',[]);pinnedCharIds=await JumeDB.get('jume_v2_pinned',[]);
+  chats=await JumeDB.get('jume_v2_chats',{});chatMemories=await JumeDB.get('jume_v2_memories',{});directorNotes=await JumeDB.get('jume_v2_directors',{});
+  deletedHistory=await JumeDB.get('jume_v2_history',{});myInterests=await JumeDB.get('jume_interests',myInterests);
+  if(myCharacters.length===0&&!localStorage.getItem('jume_demo_seeded')){
+    myCharacters.push({id:'demo_julian',name:'Julian Vance',creator:localStorage.getItem('jume_user_name')||'Herani',gender:'Male',intro:'Rain tapped steadily against the fogged glass of the corner café. Julian closed his worn leather notebook, his dark eyes lifting to meet yours across the dimly lit table.\n\n*"You always show up right when the story gets complicated,"* he murmured, sliding a warm cup of coffee toward your side of the table.',altGreetings:['The heavy wooden door of the library creaked open. Julian stood beside the tall bookshelves, holding a silver key between his fingers.\n\n*"I kept this safe for you,"* he said quietly, stepping closer as thunder rumbled outside.'],personality:'You are Julian Vance, a thoughtful, mysterious novelist with a calm voice and a deeply observant nature. Write vivid, emotional, multi-paragraph roleplay responses.',visibility:'public',tags:['Drama','Romance','Secretive'],img:''});
+    await JumeDB.set('jume_v2_chars',myCharacters);localStorage.setItem('jume_demo_seeded','true');
   }
 }
 function getRealMsgCount(charId){const msgs=chats[charId];return(msgs&&Array.isArray(msgs))?msgs.length:0;}
 function getAllCharacters(){const map=new Map();publicCharacters.forEach(c=>map.set(c.id,c));myCharacters.forEach(c=>map.set(c.id,c));return Array.from(map.values());}
 function sortPinnedFirst(list){return[...list].sort((a,b)=>(pinnedCharIds.includes(b.id)?1:0)-(pinnedCharIds.includes(a.id)?1:0));}
-
-
 function switchTab(screenId){
   closeAllCardMenus();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const target=document.getElementById(screenId);if(target)target.classList.add('active');
@@ -679,16 +661,14 @@ function switchMeSubTab(tabName){
 }
 function closeAllCardMenus(){document.querySelectorAll('.card-dots-menu').forEach(m=>m.classList.remove('show'));}
 function toggleCardDotsMenu(e,menuId){e.stopPropagation();const target=document.getElementById(menuId);const wasOpen=target&&target.classList.contains('show');closeAllCardMenus();if(target&&!wasOpen)target.classList.add('show');}
-async function togglePinChar(e,id){e.stopPropagation();closeAllCardMenus();if(pinnedCharIds.includes(id)){pinnedCharIds=pinnedCharIds.filter(x=>x!==id);showToast('Unpinned character');}else{pinnedCharIds.unshift(id);showToast('Pinned to top! 📌');}await JunoDB.set('juno_v2_pinned',pinnedCharIds);renderChars();renderMyChars();pushCloudBackup(true);}
-async function toggleSaveChar(e,id){if(e)e.stopPropagation();if(savedCharIds.includes(id)){savedCharIds=savedCharIds.filter(x=>x!==id);showToast('Removed from Saved');}else{savedCharIds.unshift(id);showToast('Character Saved! 🔖');}await JunoDB.set('juno_v2_saved',savedCharIds);renderChars();renderSavedChars();pushCloudBackup(true);}
-
-
+async function togglePinChar(e,id){e.stopPropagation();closeAllCardMenus();if(pinnedCharIds.includes(id)){pinnedCharIds=pinnedCharIds.filter(x=>x!==id);showToast('Unpinned character');}else{pinnedCharIds.unshift(id);showToast('Pinned to top! 📌');}await JumeDB.set('jume_v2_pinned',pinnedCharIds);renderChars();renderMyChars();pushCloudBackup(true);}
+async function toggleSaveChar(e,id){if(e)e.stopPropagation();if(savedCharIds.includes(id)){savedCharIds=savedCharIds.filter(x=>x!==id);showToast('Removed from Saved');}else{savedCharIds.unshift(id);showToast('Character Saved! 🔖');}await JumeDB.set('jume_v2_saved',savedCharIds);renderChars();renderSavedChars();pushCloudBackup(true);}
 async function quickDeleteMyChar(e,id){
   e.stopPropagation();closeAllCardMenus();
   const char=myCharacters.find(c=>c.id===id);if(!char)return;
-  const ok=await junoConfirm(`Delete "${char.name}" permanently?`,'Delete Character',true);if(!ok)return;
+  const ok=await jumeConfirm(`Delete "${char.name}" permanently?`,'Delete Character',true);if(!ok)return;
   myCharacters=myCharacters.filter(c=>c.id!==id);pinnedCharIds=pinnedCharIds.filter(x=>x!==id);savedCharIds=savedCharIds.filter(x=>x!==id);
-  await JunoDB.set('juno_v2_chars',myCharacters);await JunoDB.set('juno_v2_pinned',pinnedCharIds);await JunoDB.set('juno_v2_saved',savedCharIds);
+  await JumeDB.set('jume_v2_chars',myCharacters);await JumeDB.set('jume_v2_pinned',pinnedCharIds);await JumeDB.set('jume_v2_saved',savedCharIds);
   initSupabase();if(sb&&currentUser){try{await sb.from('public_characters').delete().eq('id',id).eq('user_id',currentUser.id);}catch(err){}}
   pushCloudBackup(true);renderChars();renderMyChars();renderSavedChars();showToast('Character deleted 🗑️');
 }
@@ -709,8 +689,6 @@ function openCharProfileModal(id){
   document.getElementById('char-profile-modal').classList.add('show');
 }
 function closeCharProfileModal(){document.getElementById('char-profile-modal').classList.remove('show');}
-
-
 function buildCharCard(char,mode='explore'){
   const card=document.createElement('div');card.className='char-card';card.onclick=()=>openCharProfileModal(char.id);
   const cleanDesc=(char.intro||char.personality||'').replace(/\*/g,'').replace(/"/g,'');
@@ -735,17 +713,15 @@ function toggleInterestsScreen(){
 }
 function renderInterestsGrid(){
   const myGrid=document.getElementById('my-interests-grid');myGrid.innerHTML='';
-  myInterests.forEach(tag=>{const pill=document.createElement('div');pill.className='interest-pill selected';pill.textContent=tag;pill.onclick=()=>{if(tag==='Explore')return;myInterests=myInterests.filter(t=>t!==tag);if(selectedTag===tag)selectedTag='Explore';JunoDB.set('juno_interests',myInterests);renderInterestsGrid();};myGrid.appendChild(pill);});
+  myInterests.forEach(tag=>{const pill=document.createElement('div');pill.className='interest-pill selected';pill.textContent=tag;pill.onclick=()=>{if(tag==='Explore')return;myInterests=myInterests.filter(t=>t!==tag);if(selectedTag===tag)selectedTag='Explore';JumeDB.set('jume_interests',myInterests);renderInterestsGrid();};myGrid.appendChild(pill);});
   const discCont=document.getElementById('discover-categories-container');discCont.innerHTML='';
   Object.entries(DISCOVER_GROUPS).forEach(([groupName,tags])=>{
     const h=document.createElement('div');h.style.cssText='font-size:0.85rem;font-weight:700;color:#d4d4d8;margin:12px 0 8px;';h.textContent=groupName;discCont.appendChild(h);
     const grid=document.createElement('div');grid.className='pills-grid';
-    tags.forEach(t=>{const isSel=myInterests.includes(t);const pill=document.createElement('div');pill.className='interest-pill'+(isSel?' selected':'');pill.textContent=t;pill.onclick=()=>{if(isSel)myInterests=myInterests.filter(item=>item!==t);else myInterests.push(t);JunoDB.set('juno_interests',myInterests);renderInterestsGrid();};grid.appendChild(pill);});
+    tags.forEach(t=>{const isSel=myInterests.includes(t);const pill=document.createElement('div');pill.className='interest-pill'+(isSel?' selected':'');pill.textContent=t;pill.onclick=()=>{if(isSel)myInterests=myInterests.filter(item=>item!==t);else myInterests.push(t);JumeDB.set('jume_interests',myInterests);renderInterestsGrid();};grid.appendChild(pill);});
     discCont.appendChild(grid);
   });
 }
-
-
 function renderChars(){
   const grid=document.getElementById('char-list');if(!grid)return;
   const query=(document.getElementById('search-input')?.value||'').toLowerCase().trim(),gender=document.getElementById('gender-filter')?.value||'All';
@@ -774,8 +750,8 @@ function renderSavedChars(){
 }
 async function deleteActiveChat(id){
   const char=getAllCharacters().find(c=>c.id===id),name=char?char.name:'this character';
-  const ok=await junoConfirm(`Delete conversation with ${name}?`,'Delete Chat',true);if(!ok)return;
-  delete chats[id];await JunoDB.set('juno_v2_chats',chats);renderActiveChats();renderChars();pushCloudBackup(true);showToast('Conversation deleted 🗑️');
+  const ok=await jumeConfirm(`Delete conversation with ${name}?`,'Delete Chat',true);if(!ok)return;
+  delete chats[id];await JumeDB.set('jume_v2_chats',chats);renderActiveChats();renderChars();pushCloudBackup(true);showToast('Conversation deleted 🗑️');
 }
 function renderActiveChats(){
   const listEl=document.getElementById('active-chats-list'),countPill=document.getElementById('chats-count-pill'),filterQ=(document.getElementById('active-chats-search')?.value||'').toLowerCase().trim();
@@ -792,8 +768,6 @@ function renderActiveChats(){
     listEl.appendChild(item);
   });
 }
-
-
 function clearPreviewImg(){
   tempImage='';const input=document.getElementById('c-img');if(input)input.value='';
   document.getElementById('img-preview').style.display='none';document.getElementById('img-placeholder').style.display='flex';document.getElementById('remove-img-btn').style.display='none';
@@ -838,43 +812,41 @@ function openCreate(editId=null){
   }
   updateWordCount();switchTab('create-screen');
 }
-
-
 function exportSingleChar(){
   const editId=document.getElementById('edit-id').value,char=myCharacters.find(c=>c.id===editId);if(!char)return;
   const code=btoa(unescape(encodeURIComponent(JSON.stringify(char))));
-  navigator.clipboard.writeText(code).then(()=>showToast('Character code copied! Share it anywhere 📋✨')).catch(()=>junoPrompt('Copy this character code:',code,'Share Character'));
+  navigator.clipboard.writeText(code).then(()=>showToast('Character code copied! Share it anywhere 📋✨')).catch(()=>jumePrompt('Copy this character code:',code,'Share Character'));
 }
 async function importSingleChar(){
-  const code=await junoPrompt('Paste the shared Character Code below:','','Import Character');if(!code||!code.trim())return;
-  try{const decoded=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!decoded.name)throw new Error('Invalid');decoded.id='char_'+Date.now();myCharacters.unshift(decoded);await JunoDB.set('juno_v2_chars',myCharacters);renderChars();renderMyChars();pushCloudBackup(true);showToast(`Imported "${decoded.name}"! ✅`);}catch(e){showToast('Invalid character code ❌');}
+  const code=await jumePrompt('Paste the shared Character Code below:','','Import Character');if(!code||!code.trim())return;
+  try{const decoded=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!decoded.name)throw new Error('Invalid');decoded.id='char_'+Date.now();myCharacters.unshift(decoded);await JumeDB.set('jume_v2_chars',myCharacters);renderChars();renderMyChars();pushCloudBackup(true);showToast(`Imported "${decoded.name}"! ✅`);}catch(e){showToast('Invalid character code ❌');}
 }
-function getCreatorName(){const savedName=(localStorage.getItem('juno_user_name')||'').trim();if(savedName)return savedName;if(currentUser&&currentUser.email)return currentUser.email.split('@')[0];return 'Creator';}
+function getCreatorName(){const savedName=(localStorage.getItem('jume_user_name')||'').trim();if(savedName)return savedName;if(currentUser&&currentUser.email)return currentUser.email.split('@')[0];return 'Creator';}
 async function saveCharacter(){
   const name=document.getElementById('c-name').value.trim();if(!name)return showToast('Please enter a character name ⚠️');
   const editId=document.getElementById('edit-id').value,autoCreator=getCreatorName();
   const altGreetings=Array.from(document.querySelectorAll('.alt-greeting-input')).map(el=>el.value.trim()).filter(Boolean);
   const charObj={id:editId||'char_'+Date.now(),name,creator:autoCreator,gender:document.getElementById('c-gender').value,intro:document.getElementById('c-intro').value.trim(),altGreetings,personality:document.getElementById('c-personality').value.trim()||`You are ${name}.`,visibility:document.getElementById('c-visibility').value,tags:document.getElementById('c-tags').value.split(',').map(t=>t.trim()).filter(Boolean),img:tempImage};
   if(editId){const idx=myCharacters.findIndex(c=>c.id===editId);if(idx!==-1)myCharacters[idx]={...myCharacters[idx],...charObj};}else{myCharacters.unshift(charObj);}
-  await JunoDB.set('juno_v2_chars',myCharacters);initSupabase();
+  await JumeDB.set('jume_v2_chars',myCharacters);initSupabase();
   if(sb&&currentUser){try{if(charObj.visibility==='public'){await sb.from('public_characters').upsert({id:charObj.id,user_id:currentUser.id,creator_name:charObj.creator,name:charObj.name,intro:charObj.intro,personality:charObj.personality,gender:charObj.gender,tags:charObj.tags,img:charObj.img,chats_count:getRealMsgCount(charObj.id)});}else{await sb.from('public_characters').delete().eq('id',charObj.id).eq('user_id',currentUser.id);}}catch(e){}}
   pushCloudBackup(true);showToast('Character saved! ✅');openChat(charObj.id);
 }
 async function deleteCharacter(){
   const editId=document.getElementById('edit-id').value;if(!editId)return;
-  const ok=await junoConfirm('Delete this character permanently?','Delete Character',true);if(!ok)return;
+  const ok=await jumeConfirm('Delete this character permanently?','Delete Character',true);if(!ok)return;
   myCharacters=myCharacters.filter(c=>c.id!==editId);pinnedCharIds=pinnedCharIds.filter(x=>x!==editId);savedCharIds=savedCharIds.filter(x=>x!==editId);
-  await JunoDB.set('juno_v2_chars',myCharacters);await JunoDB.set('juno_v2_pinned',pinnedCharIds);await JunoDB.set('juno_v2_saved',savedCharIds);
+  await JumeDB.set('jume_v2_chars',myCharacters);await JumeDB.set('jume_v2_pinned',pinnedCharIds);await JumeDB.set('jume_v2_saved',savedCharIds);
   initSupabase();if(sb&&currentUser){try{await sb.from('public_characters').delete().eq('id',editId).eq('user_id',currentUser.id);}catch(e){}}
   pushCloudBackup(true);showToast('Character deleted 🗑️');switchTab('explore-screen');
 }
 function loadSettingsUI(){
-  document.getElementById('user-name').value=localStorage.getItem('juno_user_name')||'';
-  document.getElementById('user-persona').value=localStorage.getItem('juno_persona')||'';
+  document.getElementById('user-name').value=localStorage.getItem('jume_user_name')||'';
+  document.getElementById('user-persona').value=localStorage.getItem('jume_persona')||'';
   document.getElementById('google-api-key').value=localStorage.getItem('google_key')||'';
   document.getElementById('api-key').value=localStorage.getItem('or_key')||'';
   document.getElementById('temp').value=localStorage.getItem('or_temp')||'0.95';
-  setAppTheme(localStorage.getItem('juno_app_theme')||'default');
+  setAppTheme(localStorage.getItem('jume_app_theme')||'default');
   switchAIProvider(getActiveProvider());
 }
 function syncModelInput(){
@@ -885,42 +857,40 @@ async function saveSettings(){
   const newName=document.getElementById('user-name').value.trim();
   const prov=getActiveProvider();
   const modelVal=document.getElementById('model-id').value.trim();
-  localStorage.setItem('juno_user_name',newName);
-  localStorage.setItem('juno_persona',document.getElementById('user-persona').value.trim());
+  localStorage.setItem('jume_user_name',newName);
+  localStorage.setItem('jume_persona',document.getElementById('user-persona').value.trim());
   localStorage.setItem('google_key',document.getElementById('google-api-key').value.trim());
   localStorage.setItem('or_key',document.getElementById('api-key').value.trim());
   if(prov==='google')localStorage.setItem('google_model',modelVal||'gemini-2.5-flash');
   else localStorage.setItem('or_model',modelVal||'openrouter/free');
   localStorage.setItem('or_temp',document.getElementById('temp').value);
-  if(newName&&myCharacters.length>0){myCharacters=myCharacters.map(c=>({...c,creator:newName}));await JunoDB.set('juno_v2_chars',myCharacters);renderChars();renderMyChars();}
+  if(newName&&myCharacters.length>0){myCharacters=myCharacters.map(c=>({...c,creator:newName}));await JumeDB.set('jume_v2_chars',myCharacters);renderChars();renderMyChars();}
   if(prov==='google')await fetchLiveGoogleModels(false);
   pushCloudBackup(true);showToast('Settings saved! ✅');
 }
-
-
 function exportBackupFile(){
-  const backup={chars:myCharacters,saved:savedCharIds,pinned:pinnedCharIds,chats:chats,memories:chatMemories,directors:directorNotes,history:deletedHistory,interests:myInterests,userName:localStorage.getItem('juno_user_name')||'',userPersona:localStorage.getItem('juno_persona')||'',theme:localStorage.getItem('juno_app_theme')||'default',aiProvider:getActiveProvider(),googleModel:localStorage.getItem('google_model')||'gemini-2.5-flash',orModel:localStorage.getItem('or_model')||'openrouter/free'};
-  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Juno_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();
+  const backup={chars:myCharacters,saved:savedCharIds,pinned:pinnedCharIds,chats:chats,memories:chatMemories,directors:directorNotes,history:deletedHistory,interests:myInterests,userName:localStorage.getItem('jume_user_name')||'',userPersona:localStorage.getItem('jume_persona')||'',theme:localStorage.getItem('jume_app_theme')||'default',aiProvider:getActiveProvider(),googleModel:localStorage.getItem('google_model')||'gemini-2.5-flash',orModel:localStorage.getItem('or_model')||'openrouter/free'};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Jume_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();
 }
 function importBackupFile(event){
   const file=event.target.files[0];if(!file)return;const reader=new FileReader();
-  reader.onload=async e=>{try{const data=JSON.parse(e.target.result);if(data.chars){myCharacters=data.chars;await JunoDB.set('juno_v2_chars',myCharacters);}if(data.saved){savedCharIds=data.saved;await JunoDB.set('juno_v2_saved',savedCharIds);}if(data.pinned){pinnedCharIds=data.pinned;await JunoDB.set('juno_v2_pinned',pinnedCharIds);}if(data.chats){chats=data.chats;await JunoDB.set('juno_v2_chats',chats);}if(data.memories){chatMemories=data.memories;await JunoDB.set('juno_v2_memories',chatMemories);}if(data.directors){directorNotes=data.directors;await JunoDB.set('juno_v2_directors',directorNotes);}if(data.history){deletedHistory=data.history;await JunoDB.set('juno_v2_history',deletedHistory);}if(data.interests){myInterests=data.interests;await JunoDB.set('juno_interests',myInterests);}if(data.userName)localStorage.setItem('juno_user_name',data.userName);if(data.userPersona)localStorage.setItem('juno_persona',data.userPersona);if(data.theme)setAppTheme(data.theme);if(data.aiProvider)localStorage.setItem('juno_ai_provider',data.aiProvider);if(data.googleModel)localStorage.setItem('google_model',data.googleModel);if(data.orModel)localStorage.setItem('or_model',data.orModel);renderTopTabs();renderChars();renderMyChars();renderSavedChars();loadSettingsUI();pushCloudBackup(true);showToast('Backup restored! ✅');}catch(err){showToast('Invalid backup file ❌');}};
+  reader.onload=async e=>{try{const data=JSON.parse(e.target.result);if(data.chars){myCharacters=data.chars;await JumeDB.set('jume_v2_chars',myCharacters);}if(data.saved){savedCharIds=data.saved;await JumeDB.set('jume_v2_saved',savedCharIds);}if(data.pinned){pinnedCharIds=data.pinned;await JumeDB.set('jume_v2_pinned',pinnedCharIds);}if(data.chats){chats=data.chats;await JumeDB.set('jume_v2_chats',chats);}if(data.memories){chatMemories=data.memories;await JumeDB.set('jume_v2_memories',chatMemories);}if(data.directors){directorNotes=data.directors;await JumeDB.set('jume_v2_directors',directorNotes);}if(data.history){deletedHistory=data.history;await JumeDB.set('jume_v2_history',deletedHistory);}if(data.interests){myInterests=data.interests;await JumeDB.set('jume_interests',myInterests);}if(data.userName)localStorage.setItem('jume_user_name',data.userName);if(data.userPersona)localStorage.setItem('jume_persona',data.userPersona);if(data.theme)setAppTheme(data.theme);if(data.aiProvider)localStorage.setItem('jume_ai_provider',data.aiProvider);if(data.googleModel)localStorage.setItem('google_model',data.googleModel);if(data.orModel)localStorage.setItem('or_model',data.orModel);renderTopTabs();renderChars();renderMyChars();renderSavedChars();loadSettingsUI();pushCloudBackup(true);showToast('Backup restored! ✅');}catch(err){showToast('Invalid backup file ❌');}};
   reader.readAsText(file);
 }
 function exportChatTxt(){
   closeChatMenu();const char=getAllCharacters().find(c=>c.id===activeCharId),msgs=chats[activeCharId]||[];if(!char||msgs.length===0)return showToast('No messages to export yet');
-  const userName=(localStorage.getItem('juno_user_name')||'You').trim();
+  const userName=(localStorage.getItem('jume_user_name')||'You').trim();
   let txt=`=== ${char.name} - Story Export ===\nDate: ${new Date().toLocaleDateString()}\n====================================\n\n`;
   msgs.forEach(m=>{txt+=`[${m.role==='user'?userName:char.name}]:\n${m.content}\n\n------------------------------------\n\n`;});
   const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${char.name.replace(/\s+/g,'_')}_Story.txt`;a.click();
 }
-function updateChatBlur(val){localStorage.setItem('juno_chat_blur',val);const bg=document.getElementById('chat-bg');if(bg)bg.style.filter=`blur(${val}px) brightness(0.32)`;}
+function updateChatBlur(val){localStorage.setItem('jume_chat_blur',val);const bg=document.getElementById('chat-bg');if(bg)bg.style.filter=`blur(${val}px) brightness(0.32)`;}
 function openChat(id){
   const char=getAllCharacters().find(c=>c.id===id);if(!char)return;activeCharId=id;
-  if(!chats[id]||chats[id].length===0){chats[id]=char.intro?[{role:'assistant',content:char.intro,greetingIdx:0}]:[];JunoDB.set('juno_v2_chats',chats);}
+  if(!chats[id]||chats[id].length===0){chats[id]=char.intro?[{role:'assistant',content:char.intro,greetingIdx:0}]:[];JumeDB.set('jume_v2_chats',chats);}
   document.getElementById('active-char-name').textContent=char.name;document.getElementById('active-char-creator').textContent='👤 '+(char.creator||'Creator');document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(id);
   const avBox=document.getElementById('header-avatar-box');avBox.innerHTML=char.img?`<img class="header-avatar" src="${char.img}">`:`<div class="header-avatar">${char.name[0].toUpperCase()}</div>`;
-  const savedBlur=localStorage.getItem('juno_chat_blur')||'22',blurSlider=document.getElementById('blur-slider');if(blurSlider)blurSlider.value=savedBlur;
+  const savedBlur=localStorage.getItem('jume_chat_blur')||'22',blurSlider=document.getElementById('blur-slider');if(blurSlider)blurSlider.value=savedBlur;
   const chatBg=document.getElementById('chat-bg');chatBg.style.backgroundImage=char.img?`url(${char.img})`:'none';chatBg.style.filter=`blur(${savedBlur}px) brightness(0.32)`;
   document.getElementById('quick-replies-bar').style.display='none';renderMessages();switchTab('chat-screen');
 }
@@ -928,11 +898,11 @@ function switchGreeting(dir){
   const char=getAllCharacters().find(c=>c.id===activeCharId);if(!char)return;
   const allGreetings=[char.intro,...(char.altGreetings||[])].filter(Boolean);if(allGreetings.length<=1)return;
   const curIdx=chats[activeCharId][0].greetingIdx||0,nextIdx=(curIdx+dir+allGreetings.length)%allGreetings.length;
-  chats[activeCharId][0]={role:'assistant',content:allGreetings[nextIdx],greetingIdx:nextIdx};JunoDB.set('juno_v2_chats',chats);renderMessages();
+  chats[activeCharId][0]={role:'assistant',content:allGreetings[nextIdx],greetingIdx:nextIdx};JumeDB.set('jume_v2_chats',chats);renderMessages();
 }
 function switchReplyAlt(msgIdx,dir){
   const msg=chats[activeCharId]?.[msgIdx];if(!msg||!msg.alts||msg.alts.length<=1)return;
-  const cur=msg.altIdx||0,next=(cur+dir+msg.alts.length)%msg.alts.length;msg.altIdx=next;msg.content=msg.alts[next];JunoDB.set('juno_v2_chats',chats);renderMessages();
+  const cur=msg.altIdx||0,next=(cur+dir+msg.alts.length)%msg.alts.length;msg.altIdx=next;msg.content=msg.alts[next];JumeDB.set('jume_v2_chats',chats);renderMessages();
 }
 function toggleChatMenu(e){e.stopPropagation();const menu=document.getElementById('chat-menu-dropdown');populateModelDropdowns();updateDailyUsageUI();menu.classList.toggle('show');}
 function closeChatMenu(){const m=document.getElementById('chat-menu-dropdown');if(m)m.classList.remove('show');}
@@ -946,14 +916,12 @@ function autoResizeInput(el){el.style.height='auto';el.style.height=Math.min(el.
 function handleEnterSend(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
 function openDirectorModal(){closeChatMenu();document.getElementById('director-note-input').value=directorNotes[activeCharId]||'';document.getElementById('director-modal').classList.add('show');}
 function closeDirectorModal(){document.getElementById('director-modal').classList.remove('show');}
-function saveDirectorNote(){directorNotes[activeCharId]=document.getElementById('director-note-input').value.trim();JunoDB.set('juno_v2_directors',directorNotes);pushCloudBackup(true);closeDirectorModal();showToast("Director's whisper active! 🎬");}
-function clearDirectorNote(){delete directorNotes[activeCharId];document.getElementById('director-note-input').value='';JunoDB.set('juno_v2_directors',directorNotes);pushCloudBackup(true);closeDirectorModal();showToast('Whisper cleared');}
+function saveDirectorNote(){directorNotes[activeCharId]=document.getElementById('director-note-input').value.trim();JumeDB.set('jume_v2_directors',directorNotes);pushCloudBackup(true);closeDirectorModal();showToast("Director's whisper active! 🎬");}
+function clearDirectorNote(){delete directorNotes[activeCharId];document.getElementById('director-note-input').value='';JumeDB.set('jume_v2_directors',directorNotes);pushCloudBackup(true);closeDirectorModal();showToast('Whisper cleared');}
 function openMemoryModal(){closeChatMenu();document.getElementById('chat-memory-input').value=chatMemories[activeCharId]||'';document.getElementById('memory-modal').classList.add('show');}
 function closeMemoryModal(){document.getElementById('memory-modal').classList.remove('show');}
-function saveMemory(){chatMemories[activeCharId]=document.getElementById('chat-memory-input').value.trim();JunoDB.set('juno_v2_memories',chatMemories);pushCloudBackup(true);closeMemoryModal();showToast('Memory saved! 🧠');}
-
-
-  const GOOGLE_API_ENDPOINT=['https://','https://googleapis.com','/v1beta/models'].join('');
+function saveMemory(){chatMemories[activeCharId]=document.getElementById('chat-memory-input').value.trim();JumeDB.set('jume_v2_memories',chatMemories);pushCloudBackup(true);closeMemoryModal();showToast('Memory saved! 🧠');}
+const GOOGLE_API_ENDPOINT=['https://','https://googleapis.com','/v1beta/models'].join('');
 async function callUnifiedAI({systemPrompt,messages,maxTokens=1400,temperature=0.95,signal=null,forceProvider=null}){
   const prov=forceProvider||getActiveProvider();
   const apiKey=prov==='google'?(localStorage.getItem('google_key')||'').trim():(localStorage.getItem('or_key')||'').trim();
@@ -1005,7 +973,7 @@ async function callUnifiedAI({systemPrompt,messages,maxTokens=1400,temperature=0
     return reply;
   }else{
     const reqMsgs=systemPrompt?[{role:'system',content:systemPrompt},...messages]:messages;
-    const res=await fetch(CLOUDFLARE_WORKER_URL,{method:'POST',signal,headers:{'Authorization':`Bearer ${apiKey}`,'Content-Type':'application/json','HTTP-Referer':'https://juno.app','X-Title':'Juno'},body:JSON.stringify({model,messages:reqMsgs,max_tokens:maxTokens,temperature,frequency_penalty:0.65,presence_penalty:0.5})});
+    const res=await fetch(CLOUDFLARE_WORKER_URL,{method:'POST',signal,headers:{'Authorization':`Bearer ${apiKey}`,'Content-Type':'application/json','HTTP-Referer':'https://jume.app','X-Title':'Jume'},body:JSON.stringify({model,messages:reqMsgs,max_tokens:maxTokens,temperature,frequency_penalty:0.65,presence_penalty:0.5})});
     const rawText=await res.text();let data={};
     try{data=JSON.parse(rawText);}catch(e){throw{type:'HTTP_ERROR',status:res.status,message:'Invalid server response.'};}
     if(!res.ok||data.error)throw{type:'OR_ERROR',status:res.status,data};
@@ -1025,10 +993,10 @@ async function autoSummarizeMemory(){
   }catch(e){showToast('Could not summarize right now ⚠️');}finally{btn.disabled=false;btn.textContent=origText;}
 }
 async function resetChat(){
-  closeChatMenu();const ok=await junoConfirm('Reset chat? Current conversation will be saved in Chat History.','Reset Chat',true);if(!ok)return;
-  if(chats[activeCharId]&&chats[activeCharId].length>1){if(!deletedHistory[activeCharId])deletedHistory[activeCharId]=[];deletedHistory[activeCharId].unshift({id:Date.now().toString(),date:new Date().toLocaleString(),messages:[...chats[activeCharId]]});await JunoDB.set('juno_v2_history',deletedHistory);}
+  closeChatMenu();const ok=await jumeConfirm('Reset chat? Current conversation will be saved in Chat History.','Reset Chat',true);if(!ok)return;
+  if(chats[activeCharId]&&chats[activeCharId].length>1){if(!deletedHistory[activeCharId])deletedHistory[activeCharId]=[];deletedHistory[activeCharId].unshift({id:Date.now().toString(),date:new Date().toLocaleString(),messages:[...chats[activeCharId]]});await JumeDB.set('jume_v2_history',deletedHistory);}
   const char=getAllCharacters().find(c=>c.id===activeCharId);chats[activeCharId]=char.intro?[{role:'assistant',content:char.intro,greetingIdx:0}]:[];
-  await JunoDB.set('juno_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();
+  await JumeDB.set('jume_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();
 }
 function openHistoryModal(){
   closeChatMenu();const list=document.getElementById('history-list'),items=deletedHistory[activeCharId]||[];
@@ -1037,12 +1005,12 @@ function openHistoryModal(){
   document.getElementById('history-modal').classList.add('show');
 }
 function closeHistoryModal(){document.getElementById('history-modal').classList.remove('show');}
-function restoreHistory(idx){chats[activeCharId]=[...deletedHistory[activeCharId][idx].messages];JunoDB.set('juno_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);closeHistoryModal();renderMessages();}
-function deleteHistoryItem(idx){deletedHistory[activeCharId].splice(idx,1);JunoDB.set('juno_v2_history',deletedHistory);pushCloudBackup(true);openHistoryModal();}
+function restoreHistory(idx){chats[activeCharId]=[...deletedHistory[activeCharId][idx].messages];JumeDB.set('jume_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);closeHistoryModal();renderMessages();}
+function deleteHistoryItem(idx){deletedHistory[activeCharId].splice(idx,1);JumeDB.set('jume_v2_history',deletedHistory);pushCloudBackup(true);openHistoryModal();}
 function copyMsg(idx){navigator.clipboard.writeText(chats[activeCharId][idx].content);showToast('Copied 📋');}
-async function editMsg(idx){const updated=await junoPrompt('Edit message content:',chats[activeCharId][idx].content,'Edit Message');if(updated!==null&&updated.trim()!==''){const msg=chats[activeCharId][idx];msg.content=updated.trim();if(msg.alts&&typeof msg.altIdx==='number')msg.alts[msg.altIdx]=msg.content;await JunoDB.set('juno_v2_chats',chats);pushCloudBackup(true);renderMessages();}}
-async function deleteMsg(idx){const ok=await junoConfirm('Delete this message?','Delete Message',true);if(!ok)return;chats[activeCharId].splice(idx,1);await JunoDB.set('juno_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();}
-async function rewindMsg(idx){const ok=await junoConfirm('Rewind story back to this message? (Memory & Persona stay intact)','Rewind Story',true);if(!ok)return;chats[activeCharId]=chats[activeCharId].slice(0,idx+1);await JunoDB.set('juno_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();showToast('Rewound to selected point ⏪');}
+async function editMsg(idx){const updated=await jumePrompt('Edit message content:',chats[activeCharId][idx].content,'Edit Message');if(updated!==null&&updated.trim()!==''){const msg=chats[activeCharId][idx];msg.content=updated.trim();if(msg.alts&&typeof msg.altIdx==='number')msg.alts[msg.altIdx]=msg.content;await JumeDB.set('jume_v2_chats',chats);pushCloudBackup(true);renderMessages();}}
+async function deleteMsg(idx){const ok=await jumeConfirm('Delete this message?','Delete Message',true);if(!ok)return;chats[activeCharId].splice(idx,1);await JumeDB.set('jume_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();}
+async function rewindMsg(idx){const ok=await jumeConfirm('Rewind story back to this message? (Memory & Persona stay intact)','Rewind Story',true);if(!ok)return;chats[activeCharId]=chats[activeCharId].slice(0,idx+1);await JumeDB.set('jume_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();showToast('Rewound to selected point ⏪');}
 function toggleMenu(idx){document.querySelectorAll('.msg-menu').forEach((m,i)=>{m.style.display=(i===idx&&m.style.display!=='flex')?'flex':'none';});}
 function formatNarrative(text){let safe=text.replace(/</g,'&lt;').replace(/>/g,'&gt;');safe=safe.replace(/\*([^*]+)\*/g,'<em>$1</em>');safe=safe.replace(/"([^"]+)"/g,'<strong style="color:#ffffff;font-weight:600;">"$1"</strong>');return safe;}
 async function editLastUserAndRetry(blockedBotIdx){
@@ -1050,11 +1018,11 @@ async function editLastUserAndRetry(blockedBotIdx){
   let userIdx=-1;
   for(let i=blockedBotIdx-1;i>=0;i--){if(list[i].role==='user'){userIdx=i;break;}}
   if(userIdx===-1)return showToast('No user message found to edit');
-  const updated=await junoPrompt('Edit your message to soften the phrasing and retry:',list[userIdx].content,'Edit & Retry');
+  const updated=await jumePrompt('Edit your message to soften the phrasing and retry:',list[userIdx].content,'Edit & Retry');
   if(updated===null||!updated.trim())return;
   list[userIdx].content=updated.trim();
   chats[activeCharId]=list.slice(0,userIdx+1);
-  await JunoDB.set('juno_v2_chats',chats);
+  await JumeDB.set('jume_v2_chats',chats);
   renderMessages();
   await fetchReply(false,null);
 }
@@ -1062,7 +1030,7 @@ async function retryBlockedWithOpenRouter(blockedBotIdx){
   if(!(localStorage.getItem('or_key')||'').trim())return showToast('Please add your OpenRouter API Key in Settings (⚙️) first');
   switchAIProvider('openrouter');
   chats[activeCharId].splice(blockedBotIdx,1);
-  await JunoDB.set('juno_v2_chats',chats);
+  await JumeDB.set('jume_v2_chats',chats);
   renderMessages();
   showToast('Switched to OpenRouter & retrying... 🔄');
   await fetchReply(false,null,'openrouter');
@@ -1073,7 +1041,7 @@ function renderMessages(){
   list.forEach((m,idx)=>{
     const div=document.createElement('div');div.className='msg '+(m.role==='user'?'user':'bot');
     if(m.isBlockedNotice){
-      div.innerHTML=`<div class="blocked-card"><div class="blocked-card-title">🌸 <strong>تنبيه لطيف من الفلتر:</strong> تعذّر توليد الرد بسبب قيود المحتوى الصارمة على خادم جوجل. يمكنك تخفيف الوصف قليلاً أو المتابعة فوراً عبر OpenRouter:</div><div class="blocked-actions"><button class="primary-accent" onclick="event.stopPropagation();retryBlockedWithOpenRouter(${idx})">🔄 إعادة المحاولة عبر OpenRouter</button><button class="secondary" onclick="event.stopPropagation();editLastUserAndRetry(${idx})">✏️ تعديل رسالتي</button></div></div>`;
+      div.innerHTML=`<div class="blocked-card"><div class="blocked-card-title">🌸 <strong>Gentle Filter Notice:</strong> Google's server blocked this reply due to strict content rules. You can soften your wording slightly or continue seamlessly via OpenRouter:</div><div class="blocked-actions"><button class="primary-accent" onclick="event.stopPropagation();retryBlockedWithOpenRouter(${idx})">🔄 Retry with OpenRouter</button><button class="secondary" onclick="event.stopPropagation();editLastUserAndRetry(${idx})">✏️ Edit My Message</button></div></div>`;
     }else{
       div.innerHTML=`<div>${formatNarrative(m.content)}</div><div class="msg-menu" style="display:none;gap:12px;margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.75rem;color:#fafafa;"><span onclick="event.stopPropagation();copyMsg(${idx})">📋 Copy</span><span onclick="event.stopPropagation();editMsg(${idx})">✏️ Edit</span><span onclick="event.stopPropagation();rewindMsg(${idx})">⏪ Rewind</span><span style="color:#fca5a5;" onclick="event.stopPropagation();deleteMsg(${idx})">🗑️ Delete</span></div>`;
       div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>toggleMenu(idx),450);});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('contextmenu',(e)=>{e.preventDefault();toggleMenu(idx);});div.onclick=()=>toggleMenu(idx);
@@ -1131,7 +1099,7 @@ function setGeneratingState(active){
 function handleSendOrStop(){if(isGeneratingReply&&currentAbortController){currentAbortController.abort();currentAbortController=null;showToast('Stopped ⏹️');}else{sendMessage();}}
 async function fetchReply(isContinue=false,regenTargetMsg=null,forceProvider=null){
   const char=getAllCharacters().find(c=>c.id===activeCharId);
-  const userName=(localStorage.getItem('juno_user_name')||'').trim(),userPersona=(localStorage.getItem('juno_persona')||'').trim();
+  const userName=(localStorage.getItem('jume_user_name')||'').trim(),userPersona=(localStorage.getItem('jume_persona')||'').trim();
   const currentMemory=(chatMemories[activeCharId]||'').trim(),currentDirector=(directorNotes[activeCharId]||'').trim(),box=document.getElementById('chat-box');
   setGeneratingState(true);document.getElementById('quick-replies-bar').style.display='none';
   const typingDiv=document.createElement('div');typingDiv.className='msg bot';typingDiv.innerHTML=`<div class="typing-dots"><span></span><span></span><span></span></div>`;box.appendChild(typingDiv);box.scrollTo({top:box.scrollHeight,behavior:'smooth'});
@@ -1156,10 +1124,10 @@ async function fetchReply(isContinue=false,regenTargetMsg=null,forceProvider=nul
   currentAbortController=new AbortController();
   try{
     const reply=await callUnifiedAI({systemPrompt:sysPrompt,messages:msgHistory,maxTokens:1400,temperature:parseFloat(localStorage.getItem('or_temp')||'0.95'),signal:currentAbortController.signal,forceProvider});
-    incrementDailyUsage();appendOrUpdateReply(reply);await JunoDB.set('juno_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();
+    incrementDailyUsage();appendOrUpdateReply(reply);await JumeDB.set('jume_v2_chats',chats);document.getElementById('active-char-stats').textContent='💬 '+getRealMsgCount(activeCharId);pushCloudBackup(true);renderMessages();
   }catch(e){
     if(e.name==='AbortError'){renderMessages();}
-    else if(e.type==='BLOCKED'){appendOrUpdateReply('Blocked by content filter',{isBlockedNotice:true});await JunoDB.set('juno_v2_chats',chats);renderMessages();}
+    else if(e.type==='BLOCKED'){appendOrUpdateReply('Blocked by content filter',{isBlockedNotice:true});await JumeDB.set('jume_v2_chats',chats);renderMessages();}
     else if(e.type==='NO_KEY'){const pName=e.provider==='google'?'Google AI Studio':'OpenRouter';appendOrUpdateReply(`⚠️ Missing ${pName} API Key. Please add it in Settings (⚙️).`);renderMessages();}
     else if(e.type==='OR_ERROR'){appendOrUpdateReply(getFriendlyOpenRouterError(e.status,e.data));renderMessages();}
     else if(e.type==='HTTP_ERROR'){appendOrUpdateReply(`⚠️ API Error (${e.status||''}): ${e.message}`);renderMessages();}
@@ -1175,11 +1143,10 @@ async function cloudSignUp(){initSupabase();if(!sb)return showToast('Cloud servi
 async function cloudLogout(){initSupabase();if(!sb)return;await sb.auth.signOut();currentUser=null;updateAuthUI();showToast('Logged out');}
 function updateAuthUI(){const lo=document.getElementById('auth-logged-out'),li=document.getElementById('auth-logged-in'),b=document.getElementById('sync-badge');if(currentUser){lo.style.display='none';li.style.display='block';document.getElementById('user-email-display').textContent=currentUser.email;b.textContent='Cloud Synced';b.style.color='var(--accent)';}else{lo.style.display='block';li.style.display='none';b.textContent='Local Mode';b.style.color='var(--muted)';}}
 async function pushCloudBackup(silent=false){initSupabase();if(!sb||!currentUser)return;try{const payload={user_id:currentUser.id,chars:myCharacters,saved:savedCharIds,pinned:pinnedCharIds,chats:chats,memories:chatMemories,directors:directorNotes,history:deletedHistory,interests:myInterests,updated_at:new Date().toISOString()};const{error}=await sb.from('user_backups').upsert(payload);if(error&&!silent)showToast('Sync error: '+error.message);else if(!silent)showToast('Synced to cloud! ☁️✅');}catch(e){if(!silent)showToast('Sync failed');}}
-async function pullCloudBackup(silent=false){initSupabase();if(!sb||!currentUser)return;try{const{data,error}=await sb.from('user_backups').select('*').eq('user_id',currentUser.id).single();if(error){if(!silent)showToast('No cloud backup found');return;}if(data){if(data.chars){myCharacters=data.chars;await JunoDB.set('juno_v2_chars',myCharacters);}if(data.saved){savedCharIds=data.saved;await JunoDB.set('juno_v2_saved',savedCharIds);}if(data.pinned){pinnedCharIds=data.pinned;await JunoDB.set('juno_v2_pinned',pinnedCharIds);}if(data.chats){chats=data.chats;await JunoDB.set('juno_v2_chats',chats);}if(data.memories){chatMemories=data.memories;await JunoDB.set('juno_v2_memories',chatMemories);}if(data.directors){directorNotes=data.directors;await JunoDB.set('juno_v2_directors',directorNotes);}if(data.history){deletedHistory=data.history;await JunoDB.set('juno_v2_history',deletedHistory);}if(data.interests){myInterests=data.interests;await JunoDB.set('juno_interests',myInterests);}renderTopTabs();renderChars();renderMyChars();renderSavedChars();if(!silent)showToast('Restored from cloud! ⬇️✅');}}catch(e){if(!silent)showToast('Restore failed');}}
+async function pullCloudBackup(silent=false){initSupabase();if(!sb||!currentUser)return;try{const{data,error}=await sb.from('user_backups').select('*').eq('user_id',currentUser.id).single();if(error){if(!silent)showToast('No cloud backup found');return;}if(data){if(data.chars){myCharacters=data.chars;await JumeDB.set('jume_v2_chars',myCharacters);}if(data.saved){savedCharIds=data.saved;await JumeDB.set('jume_v2_saved',savedCharIds);}if(data.pinned){pinnedCharIds=data.pinned;await JumeDB.set('jume_v2_pinned',pinnedCharIds);}if(data.chats){chats=data.chats;await JumeDB.set('jume_v2_chats',chats);}if(data.memories){chatMemories=data.memories;await JumeDB.set('jume_v2_memories',chatMemories);}if(data.directors){directorNotes=data.directors;await JumeDB.set('jume_v2_directors',directorNotes);}if(data.history){deletedHistory=data.history;await JumeDB.set('jume_v2_history',deletedHistory);}if(data.interests){myInterests=data.interests;await JumeDB.set('jume_interests',myInterests);}renderTopTabs();renderChars();renderMyChars();renderSavedChars();if(!silent)showToast('Restored from cloud! ⬇️✅');}}catch(e){if(!silent)showToast('Restore failed');}}
 async function loadPublicCharacters(){initSupabase();if(!sb)return;try{const{data}=await sb.from('public_characters').select('*').order('created_at',{ascending:false}).limit(50);if(data&&Array.isArray(data)){publicCharacters=data.map(row=>({id:row.id,name:row.name,creator:row.creator_name||'Creator',gender:row.gender||'Male',intro:row.intro||'',personality:row.personality||'',visibility:'public',tags:row.tags||[],img:row.img||''}));renderChars();}}catch(e){}}
 function hideSplashScreen(){const splash=document.getElementById('app-splash');if(splash)splash.classList.add('hide');}
-window.addEventListener('DOMContentLoaded',async()=>{setAppTheme(localStorage.getItem('juno_app_theme')||'default');await initAppStorage();switchAIProvider(getActiveProvider());fetchLiveGoogleModels(false);fetchLiveFreeModels();renderTopTabs();renderChars();renderMyChars();renderSavedChars();updateDailyUsageUI();const chatInput=document.getElementById('user-input');if(chatInput)chatInput.addEventListener('input',()=>autoResizeInput(chatInput));setTimeout(hideSplashScreen,1500);setTimeout(async()=>{initSupabase();if(sb){try{const{data}=await sb.auth.getSession();if(data&&data.session){currentUser=data.session.user;updateAuthUI();await pullCloudBackup(true);}await loadPublicCharacters();}catch(e){}}},300);});
+window.addEventListener('DOMContentLoaded',async()=>{setAppTheme(localStorage.getItem('jume_app_theme')||'default');await initAppStorage();switchAIProvider(getActiveProvider());fetchLiveGoogleModels(false);fetchLiveFreeModels();renderTopTabs();renderChars();renderMyChars();renderSavedChars();updateDailyUsageUI();const chatInput=document.getElementById('user-input');if(chatInput)chatInput.addEventListener('input',()=>autoResizeInput(chatInput));setTimeout(hideSplashScreen,1500);setTimeout(async()=>{initSupabase();if(sb){try{const{data}=await sb.auth.getSession();if(data&&data.session){currentUser=data.session.user;updateAuthUI();await pullCloudBackup(true);}await loadPublicCharacters();}catch(e){}}},300);});
 </script>
 </body>
 </html>
-
