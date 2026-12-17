@@ -482,8 +482,8 @@ textarea{resize:vertical;min-height:85px;}
 <script>
 const CLOUDFLARE_WORKER_URL=['https://','floral-field-d0ae.juliemz232','.workers.dev/api/v1/chat/completions'].join('');
 const OPENROUTER_MODELS_URL=['https://','openrouter.ai','/api/v1/models'].join('');
-const GOOGLE_MODELS_URL=['https://'generativelanguage.googleapis.com','/v1beta/models'].join('');
-const GOOGLE_BASE_URL=['https://'generativelanguage.googleapis.com','/v1beta/models'].join('');
+const GOOGLE_MODELS_URL=['https://','generativelanguage.googleapis.com','/v1beta/models'].join('');
+const GOOGLE_BASE_URL=['https://','generativelanguage.googleapis.com','/v1beta/models'].join('');
 const SUPABASE_URL=['https://','bcqxolbcbnnsdrwccnlu','.supabase.co'].join('');
 const SUPABASE_KEY='sb_publishable_cdYxeaKfNyB2KzMbYy-PbQ_9jWqT3la';
 let sb=null;
@@ -921,7 +921,7 @@ function clearDirectorNote(){delete directorNotes[activeCharId];document.getElem
 function openMemoryModal(){closeChatMenu();document.getElementById('chat-memory-input').value=chatMemories[activeCharId]||'';document.getElementById('memory-modal').classList.add('show');}
 function closeMemoryModal(){document.getElementById('memory-modal').classList.remove('show');}
 function saveMemory(){chatMemories[activeCharId]=document.getElementById('chat-memory-input').value.trim();JumeDB.set('jume_v2_memories',chatMemories);pushCloudBackup(true);closeMemoryModal();showToast('Memory saved! 🧠');}
-const GOOGLE_API_ENDPOINT=['https://'generativelanguage.googleapis.com','/v1beta/models'].join('');
+const GOOGLE_API_ENDPOINT=['https://','generativelanguage.googleapis.com','/v1beta/models'].join('');
 async function callUnifiedAI({systemPrompt,messages,maxTokens=1400,temperature=0.95,signal=null,forceProvider=null}){
   const prov=forceProvider||getActiveProvider();
   const apiKey=prov==='google'?(localStorage.getItem('google_key')||'').trim():(localStorage.getItem('or_key')||'').trim();
